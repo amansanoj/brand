@@ -18,7 +18,20 @@ const config: Config = {
 
       // ── Colors (CSS variable references — see globals.css) ───
       colors: {
-        background: 'var(--background)',
+        background: {
+          DEFAULT: 'var(--background)',
+          '50':  'var(--background-50)',
+          '100': 'var(--background-100)',
+          '200': 'var(--background-200)',
+          '300': 'var(--background-300)',
+          '400': 'var(--background-400)',
+          '500': 'var(--background-500)',
+          '600': 'var(--background-600)',
+          '700': 'var(--background-700)',
+          '800': 'var(--background-800)',
+          '900': 'var(--background-900)',
+          '950': 'var(--background-950)',
+        },
         foreground: 'var(--foreground)',
         border: 'var(--border)',
         input: 'var(--input)',
@@ -35,9 +48,21 @@ const config: Config = {
           DEFAULT: 'var(--muted)',
           foreground: 'var(--muted-foreground)',
         },
+        success: {
+          DEFAULT: 'var(--success)',
+          foreground: 'var(--success-foreground)',
+        },
+        warning: {
+          DEFAULT: 'var(--warning)',
+          foreground: 'var(--warning-foreground)',
+        },
         destructive: {
           DEFAULT: 'var(--destructive)',
           foreground: 'var(--destructive-foreground)',
+        },
+        info: {
+          DEFAULT: 'var(--info)',
+          foreground: 'var(--info-foreground)',
         },
         chart: {
           '1': 'var(--chart-1)',
@@ -57,6 +82,7 @@ const config: Config = {
           ring: 'var(--sidebar-ring)',
         },
         text: {
+          DEFAULT: 'var(--text)',
           '50':  'var(--text-50)',
           '100': 'var(--text-100)',
           '200': 'var(--text-200)',
@@ -177,8 +203,8 @@ const config: Config = {
         md:      '0 4px 12px rgba(0,0,0,0.10)',
         lg:      '0 8px 24px rgba(0,0,0,0.12)',
         xl:      '0 16px 48px rgba(0,0,0,0.14)',
-        primary: '0 4px 20px rgba(21,107,179,0.25)',
-        accent:  '0 4px 20px rgba(234,148,76,0.25)',
+        primary: '0 4px 20px rgba(38,52,80,0.25)',
+        accent:  '0 4px 20px rgba(38,52,80,0.25)',
         none:    'none',
       },
 

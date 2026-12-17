@@ -3,27 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Brand Styleguide — Aman Sanoj</title>
+    <title>@amansanoj/brand v4.0.0 — Design System &amp; Styleguide</title>
     <meta
       name="description"
-      content="Interactive styleguide for Aman Sanoj's brand colors and typography."
+      content="Version 4.0.0 of Aman Sanoj's design system: two-color visual identity (Primary blue and Secondary gold), explicit tokens, typography, components, and WCAG 2.2 AAA contrast verification."
     />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link href="./style.css" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+    <link rel="stylesheet" href="./globals.css" />
+    <link rel="stylesheet" href="./style.css" />
     <link
       rel="stylesheet"
-      href="https://unpkg.com/@amansanoj/brand/globals.css"
-    />
-    <link
-      rel="stylesheet"
-      type="text/css"
       href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@latest/src/duotone/style.css"
     />
-
-    <!--
-      Prevent flash of unstyled content (FOUC) by applying the saved theme
-      before the first paint. Reads localStorage, falls back to system preference.
-    -->
     <script>
       (() => {
         const saved = localStorage.getItem("theme");
@@ -37,572 +28,919 @@
     </script>
   </head>
 
-  <body
-    class="bg-background text-foreground min-h-screen flex flex-col items-center pt-16 px-5 pb-20 font-body antialiased leading-normal"
-  >
-    <!-- =====================================================================
-         Page wrapper — constrained to max-w-5xl
-    ====================================================================== -->
-    <div class="w-full max-w-5xl flex flex-col gap-12">
-      <!-- Header -->
-      <header class="flex flex-col gap-2">
-        <div class="flex items-center justify-between">
-          <h1 class="text-5xl font-semibold font-display tracking-normal">
-            Brand System
-          </h1>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-          <!-- Header actions: theme toggle, NPM, GitHub -->
-          <nav class="flex items-center gap-5" aria-label="Header actions">
-            <!-- Theme toggle — icon swaps between sun (dark mode) and moon (light mode) -->
-            <button
-              id="theme-toggle"
-              type="button"
-              class="text-muted-foreground hover:text-secondary transition-colors duration-200 flex items-center"
-              aria-label="Toggle dark mode"
-            >
-              <i id="icon-sun" class="ph-duotone ph-sun hidden text-[2rem]"></i>
-              <i
-                id="icon-moon"
-                class="ph-duotone ph-moon hidden text-[2rem]"
-              ></i>
-            </button>
-
-            <a
-              href="https://www.npmjs.com/package/@amansanoj/brand"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-muted-foreground hover:text-secondary transition-colors duration-200 flex items-center"
-              aria-label="View on NPM"
-            >
-              <svg
-                role="img"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-                width="2rem"
-                height="2rem"
-                fill="currentColor"
-              >
-                <title>npm</title>
-                <path
-                  d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"
-                />
-              </svg>
-            </a>
-
-            <a
-              href="https://www.github.com/amansanoj/brand"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-muted-foreground hover:text-secondary transition-colors duration-200 flex items-center"
-              aria-label="View on GitHub"
-            >
-              <svg
-                role="img"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-                width="2rem"
-                height="2rem"
-                fill="currentColor"
-              >
-                <title>GitHub</title>
-                <path
-                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                />
-              </svg>
-            </a>
-          </nav>
-        </div>
-
-        <p class="text-xl text-muted-foreground">
-          Colors and typography, all in one place.
-        </p>
-
-        <!--
-          RealTimeColors preview links — hidden until tokens are fetched.
-          Shown once buildRealTimeColorsUrl() has run successfully.
-        -->
-        <div
-          id="rt-buttons-container"
-          class="flex flex-wrap items-center gap-3 mt-3 hidden"
-          aria-label="Preview links"
-        >
-          <a
-            id="rt-link-light"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-max px-4 py-2 text-sm font-semibold bg-muted border border-border text-foreground rounded-lg hover:bg-primary hover:border-primary hover:text-primary-foreground transition-all flex items-center gap-2"
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-lockup" aria-label="Aman Sanoj Brand Home">
+          <svg
+            class="brand-mark"
+            width="36"
+            height="20"
+            viewBox="0 0 300 167"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
           >
-            Preview Light Mode
-          </a>
-          <a
-            id="rt-link-dark"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-max px-4 py-2 text-sm font-semibold bg-muted border border-border text-foreground rounded-lg hover:bg-primary hover:border-primary hover:text-primary-foreground transition-all flex items-center gap-2"
-          >
-            Preview Dark Mode
-          </a>
-        </div>
-      </header>
+            <path
+              d="M4.84481 163.801C3.46058 163.801 2.30705 163.339 1.38423 162.417C0.461411 161.34 0 160.186 0 158.956C0 158.187 0.0769018 157.495 0.230705 156.88L55.1386 8.5361C55.6 6.84427 56.5228 5.38313 57.9071 4.1527C59.2913 2.92227 61.2139 2.30705 63.6747 2.30705H93.205C95.6659 2.30705 97.5884 2.92227 98.9726 4.1527C100.357 5.38313 101.28 6.84427 101.741 8.5361L156.649 156.88C156.803 157.495 156.88 158.187 156.88 158.956C156.88 160.186 156.418 161.34 155.495 162.417C154.573 163.339 153.419 163.801 152.035 163.801H128.042C125.734 163.801 124.043 163.263 122.966 162.186C121.889 161.109 121.197 160.11 120.89 159.187L110.969 133.348H45.9104L35.9901 159.187C35.6824 160.11 34.9903 161.109 33.9137 162.186C32.8371 163.263 31.1452 163.801 28.8382 163.801H4.84481ZM54.4465 103.587H102.203L78.4399 37.1436L54.4465 103.587Z"
+              fill="currentColor"
+            />
+            <path
+              d="M232.403 166.108C217.638 166.108 205.257 163.955 195.26 159.648C185.416 155.342 177.957 149.728 172.881 142.807C167.806 135.886 165.114 128.503 164.807 120.659C164.807 119.429 165.268 118.352 166.191 117.429C167.114 116.352 168.267 115.814 169.651 115.814H194.337C196.336 115.814 197.874 116.276 198.951 117.198C200.028 117.967 201.027 118.967 201.95 120.198C203.027 122.812 204.719 125.35 207.026 127.811C209.487 130.272 212.793 132.348 216.946 134.04C221.099 135.578 226.251 136.347 232.403 136.347C242.401 136.347 249.86 134.732 254.782 131.502C259.857 128.272 262.395 123.889 262.395 118.352C262.395 114.353 261.011 111.123 258.242 108.662C255.628 106.201 251.398 103.971 245.554 101.972C239.863 99.9724 232.249 97.8191 222.714 95.5121C211.178 93.0512 201.335 89.8982 193.183 86.0531C185.186 82.0542 179.11 76.9787 174.958 70.8266C170.959 64.5206 168.959 56.7535 168.959 47.5253C168.959 38.2971 171.497 30.1455 176.573 23.0706C181.648 15.8418 188.8 10.2279 198.028 6.22905C207.256 2.07635 218.253 0 231.019 0C241.324 0 250.398 1.38423 258.242 4.1527C266.24 6.92117 272.854 10.5356 278.083 14.9959C283.466 19.4562 287.542 24.2241 290.31 29.2996C293.079 34.3751 294.54 39.2968 294.694 44.0647C294.694 45.2952 294.232 46.4487 293.31 47.5253C292.387 48.4481 291.233 48.9096 289.849 48.9096H264.01C262.472 48.9096 261.088 48.602 259.857 47.9867C258.627 47.3715 257.627 46.2949 256.858 44.7569C255.935 40.758 253.167 37.2974 248.553 34.3751C244.092 31.299 238.248 29.761 231.019 29.761C223.483 29.761 217.484 31.1452 213.024 33.9137C208.718 36.6822 206.564 40.9118 206.564 46.6025C206.564 50.2938 207.641 53.4468 209.794 56.0614C212.101 58.5223 215.869 60.7524 221.099 62.7519C226.482 64.5975 233.557 66.6739 242.324 68.9809C255.858 71.7494 266.855 75.0562 275.315 78.9013C283.774 82.7464 290.003 87.745 294.002 93.8971C298.001 99.8955 300 107.509 300 116.737C300 127.042 297.078 135.886 291.233 143.268C285.542 150.651 277.622 156.341 267.471 160.34C257.473 164.185 245.784 166.108 232.403 166.108Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span>@amansanoj/brand</span>
+          <span class="version-pill">v4.0.0</span>
+        </a>
 
-      <hr class="border-border border-t-2" />
-    </div>
-
-    <!-- =====================================================================
-         Main content — slightly narrower max-w-4xl for comfortable reading
-    ====================================================================== -->
-    <div class="w-full max-w-4xl flex flex-col gap-12 pt-12 pb-12">
-      <!-- Colors -->
-      <section aria-labelledby="colors-heading">
-        <div class="flex flex-col gap-1 mb-10">
-          <h2 id="colors-heading" class="text-3xl font-semibold font-display">
-            Colors
-          </h2>
-          <p class="text-base text-muted-foreground">
-            Click any format badge to copy the exact value to your clipboard.
-          </p>
-        </div>
-        <div id="color-palettes-container" class="flex flex-col gap-10"></div>
-      </section>
-
-      <hr class="border-border border-t-2 mt-4" />
-
-      <!-- Typography -->
-      <section aria-labelledby="typography-heading">
-        <div class="flex flex-col gap-1 mb-6">
-          <h2
-            id="typography-heading"
-            class="text-3xl font-semibold font-display"
-          >
-            Typography
-          </h2>
-          <p class="text-base text-muted-foreground">
-            The three typefaces that shape the brand's voice. Open each on
-            Google Fonts to explore weights and specimens.
-          </p>
-        </div>
-        <div id="typography-container"></div>
-      </section>
-    </div>
-
-    <!-- =====================================================================
-         Footer
-    ====================================================================== -->
-    <div class="w-full max-w-5xl flex flex-col gap-12">
-      <footer
-        class="w-full max-w-5xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mt-8 pt-8 border-t-2 border-border pb-8"
-      >
-        <div class="flex flex-col gap-2 text-left">
-          <h4
-            class="text-2xl font-semibold font-display tracking-normal text-foreground"
-          >
-            © 2026 Aman Sanoj
-          </h4>
-          <p class="text-base text-muted-foreground leading-relaxed">
-            Built with
-            <a
-              href="https://www.npmjs.com/package/basecoat-css"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-foreground font-medium hover:text-secondary transition-colors underline decoration-border hover:decoration-secondary underline-offset-4"
-              >Basecoat</a
-            >,
-            <a
-              href="https://tailwindcss.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-foreground font-medium hover:text-secondary transition-colors underline decoration-border hover:decoration-secondary underline-offset-4"
-              >Tailwind CSS</a
-            >,
-            <a
-              href="https://fonts.google.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-foreground font-medium hover:text-secondary transition-colors underline decoration-border hover:decoration-secondary underline-offset-4"
-              >Google Fonts</a
-            >,
-            <a
-              href="https://phosphoricons.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-foreground font-medium hover:text-secondary transition-colors underline decoration-border hover:decoration-secondary underline-offset-4"
-              >Phosphor Icons</a
-            >
-            and
-            <a
-              href="https://simpleicons.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-foreground font-medium hover:text-secondary transition-colors underline decoration-border hover:decoration-secondary underline-offset-4"
-              >Simple Icons</a
-            >.
-          </p>
-        </div>
-
-        <nav class="flex items-center gap-5" aria-label="Footer navigation">
-          <a
-            href="https://chaya.qzz.io"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-muted-foreground hover:text-secondary transition-colors duration-200 flex items-center"
-            aria-label="Visit chaya.qzz.io"
-          >
-            <i class="ph-duotone ph-globe text-[2.5rem]"></i>
-          </a>
+        <nav class="header-nav" aria-label="Section navigation">
+          <a href="#colors" class="nav-link">Colors</a>
+          <a href="#scales" class="nav-link">Scales</a>
+          <a href="#typography" class="nav-link">Typography</a>
+          <a href="#components" class="nav-link">Components</a>
+          <a href="#accessibility" class="nav-link">Accessibility</a>
+          <a href="#usage" class="nav-link">Usage &amp; Migration</a>
         </nav>
-      </footer>
-    </div>
 
-    <script
-      src="https://cdn.jsdelivr.net/npm/basecoat-css@latest/dist/js/all.min.js"
-      defer
-    ></script>
+        <div class="header-actions">
+          <button
+            id="theme-toggle"
+            type="button"
+            class="icon-btn"
+            aria-label="Toggle color theme"
+          >
+            <i id="icon-sun" class="ph-duotone ph-sun hidden" aria-hidden="true"></i>
+            <i id="icon-moon" class="ph-duotone ph-moon hidden" aria-hidden="true"></i>
+            <span id="theme-label">Theme</span>
+          </button>
+          <a
+            href="https://www.npmjs.com/package/@amansanoj/brand"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-btn"
+            aria-label="View @amansanoj/brand on npm"
+          >
+            <span>npm</span>
+          </a>
+          <a
+            href="https://github.com/amansanoj/brand"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-btn"
+            aria-label="View amansanoj/brand on GitHub"
+          >
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 1. Hero & Philosophy -->
+      <section id="top" class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="section-eyebrow">Design System · Release 4.0.0</span>
+            <h1 class="hero-title">
+              Two brand colors.<br />Precision over noise.
+            </h1>
+            <p class="hero-subtitle">
+              Version 4.0.0 simplifies Aman Sanoj's visual identity to two
+              independent brand colors — <strong>Primary blue</strong> and
+              <strong>Secondary gold</strong> — retiring the v3 burgundy/rose
+              accent palette in favor of disciplined hierarchy, explicit tokens,
+              and WCAG 2.2 AAA text contrast.
+            </p>
+            <div class="hero-actions">
+              <a
+                id="rt-link-light"
+                href="https://www.realtimecolors.com/?colors=1a1a1a-fafafa-263450-f0a133-263450&fonts=Instrument%20Sans-Geist"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                Realtime Colors (Light)
+              </a>
+              <a
+                id="rt-link-dark"
+                href="https://www.realtimecolors.com/?colors=e6e6e6-050505-afbdd9-f0a133-afbdd9&fonts=Instrument%20Sans-Geist"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+              >
+                Realtime Colors (Dark)
+              </a>
+              <a href="#usage" class="btn btn-ghost">Migrate from v3</a>
+            </div>
+          </div>
+
+          <div class="card ratio-card" aria-label="80/20 brand color balance">
+            <div class="section-eyebrow">Visual Hierarchy</div>
+            <div class="ratio-bar" role="img" aria-label="80% Primary Blue, 20% Secondary Gold">
+              <div class="ratio-primary"></div>
+              <div class="ratio-secondary"></div>
+            </div>
+            <div class="ratio-legend">
+              <span><span class="dot" style="background: var(--primary)"></span>~80% Primary Blue</span>
+              <span><span class="dot" style="background: var(--secondary)"></span>~20% Secondary Gold</span>
+            </div>
+            <p class="callout-body">
+              Neutral surfaces, backgrounds, borders, and body text are excluded
+              from this balance. Gold is reserved for deliberate emphasis and
+              complementary highlights.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Base Brand Tokens -->
+      <section id="colors" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow">01 · Core Identity</span>
+            <h2 class="section-title">Primary &amp; Secondary Colors</h2>
+            <p class="section-desc">
+              Primary anchors identity, actions, links, and interactive states.
+              Secondary (<code>#f0a133</code>) remains vibrant in both themes
+              without darkening the base token. Click any chip to copy.
+            </p>
+          </div>
+
+          <div id="base-cards-container" class="base-grid"></div>
+
+          <div class="callout">
+            <h3 class="callout-title">
+              Accent Token Compatibility (<code>--accent</code>)
+            </h3>
+            <p class="callout-body">
+              The <code>accent</code> token family and its 50–950 scale are
+              preserved for existing consumers, using the exact same explicit
+              blue values as <code>primary</code> without CSS
+              <code>var()</code> aliasing or token inheritance. It no longer
+              introduces a third independent brand color.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Complete 50-950 Shade Scales -->
+      <section id="scales" class="section">
+        <div class="container">
+          <div class="format-toolbar">
+            <div class="section-head" style="margin-bottom: 0;">
+              <span class="section-eyebrow">02 · Token Scales</span>
+              <h2 class="section-title">Complete 50–950 Shade Scales</h2>
+              <p class="section-desc">
+                All five token families (<code>primary</code>,
+                <code>secondary</code>, <code>accent</code>, <code>text</code>,
+                <code>background</code>) are stored explicitly and remain
+                un-inverted across light and dark themes.
+              </p>
+            </div>
+
+            <div class="segmented" role="group" aria-label="Copy token format">
+              <button type="button" class="segmented-btn" data-copy-format="hex" aria-pressed="true">HEX</button>
+              <button type="button" class="segmented-btn" data-copy-format="rgb" aria-pressed="false">RGB</button>
+              <button type="button" class="segmented-btn" data-copy-format="oklch" aria-pressed="false">OKLCH</button>
+              <button type="button" class="segmented-btn" data-copy-format="css" aria-pressed="false">CSS</button>
+            </div>
+          </div>
+
+          <div id="scales-container" class="scale-stack"></div>
+        </div>
+      </section>
+
+      <!-- 4. Typography & Hierarchy -->
+      <section id="typography" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow">03 · Typography</span>
+            <h2 class="section-title">Typefaces &amp; Scale Hierarchy</h2>
+            <p class="section-desc">
+              Instrument Sans leads display headings, Geist carries body prose
+              and UI controls, and Geist Mono handles token identifiers and code.
+            </p>
+          </div>
+
+          <div class="type-cards">
+            <article class="type-card">
+              <div>
+                <div class="section-eyebrow" style="margin-bottom: 0.75rem;">Display · Instrument Sans</div>
+                <p class="type-specimen-display">
+                  Clarity emerges when every unnecessary color is removed.
+                </p>
+              </div>
+              <div class="scale-header" style="margin-bottom: 0;">
+                <code>--font-display</code>
+                <a class="inline-link" href="https://fonts.google.com/specimen/Instrument+Sans" target="_blank" rel="noopener noreferrer">Google Fonts</a>
+              </div>
+            </article>
+
+            <article class="type-card">
+              <div>
+                <div class="section-eyebrow" style="margin-bottom: 0.75rem;">Body · Geist</div>
+                <p class="type-specimen-body">
+                  Designed for dense technical documentation, interfaces, and
+                  long-form reading with crisp metrics and neutral proportions.
+                </p>
+              </div>
+              <div class="scale-header" style="margin-bottom: 0;">
+                <code>--font-body</code>
+                <a class="inline-link" href="https://fonts.google.com/specimen/Geist" target="_blank" rel="noopener noreferrer">Google Fonts</a>
+              </div>
+            </article>
+
+            <article class="type-card">
+              <div>
+                <div class="section-eyebrow" style="margin-bottom: 0.75rem;">Mono · Geist Mono</div>
+                <p class="type-specimen-mono">--primary: #263450;
+--secondary: #f0a133;
+--contrast: 11.91:1 (AAA);</p>
+              </div>
+              <div class="scale-header" style="margin-bottom: 0;">
+                <code>--font-mono</code>
+                <a class="inline-link" href="https://fonts.google.com/specimen/Geist+Mono" target="_blank" rel="noopener noreferrer">Google Fonts</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Size</th>
+                  <th>Line Height</th>
+                  <th>Sample</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>text-4xl</code></td>
+                  <td><code>2.25rem</code> (36px)</td>
+                  <td><code>2.5rem</code></td>
+                  <td style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 600;">Section Heading</td>
+                </tr>
+                <tr>
+                  <td><code>text-2xl</code></td>
+                  <td><code>1.5rem</code> (24px)</td>
+                  <td><code>2rem</code></td>
+                  <td style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 600;">Card &amp; Module Title</td>
+                </tr>
+                <tr>
+                  <td><code>text-base</code></td>
+                  <td><code>1rem</code> (16px)</td>
+                  <td><code>1.5rem</code></td>
+                  <td>Primary body copy and interface descriptions.</td>
+                </tr>
+                <tr>
+                  <td><code>text-sm</code></td>
+                  <td><code>0.875rem</code> (14px)</td>
+                  <td><code>1.25rem</code></td>
+                  <td>Controls, labels, navigation, and table cells.</td>
+                </tr>
+                <tr>
+                  <td><code>text-xs</code></td>
+                  <td><code>0.75rem</code> (12px)</td>
+                  <td><code>1rem</code></td>
+                  <td style="color: var(--muted-foreground);">Metadata, token values, and field hints.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Components & Interactive States -->
+      <section id="components" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow">04 · Components &amp; States</span>
+            <h2 class="section-title">Buttons, Controls &amp; Interactive States</h2>
+            <p class="section-desc">
+              Every interactive element uses explicit focus rings
+              (<code>--ring</code>), accessible foreground pairings, and clear
+              state differentiation.
+            </p>
+          </div>
+
+          <div class="two-col">
+            <div class="card control-group">
+              <div class="section-eyebrow">Actions &amp; Links</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.625rem;">
+                <button type="button" class="btn btn-primary">Primary Action</button>
+                <button type="button" class="btn btn-secondary">Secondary Highlight</button>
+                <button type="button" class="btn btn-outline">Outline</button>
+                <button type="button" class="btn btn-ghost">Ghost</button>
+                <button type="button" class="btn btn-destructive">Destructive</button>
+                <button type="button" class="btn btn-primary" disabled>Disabled</button>
+              </div>
+              <p class="callout-body">
+                Inline links use <a href="#accessibility" class="inline-link">primary blue with underline</a>
+                for unmistakable affordance without relying on color alone.
+              </p>
+            </div>
+
+            <div class="card control-group">
+              <div class="section-eyebrow">Form Controls</div>
+              <div class="field">
+                <label class="field-label" for="demo-name">Project Name</label>
+                <input id="demo-name" class="input" type="text" value="amansanoj.com" />
+                <span class="field-hint">Uses <code>--input</code> border and <code>--ring</code> focus halo.</span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="demo-email">Invalid Input Example</label>
+                <input id="demo-email" class="input input-error" type="email" value="invalid-email" aria-invalid="true" aria-describedby="demo-email-err" />
+                <span id="demo-email-err" class="field-error">Error: Enter a valid email address.</span>
+              </div>
+              <div class="two-col" style="gap: 0.75rem;">
+                <div class="field">
+                  <label class="field-label" for="demo-select">Theme Mode</label>
+                  <select id="demo-select" class="select">
+                    <option>System Default</option>
+                    <option>Light</option>
+                    <option>Dark</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="demo-disabled">Read-only Token</label>
+                  <input id="demo-disabled" class="input" type="text" value="@amansanoj/brand@4.0.0" disabled />
+                </div>
+              </div>
+              <label class="check-row">
+                <input type="checkbox" checked />
+                <span>Enforce WCAG 2.2 AAA contrast in CI</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="state-grid" aria-label="Interactive state matrix">
+            <div class="state-cell">
+              <span class="state-label">Default</span>
+              <button type="button" class="btn btn-primary">Button</button>
+            </div>
+            <div class="state-cell">
+              <span class="state-label">Hover</span>
+              <button type="button" class="btn state-btn-hover">Button</button>
+            </div>
+            <div class="state-cell">
+              <span class="state-label">Focus-Visible</span>
+              <button type="button" class="btn btn-primary state-btn-focus">Button</button>
+            </div>
+            <div class="state-cell">
+              <span class="state-label">Active</span>
+              <button type="button" class="btn state-btn-active">Button</button>
+            </div>
+            <div class="state-cell">
+              <span class="state-label">Selected</span>
+              <button type="button" class="btn state-btn-selected" aria-pressed="true">Selected</button>
+            </div>
+            <div class="state-cell">
+              <span class="state-label">Disabled</span>
+              <button type="button" class="btn btn-primary" disabled>Disabled</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Surface Hierarchy & Semantic Status -->
+      <section id="surfaces" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow">05 · Surfaces &amp; Status</span>
+            <h2 class="section-title">Surface Hierarchy &amp; Semantic Status</h2>
+            <p class="section-desc">
+              Neutral surfaces establish depth without heavy shadows. Functional
+              status colors communicate system state alongside icons and explicit
+              text labels — never by color alone.
+            </p>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="section-eyebrow" style="margin-bottom: 1rem;">Surface Stepping</div>
+              <div class="surface-stack">
+                <div class="surface-layer" style="background-color: var(--background);">
+                  <span><code>--background</code></span>
+                  <span class="scale-note">Base canvas</span>
+                </div>
+                <div class="surface-layer" style="background-color: var(--card);">
+                  <span><code>--card</code> / <code>--popover</code></span>
+                  <span class="scale-note">Elevated container</span>
+                </div>
+                <div class="surface-layer" style="background-color: var(--muted);">
+                  <span><code>--muted</code></span>
+                  <span class="scale-note">Subtle inset / table header</span>
+                </div>
+                <div class="surface-layer" style="background-color: var(--background); border-width: 2px;">
+                  <span><code>--border</code> / <code>--input</code></span>
+                  <span class="scale-note">Structural hairline</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-eyebrow" style="margin-bottom: 1rem;">Functional Status Colors</div>
+              <div class="status-grid">
+                <div class="status-banner">
+                  <i class="ph-duotone ph-check-circle status-icon" style="color: var(--success);" aria-hidden="true"></i>
+                  <div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                      <span class="status-badge" style="background: var(--success); color: var(--success-foreground);">Success</span>
+                      <code class="scale-note">--success</code>
+                    </div>
+                    <p class="callout-body" style="margin-top: 0.25rem;">All 360 brand tokens validated cleanly.</p>
+                  </div>
+                </div>
+
+                <div class="status-banner">
+                  <i class="ph-duotone ph-warning status-icon" style="color: var(--warning);" aria-hidden="true"></i>
+                  <div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                      <span class="status-badge" style="background: var(--warning); color: var(--warning-foreground);">Warning</span>
+                      <code class="scale-note">--warning</code>
+                    </div>
+                    <p class="callout-body" style="margin-top: 0.25rem;">Use <code>secondary-800</code> for light-mode gold text.</p>
+                  </div>
+                </div>
+
+                <div class="status-banner">
+                  <i class="ph-duotone ph-x-circle status-icon" style="color: var(--destructive);" aria-hidden="true"></i>
+                  <div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                      <span class="status-badge" style="background: var(--destructive); color: var(--destructive-foreground);">Error</span>
+                      <code class="scale-note">--destructive</code>
+                    </div>
+                    <p class="callout-body" style="margin-top: 0.25rem;">Retired burgundy/rose token detected.</p>
+                  </div>
+                </div>
+
+                <div class="status-banner">
+                  <i class="ph-duotone ph-info status-icon" style="color: var(--info);" aria-hidden="true"></i>
+                  <div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                      <span class="status-badge" style="background: var(--info); color: var(--info-foreground);">Info</span>
+                      <code class="scale-note">--info</code>
+                    </div>
+                    <p class="callout-body" style="margin-top: 0.25rem;">Accent remains independent for v3 compatibility.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Accessibility & Contrast -->
+      <section id="accessibility" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow">06 · Accessibility</span>
+            <h2 class="section-title">WCAG 2.2 AAA Contrast Verification</h2>
+            <p class="section-desc">
+              Approved foreground and background pairings target WCAG 2.2 AAA
+              (minimum 7.0:1 for normal text). Automated tests enforce these
+              ratios on every commit; passing color contrast tests does not by
+              itself constitute full WCAG 2.2 AAA conformance.
+            </p>
+          </div>
+
+          <div class="gold-rule-card">
+            <div class="card">
+              <div class="section-eyebrow">Light Mode Gold Text</div>
+              <p class="callout-body" style="margin-top: 0.5rem;">
+                <strong style="color: var(--secondary-800);">Secondary-800 (#5f3a07)</strong>
+                replaces raw gold for text on <code>#fafafa</code>, achieving
+                <strong>9.60:1 (AAA)</strong> without altering <code>#f0a133</code>.
+              </p>
+            </div>
+            <div class="card">
+              <div class="section-eyebrow">Gold-Filled Surfaces</div>
+              <p class="callout-body" style="margin-top: 0.5rem;">
+                <span class="status-badge" style="background: #f0a133; color: #1a1a1a;">#1a1a1a on #f0a133</span>
+                delivers <strong>8.16:1 (AAA)</strong> contrast on vibrant gold
+                buttons and badges in both themes.
+              </p>
+            </div>
+            <div class="card">
+              <div class="section-eyebrow">Dark Mode Gold Text</div>
+              <p class="callout-body" style="margin-top: 0.5rem;">
+                On dark <code>#050505</code> and <code>#0d0d0d</code> surfaces,
+                vibrant <code>#f0a133</code> achieves <strong>9.56:1 (AAA)</strong>
+                directly as text.
+              </p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Theme</th>
+                  <th>Pairing</th>
+                  <th>Foreground</th>
+                  <th>Background</th>
+                  <th>Ratio</th>
+                  <th>Level</th>
+                </tr>
+              </thead>
+              <tbody id="contrast-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Do / Don't Color Usage -->
+      <section id="guidelines" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow">07 · Color Discipline</span>
+            <h2 class="section-title">Correct &amp; Incorrect Usage</h2>
+            <p class="section-desc">
+              Color establishes hierarchy and communicates meaning. Avoid
+              indiscriminately coloring headings, icons, and metadata.
+            </p>
+          </div>
+
+          <div class="two-col">
+            <div class="guideline-card">
+              <span class="guideline-tag guideline-do">
+                <i class="ph-duotone ph-check-circle" aria-hidden="true"></i>
+                Do · Restrained Hierarchy
+              </span>
+              <div class="card-muted" style="padding: 1rem;">
+                <div style="font-family: var(--font-display); font-weight: 600; color: var(--text);">Quarterly Release Summary</div>
+                <p class="callout-body" style="margin-top: 0.25rem;">
+                  Published Dec 18 · <span style="color: var(--secondary-800); font-weight: 600;">v4.0.0</span> in Light, or <span style="color: var(--secondary); font-weight: 600;">#f0a133</span> in Dark.
+                </p>
+                <div style="margin-top: 0.75rem;">
+                  <button type="button" class="btn btn-primary" style="padding: 0.4rem 0.85rem; font-size: 0.8125rem;">Read Changelog</button>
+                </div>
+              </div>
+              <p class="callout-body">
+                Keep titles and metadata neutral, use Primary blue for the main
+                action, and use Secondary gold sparingly for high-value emphasis.
+              </p>
+            </div>
+
+            <div class="guideline-card">
+              <span class="guideline-tag guideline-dont">
+                <i class="ph-duotone ph-x-circle" aria-hidden="true"></i>
+                Don't · Competing Accents &amp; Low Contrast
+              </span>
+              <div class="card-muted" style="padding: 1rem;">
+                <div style="font-family: var(--font-display); font-weight: 600; color: var(--primary);">Quarterly Release Summary</div>
+                <p style="margin: 0.25rem 0 0; font-size: 0.875rem; color: #f0a133;">
+                  Bright #f0a133 text on light #fafafa fails contrast (2.04:1).
+                </p>
+                <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem;">
+                  <button type="button" class="btn" style="background: #f0a133; color: #fafafa; padding: 0.4rem 0.85rem; font-size: 0.8125rem;">White on Gold</button>
+                </div>
+              </div>
+              <p class="callout-body">
+                Never place white text on <code>#f0a133</code> or use raw
+                <code>#f0a133</code> as body text on light surfaces.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Installation, Usage & v3 Migration -->
+      <section id="usage" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow">08 · Integration &amp; Migration</span>
+            <h2 class="section-title">Installation &amp; v3 → v4 Migration</h2>
+            <p class="section-desc">
+              Install the package, import <code>globals.css</code> and the
+              Tailwind preset, and review the breaking visual changes from v3.
+            </p>
+          </div>
+
+          <div class="two-col">
+            <div class="card control-group">
+              <div class="section-eyebrow">Install &amp; Import</div>
+              <div class="code-block"><pre>bun add @amansanoj/brand@4.0.0
+# or
+npm install @amansanoj/brand@4.0.0</pre></div>
+              <div class="code-block"><pre>/* globals.css */
+@import '@amansanoj/brand/globals.css';</pre></div>
+              <div class="code-block"><pre>// tailwind.config.ts
+import brand from '@amansanoj/brand/tailwind'
+export default {
+  ...brand,
+  content: ['./src/**/*.{ts,tsx}'],
+}</pre></div>
+            </div>
+
+            <div class="card control-group">
+              <div class="section-eyebrow">Migration from v3</div>
+              <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.625rem; font-size: 0.875rem; color: var(--muted-foreground);">
+                <li>
+                  <strong style="color: var(--text);">Retired burgundy/rose accent:</strong>
+                  <code>--accent</code> and <code>--accent-50..950</code> now
+                  resolve to the Primary blue values instead of burgundy/rose.
+                </li>
+                <li>
+                  <strong style="color: var(--text);">Light-mode Secondary restored to #f0a133:</strong>
+                  <code>--secondary</code> is <code>#f0a133</code> in both
+                  themes with dark <code>--secondary-foreground</code>
+                  (<code>#1a1a1a</code>, 8.16:1 AAA). Use
+                  <code>--secondary-800</code> (<code>#5f3a07</code>, 9.60:1
+                  AAA) for gold-tinted text on light backgrounds.
+                </li>
+                <li>
+                  <strong style="color: var(--text);">Semantic status tokens added:</strong>
+                  <code>--success</code>, <code>--warning</code>,
+                  <code>--destructive</code>, and <code>--info</code> (plus
+                  <code>-foreground</code> pairs) are available in CSS and
+                  Tailwind.
+                </li>
+                <li>
+                  <strong style="color: var(--text);">80/20 hierarchy:</strong>
+                  Update component surfaces and highlights from 60/30/10 to ~80%
+                  Primary blue / ~20% Secondary gold.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer container">
+      <div>
+        <strong style="font-family: var(--font-display);">© 2026 Aman Sanoj</strong>
+        <span class="scale-note" style="margin-left: 0.75rem;">@amansanoj/brand v4.0.0</span>
+      </div>
+      <div style="display: flex; gap: 1.25rem; font-size: 0.875rem;">
+        <a class="inline-link" href="https://www.npmjs.com/package/@amansanoj/brand" target="_blank" rel="noopener noreferrer">npm</a>
+        <a class="inline-link" href="https://github.com/amansanoj/brand" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="inline-link" href="./tokens.json" target="_blank" rel="noopener noreferrer">tokens.json</a>
+        <a class="inline-link" href="./globals.css" target="_blank" rel="noopener noreferrer">globals.css</a>
+      </div>
+    </footer>
+
+    <div id="copy-toast" class="toast" role="status" aria-live="polite"></div>
 
     <script>
-      // =========================================================================
-      // Config
-      // =========================================================================
+      (() => {
+        const themeToggle = document.getElementById("theme-toggle");
+        const iconSun = document.getElementById("icon-sun");
+        const iconMoon = document.getElementById("icon-moon");
+        const themeLabel = document.getElementById("theme-label");
+        const toast = document.getElementById("copy-toast");
 
-      const TOKENS_URL = "https://unpkg.com/@amansanoj/brand/tokens.json";
+        let copyFormat = "hex";
+        let tokensData = null;
+        let toastTimer = null;
 
-      /** Color categories rendered in this order. */
-      const PALETTE_CATEGORIES = [
-        "primary",
-        "secondary",
-        "accent",
-        "text",
-        "background",
-      ];
+        function currentTheme() {
+          return document.documentElement.classList.contains("dark")
+            ? "dark"
+            : "light";
+        }
 
-      /** Short prose samples that showcase each typeface in context. */
-      const FONT_SAMPLES = {
-        display:
-          "The hum of the warp drive shifted an octave, signaling our arrival at the edge of the known universe.",
-        body: "For three generations, humanity had stared at this exact quadrant through the hazy lenses of orbital telescopes, dreaming of what lay beyond the indigo nebula. Now, pressing my face against the chilled viewport of the Aethelgard, I could see the fracturing crystalline structures of the anomaly with my own eyes. It wasn't just empty space — it was a doorway.",
-        mono: "> INITIALIZING DIAGNOSTICS...\n> HULL INTEGRITY: 98.2%\n> ANOMALY DETECTED:\n  - CLASS: UNKNOWN\n  - SPATIAL DISTORTION: EXTREME\n> AWAITING COMMAND OVERRIDE...",
-      };
-
-      // =========================================================================
-      // DOM references
-      // =========================================================================
-
-      const colorContainer = document.getElementById(
-        "color-palettes-container",
-      );
-      const typoContainer = document.getElementById("typography-container");
-
-      // =========================================================================
-      // Theme
-      // =========================================================================
-
-      const themeToggleBtn = document.getElementById("theme-toggle");
-      const iconSun = document.getElementById("icon-sun");
-      const iconMoon = document.getElementById("icon-moon");
-
-      /** Match icon visibility to the active theme. */
-      function syncThemeIcons() {
-        const isDark = document.documentElement.classList.contains("dark");
-        iconSun.classList.toggle("hidden", !isDark);
-        iconMoon.classList.toggle("hidden", isDark);
-      }
-
-      /** Flip theme, persist it, and update icons. Wrapped in View Transition when available. */
-      function toggleTheme() {
-        const isDark = document.documentElement.classList.toggle("dark");
-        document.documentElement.style.colorScheme = isDark ? "dark" : "light";
-        localStorage.setItem("theme", isDark ? "dark" : "light");
-        syncThemeIcons();
-      }
-
-      syncThemeIcons(); // Run once on load to match the FOUC-prevention script above.
-
-      themeToggleBtn.addEventListener("click", () => {
-        document.startViewTransition
-          ? document.startViewTransition(toggleTheme)
-          : toggleTheme();
-      });
-
-      // =========================================================================
-      // Clipboard
-      // =========================================================================
-
-      /**
-       * Delegate click events on the color grid to handle copy-to-clipboard.
-       * Uses data attributes on the nearest .swatch-card to retrieve the value
-       * for the current theme, avoiding repeated DOM queries.
-       */
-      colorContainer.addEventListener("click", (e) => {
-        const btn = e.target.closest(".copy-btn");
-        if (!btn) return;
-
-        const card = btn.closest(".swatch-card");
-        const format = btn.dataset.format; // "hex" | "rgb" | "oklch"
-        const theme = document.documentElement.classList.contains("dark")
-          ? "Dark"
-          : "Light";
-        const value = card.dataset[`${format}${theme}`]; // e.g. data-hex-light
-
-        navigator.clipboard.writeText(value).then(() => {
-          const originalLabel = btn.textContent;
-          btn.textContent = "Copied!";
-          btn.classList.add(
-            "!bg-accent",
-            "!border-accent",
-            "!text-accent-foreground",
-          );
-
-          setTimeout(() => {
-            btn.textContent = originalLabel;
-            btn.classList.remove(
-              "!bg-accent",
-              "!border-accent",
-              "!text-accent-foreground",
-            );
-          }, 1500);
-        });
-      });
-
-      // =========================================================================
-      // Token helpers
-      // =========================================================================
-
-      /**
-       * Read a single color value from the tokens object.
-       *
-       * @param {object} data      - Parsed tokens.json
-       * @param {'hex'|'rgb'|'oklch'} format
-       * @param {'light'|'dark'} theme
-       * @param {string} category  - e.g. "primary"
-       * @param {string} shade     - "base" | "100" | "200" | …
-       * @returns {string}
-       */
-      function getToken(data, format, theme, category, shade) {
-        // oklch values live directly under data.color[theme];
-        // hex and rgb live under data.color[format][theme].
-        const root =
-          format === "oklch" ? data.color[theme] : data.color[format][theme];
-
-        return shade === "base" ? root.base[category] : root[category][shade];
-      }
-
-      /**
-       * Build a RealTimeColors preview URL from the brand's base tokens.
-       * Encodes text, background, primary, secondary, and accent hex values
-       * plus the display and body font names.
-       *
-       * @param {object} data       - Parsed tokens.json
-       * @param {'light'|'dark'} theme
-       * @returns {string} Full URL
-       */
-      function buildRealTimeColorsUrl(data, theme) {
-        const base = data.color.hex[theme].base;
-        const stripHash = (hex) => hex.replace("#", "");
-
-        const colors = [
-          base.text,
-          base.background,
-          base.primary,
-          base.secondary,
-          base.accent,
-        ]
-          .map(stripHash)
-          .join("-");
-
-        const firstFamily = (str) =>
-          str.split(",")[0].replace(/['"]/g, "").trim();
-        const fonts =
-          `${firstFamily(data.typography.family.display)}-${firstFamily(data.typography.family.body)}`.replace(
-            / /g,
-            "%20",
-          );
-
-        return `https://www.realtimecolors.com/?colors=${colors}&fonts=${fonts}`;
-      }
-
-      // =========================================================================
-      // HTML builders
-      // =========================================================================
-
-      /**
-       * Build the inner markup for one color swatch card.
-       * Stores all theme variants as data attributes so the copy handler
-       * can read them without re-querying the DOM.
-       *
-       * @param {string} shadeName  - Display label, e.g. "Base" | "100"
-       * @param {string} cssVar     - CSS variable reference, e.g. "var(--primary)"
-       * @param {object} tokens     - { hexL, hexD, rgbL, rgbD, oklchL, oklchD }
-       * @returns {string} HTML string
-       */
-      function buildSwatchHTML(shadeName, cssVar, tokens) {
-        const { hexL, hexD, rgbL, rgbD, oklchL, oklchD } = tokens;
-
-        return `
-          <div
-            class="swatch-card flex flex-col rounded-xl border border-border bg-background overflow-hidden"
-            data-hex-light="${hexL}"   data-hex-dark="${hexD}"
-            data-rgb-light="${rgbL}"   data-rgb-dark="${rgbD}"
-            data-oklch-light="${oklchL}" data-oklch-dark="${oklchD}"
-          >
-            <div class="h-20 w-full border-b border-border/50 color-block" style="background-color: ${cssVar}"></div>
-            <div class="p-3 flex flex-col gap-2.5">
-              <span class="font-semibold text-foreground text-sm capitalize">${shadeName}</span>
-              <div class="flex items-center gap-1.5 w-full">
-                <button class="copy-btn flex-1 py-1.5 text-[10px] font-bold tracking-wider bg-muted border border-border text-muted-foreground rounded hover:border-primary hover:bg-primary hover:text-primary-foreground transition-colors" data-format="hex"   aria-label="Copy HEX value">HEX</button>
-                <button class="copy-btn flex-1 py-1.5 text-[10px] font-bold tracking-wider bg-muted border border-border text-muted-foreground rounded hover:border-primary hover:bg-primary hover:text-primary-foreground transition-colors" data-format="rgb"   aria-label="Copy RGB value">RGB</button>
-                <button class="copy-btn flex-1 py-1.5 text-[10px] font-bold tracking-wider bg-muted border border-border text-muted-foreground rounded hover:border-primary hover:bg-primary hover:text-primary-foreground transition-colors" data-format="oklch" aria-label="Copy OKLCH value">OKLCH</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      /**
-       * Build the full markup for one color palette section (e.g. "Primary").
-       * Renders the base swatch first, then all numeric shades in ascending order.
-       *
-       * @param {object} data      - Parsed tokens.json
-       * @param {string} category  - e.g. "primary"
-       * @returns {string} HTML string
-       */
-      function buildPaletteSectionHTML(data, category) {
-        /** Collect all three format values for a given shade in both themes. */
-        const collectTokens = (shade) => ({
-          hexL: getToken(data, "hex", "light", category, shade),
-          hexD: getToken(data, "hex", "dark", category, shade),
-          rgbL: getToken(data, "rgb", "light", category, shade),
-          rgbD: getToken(data, "rgb", "dark", category, shade),
-          oklchL: getToken(data, "oklch", "light", category, shade),
-          oklchD: getToken(data, "oklch", "dark", category, shade),
-        });
-
-        // Base swatch comes first.
-        let swatchesHTML = buildSwatchHTML(
-          "Base",
-          `var(--${category})`,
-          collectTokens("base"),
-        );
-
-        // Numeric shades, sorted ascending (100, 200, 300, …).
-        const numericShades = Object.keys(
-          data.color.hex.light[category] ?? {},
-        ).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
-
-        for (const shade of numericShades) {
-          swatchesHTML += buildSwatchHTML(
-            shade,
-            `var(--${category}-${shade})`,
-            collectTokens(shade),
+        function syncThemeUI() {
+          const isDark = currentTheme() === "dark";
+          iconSun.classList.toggle("hidden", !isDark);
+          iconMoon.classList.toggle("hidden", isDark);
+          themeLabel.textContent = isDark ? "Light" : "Dark";
+          themeToggle.setAttribute(
+            "aria-label",
+            isDark ? "Switch to light mode" : "Switch to dark mode",
           );
         }
 
-        return `
-          <div class="flex flex-col gap-4">
-            <h3 class="text-2xl font-semibold font-display border-b border-border pb-2 capitalize">${category}</h3>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 palette-grid">${swatchesHTML}</div>
-          </div>
-        `;
-      }
+        function toggleTheme() {
+          const isDark = document.documentElement.classList.toggle("dark");
+          document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+          localStorage.setItem("theme", isDark ? "dark" : "light");
+          syncThemeUI();
+          if (tokensData) {
+            renderBaseCards(tokensData);
+            renderScales(tokensData);
+          }
+        }
 
-      /**
-       * Build the markup for the typography section.
-       * Each card shows a sample sentence, the font name, and a Google Fonts link.
-       *
-       * @param {{ display: string, body: string, mono: string }} families
-       *   Font-family CSS strings keyed by role.
-       * @returns {string} HTML string
-       */
-      function buildTypographyHTML(families) {
-        const sizeByRole = {
-          display: "text-4xl md:text-5xl",
-          body: "text-xl md:text-2xl",
-          mono: "text-lg md:text-xl",
-        };
+        syncThemeUI();
+        themeToggle.addEventListener("click", () => {
+          const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+          if (!reduceMotion && document.startViewTransition) {
+            document.startViewTransition(toggleTheme);
+          } else {
+            toggleTheme();
+          }
+        });
 
-        const extraByRole = {
-          display: "leading-relaxed",
-          body: "leading-relaxed",
-          mono: "whitespace-pre-wrap",
-        };
+        function showToast(message) {
+          toast.textContent = message;
+          toast.classList.add("is-visible");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toast.classList.remove("is-visible");
+          }, 1600);
+        }
 
-        const cards = Object.entries(families)
-          .map(([role, fontStack]) => {
-            const fontName = fontStack
-              .split(",")[0]
-              .replace(/['"]/g, "")
-              .trim();
-            const googleFontsUrl = `https://fonts.google.com/specimen/${fontName.replace(/ /g, "+")}`;
-            const sample = FONT_SAMPLES[role] ?? "";
+        function copyText(value, triggerEl) {
+          navigator.clipboard.writeText(value).then(() => {
+            showToast(`Copied ${value}`);
+            if (triggerEl) {
+              triggerEl.classList.add("is-copied");
+              setTimeout(() => triggerEl.classList.remove("is-copied"), 1200);
+            }
+          });
+        }
 
-            return `
-            <div class="swatch-card flex flex-col rounded-xl border border-border bg-background overflow-hidden">
-              <div class="w-full border-b border-border/50 p-6 md:p-8 bg-muted/30 min-h-[160px] flex items-center">
-                <p class="${sizeByRole[role]} text-foreground font-${role} ${extraByRole[role]}">${sample}</p>
-              </div>
-              <div class="p-4 flex items-center justify-between w-full">
-                <div class="flex flex-col gap-0.5">
-                  <span class="font-semibold text-foreground text-sm capitalize">${role}</span>
-                  <span class="text-xs text-muted-foreground truncate">${fontName}</span>
+        function getVal(data, format, theme, family, shade) {
+          if (format === "css") {
+            return shade === "base" ? `var(--${family})` : `var(--${family}-${shade})`;
+          }
+          const root = format === "oklch" ? data.color[theme] : data.color[format][theme];
+          return shade === "base" ? root.base[family] : root[family][shade];
+        }
+
+        function renderBaseCards(data) {
+          const theme = currentTheme();
+          const container = document.getElementById("base-cards-container");
+          const specs = [
+            {
+              family: "primary",
+              title: "Primary — Brand Blue",
+              fgVar: "var(--primary-foreground)",
+              role: "Identity, headings, primary actions, links, hover/focus/selected states, and technical diagrams (~80%).",
+            },
+            {
+              family: "secondary",
+              title: "Secondary — Brand Gold",
+              fgVar: "var(--secondary-foreground)",
+              role: "Deliberate emphasis, highlights, complementary graphics, and secondary surfaces (~20%).",
+            },
+          ];
+
+          container.innerHTML = specs
+            .map((s) => {
+              const hex = getVal(data, "hex", theme, s.family, "base");
+              const rgb = getVal(data, "rgb", theme, s.family, "base");
+              const oklch = getVal(data, "oklch", theme, s.family, "base");
+              const cssVar = `var(--${s.family})`;
+              return `
+                <article class="base-card">
+                  <div class="base-swatch" style="background-color: var(--${s.family}); color: ${s.fgVar};">
+                    <span class="base-swatch-label">${s.title}</span>
+                    <span class="base-swatch-hex">${hex}</span>
+                  </div>
+                  <div class="base-body">
+                    <p class="callout-body">${s.role}</p>
+                    <div class="token-copy-row">
+                      <button type="button" class="copy-chip" data-copy="${hex}">${hex}</button>
+                      <button type="button" class="copy-chip" data-copy="${rgb}">${rgb}</button>
+                      <button type="button" class="copy-chip" data-copy="${oklch}">${oklch}</button>
+                      <button type="button" class="copy-chip" data-copy="${cssVar}">${cssVar}</button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+        }
+
+        function renderScales(data) {
+          const theme = currentTheme();
+          const container = document.getElementById("scales-container");
+          const families = [
+            { key: "primary", note: "Main brand scale (blue)" },
+            { key: "secondary", note: "Supporting emphasis scale (gold)" },
+            { key: "accent", note: "Explicit blue compatibility scale (no aliasing)" },
+            { key: "text", note: "Neutral ink & typography scale" },
+            { key: "background", note: "Neutral surface & border scale" },
+          ];
+          const steps = ["base", "50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
+
+          container.innerHTML = families
+            .map((fam) => {
+              const items = steps
+                .map((step) => {
+                  const val = getVal(data, copyFormat, theme, fam.key, step);
+                  const cssVar = step === "base" ? `var(--${fam.key})` : `var(--${fam.key}-${step})`;
+                  return `
+                    <button
+                      type="button"
+                      class="swatch-btn"
+                      data-copy="${val}"
+                      aria-label="Copy ${fam.key} ${step}: ${val}"
+                    >
+                      <span class="swatch-color" style="background-color: ${cssVar};"></span>
+                      <span class="swatch-meta">
+                        <span class="swatch-step">${step === "base" ? "Base" : step}</span>
+                        <span class="swatch-val">${val}</span>
+                      </span>
+                    </button>
+                  `;
+                })
+                .join("");
+
+              return `
+                <div>
+                  <div class="scale-header">
+                    <h3 class="scale-name">${fam.key}</h3>
+                    <span class="scale-note">${fam.note}</span>
+                  </div>
+                  <div class="scale-grid">${items}</div>
                 </div>
-                <a href="${googleFontsUrl}" target="_blank" rel="noopener noreferrer"
-                  class="text-muted-foreground hover:text-foreground transition-colors p-1"
-                  aria-label="Open ${fontName} on Google Fonts">
-                  <i class="ph-duotone ph-arrow-up-right text-[1.25rem]"></i>
-                </a>
-              </div>
-            </div>
-          `;
-          })
-          .join("");
-
-        return `<div class="flex flex-col gap-6">${cards}</div>`;
-      }
-
-      // =========================================================================
-      // Bootstrap
-      // =========================================================================
-
-      /**
-       * Fetch brand tokens from the NPM CDN, then render colors and typography.
-       * On failure, surfaces an error message inline rather than a silent break.
-       */
-      async function init() {
-        try {
-          const response = await fetch(TOKENS_URL);
-          if (!response.ok)
-            throw new Error(`Unexpected response: HTTP ${response.status}`);
-
-          const data = await response.json();
-
-          // Wire up RealTimeColors preview buttons and reveal them.
-          document.getElementById("rt-link-light").href =
-            buildRealTimeColorsUrl(data, "light");
-          document.getElementById("rt-link-dark").href = buildRealTimeColorsUrl(
-            data,
-            "dark",
-          );
-          document
-            .getElementById("rt-buttons-container")
-            .classList.remove("hidden");
-
-          // Render color palettes.
-          colorContainer.innerHTML = PALETTE_CATEGORIES.map((cat) =>
-            buildPaletteSectionHTML(data, cat),
-          ).join("");
-
-          // Render typography cards.
-          typoContainer.innerHTML = buildTypographyHTML(data.typography.family);
-        } catch (err) {
-          console.error("Failed to load brand tokens:", err);
-          colorContainer.insertAdjacentHTML(
-            "beforeend",
-            `<p class="text-destructive">Couldn't load brand tokens from the NPM registry. Check your connection and try again.</p>`,
-          );
+              `;
+            })
+            .join("");
         }
-      }
 
-      window.addEventListener("load", init);
+        function luminance(hex) {
+          const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+          const rgb = [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16) / 255));
+          return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
+        }
+
+        function contrastRatio(a, b) {
+          const x = luminance(a);
+          const y = luminance(b);
+          return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+        }
+
+        function renderContrastTable(data) {
+          const light = data.color.hex.light;
+          const dark = data.color.hex.dark;
+          const rows = [
+            ["Light", "text on background", light.base.text, light.base.background],
+            ["Light", "primary on background", light.base.primary, light.base.background],
+            ["Light", "accent on background", light.base.accent, light.base.background],
+            ["Light", "primary-foreground on primary", light.base.background, light.base.primary],
+            ["Light", "secondary-foreground on secondary", light.base.text, light.base.secondary],
+            ["Light", "secondary-800 on background", light.secondary["800"], light.base.background],
+            ["Light", "secondary-800 on secondary-50", light.secondary["800"], light.secondary["50"]],
+            ["Light", "text-700 (muted-fg) on background", light.text["700"], light.base.background],
+            ["Dark", "text on background", dark.base.text, dark.base.background],
+            ["Dark", "primary on background", dark.base.primary, dark.base.background],
+            ["Dark", "accent on background", dark.base.accent, dark.base.background],
+            ["Dark", "primary-foreground on primary", dark.base.background, dark.base.primary],
+            ["Dark", "secondary on background", dark.base.secondary, dark.base.background],
+            ["Dark", "secondary-foreground on secondary", dark.base.background, dark.base.secondary],
+            ["Dark", "text-300 (muted-fg) on background", dark.text["300"], dark.base.background],
+          ];
+
+          document.getElementById("contrast-table-body").innerHTML = rows
+            .map(([theme, label, fg, bg]) => {
+              const r = contrastRatio(fg, bg);
+              const badge = r >= 7 ? '<span class="badge-aaa">AAA</span>' : '<span class="badge-warn">AA</span>';
+              return `
+                <tr>
+                  <td>${theme}</td>
+                  <td>${label}</td>
+                  <td><code>${fg}</code></td>
+                  <td><code>${bg}</code></td>
+                  <td><strong>${r.toFixed(2)}:1</strong></td>
+                  <td>${badge}</td>
+                </tr>
+              `;
+            })
+            .join("");
+        }
+
+        document.addEventListener("click", (e) => {
+          const copyTarget = e.target.closest("[data-copy]");
+          if (copyTarget) {
+            copyText(copyTarget.dataset.copy, copyTarget);
+            return;
+          }
+          const fmtBtn = e.target.closest("[data-copy-format]");
+          if (fmtBtn) {
+            copyFormat = fmtBtn.dataset.copyFormat;
+            document.querySelectorAll("[data-copy-format]").forEach((btn) => {
+              btn.setAttribute("aria-pressed", String(btn === fmtBtn));
+            });
+            if (tokensData) renderScales(tokensData);
+          }
+        });
+
+        fetch("./tokens.json")
+          .then((res) => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+          })
+          .then((data) => {
+            tokensData = data;
+            renderBaseCards(data);
+            renderScales(data);
+            renderContrastTable(data);
+          })
+          .catch((err) => {
+            console.error("Failed to load tokens.json:", err);
+          });
+      })();
     </script>
   </body>
 </html>
