@@ -2,11 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>@amansanoj/brand — Design System Reference (v4.0.0)</title>
     <meta
       name="description"
-      content="Technical design system specification for @amansanoj/brand v4.0.0: primary blue and secondary gold tokens, typography, foundations, components, and WCAG 2.2 AAA contrast verification."
+      content="A design system for Aman Sanoj's digital products. Shared foundations for color, typography, identity, and accessible interfaces."
     />
     <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
     <link rel="stylesheet" href="./globals.css" />
@@ -34,15 +34,17 @@
           <button
             id="drawer-toggle"
             type="button"
-            class="icon-btn"
+            class="icon-control"
             aria-expanded="false"
             aria-controls="sidebar-nav-rail"
-            aria-label="Toggle navigation menu"
+            aria-label="Open navigation menu"
           >
-            Menu
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
           </button>
           <a href="#overview" class="brand-lockup">
-            <svg class="brand-mark" width="28" height="16" viewBox="0 0 300 167" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <svg class="brand-mark" width="26" height="15" viewBox="0 0 300 167" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M4.84481 163.801C3.46058 163.801 2.30705 163.339 1.38423 162.417C0.461411 161.34 0 160.186 0 158.956C0 158.187 0.0769018 157.495 0.230705 156.88L55.1386 8.5361C55.6 6.84427 56.5228 5.38313 57.9071 4.1527C59.2913 2.92227 61.2139 2.30705 63.6747 2.30705H93.205C95.6659 2.30705 97.5884 2.92227 98.9726 4.1527C100.357 5.38313 101.28 6.84427 101.741 8.5361L156.649 156.88C156.803 157.495 156.88 158.187 156.88 158.956C156.88 160.186 156.418 161.34 155.495 162.417C154.573 163.339 153.419 163.801 152.035 163.801H128.042C125.734 163.801 124.043 163.263 122.966 162.186C121.889 161.109 121.197 160.11 120.89 159.187L110.969 133.348H45.9104L35.9901 159.187C35.6824 160.11 34.9903 161.109 33.9137 162.186C32.8371 163.263 31.1452 163.801 28.8382 163.801H4.84481ZM54.4465 103.587H102.203L78.4399 37.1436L54.4465 103.587Z" fill="currentColor" />
               <path d="M232.403 166.108C217.638 166.108 205.257 163.955 195.26 159.648C185.416 155.342 177.957 149.728 172.881 142.807C167.806 135.886 165.114 128.503 164.807 120.659C164.807 119.429 165.268 118.352 166.191 117.429C167.114 116.352 168.267 115.814 169.651 115.814H194.337C196.336 115.814 197.874 116.276 198.951 117.198C200.028 117.967 201.027 118.967 201.95 120.198C203.027 122.812 204.719 125.35 207.026 127.811C209.487 130.272 212.793 132.348 216.946 134.04C221.099 135.578 226.251 136.347 232.403 136.347C242.401 136.347 249.86 134.732 254.782 131.502C259.857 128.272 262.395 123.889 262.395 118.352C262.395 114.353 261.011 111.123 258.242 108.662C255.628 106.201 251.398 103.971 245.554 101.972C239.863 99.9724 232.249 97.8191 222.714 95.5121C211.178 93.0512 201.335 89.8982 193.183 86.0531C185.186 82.0542 179.11 76.9787 174.958 70.8266C170.959 64.5206 168.959 56.7535 168.959 47.5253C168.959 38.2971 171.497 30.1455 176.573 23.0706C181.648 15.8418 188.8 10.2279 198.028 6.22905C207.256 2.07635 218.253 0 231.019 0C241.324 0 250.398 1.38423 258.242 4.1527C266.24 6.92117 272.854 10.5356 278.083 14.9959C283.466 19.4562 287.542 24.2241 290.31 29.2996C293.079 34.3751 294.54 39.2968 294.694 44.0647C294.694 45.2952 294.232 46.4487 293.31 47.5253C292.387 48.4481 291.233 48.9096 289.849 48.9096H264.01C262.472 48.9096 261.088 48.602 259.857 47.9867C258.627 47.3715 257.627 46.2949 256.858 44.7569C255.935 40.758 253.167 37.2974 248.553 34.3751C244.092 31.299 238.248 29.761 231.019 29.761C223.483 29.761 217.484 31.1452 213.024 33.9137C208.718 36.6822 206.564 40.9118 206.564 46.6025C206.564 50.2938 207.641 53.4468 209.794 56.0614C212.101 58.5223 215.869 60.7524 221.099 62.7519C226.482 64.5975 233.557 66.6739 242.324 68.9809C255.858 71.7494 266.855 75.0562 275.315 78.9013C283.774 82.7464 290.003 87.745 294.002 93.8971C298.001 99.8955 300 107.509 300 116.737C300 127.042 297.078 135.886 291.233 143.268C285.542 150.651 277.622 156.341 267.471 160.34C257.473 164.185 245.784 166.108 232.403 166.108Z" fill="currentColor" />
             </svg>
@@ -50,25 +52,46 @@
           </a>
         </div>
         <div class="mobile-bar-right">
-          <button type="button" class="icon-btn js-mobile-theme" aria-label="Toggle color theme">Theme</button>
+          <button type="button" class="icon-control js-mobile-theme" aria-label="Toggle color theme">
+            <svg class="js-icon-sun hidden" width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6" />
+              <path d="M10 2V4M10 16V18M2 10H4M16 10H18M4.34 4.34L5.76 5.76M14.24 14.24L15.66 15.66M15.66 4.34L14.24 5.76M5.76 14.24L4.34 15.66" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <svg class="js-icon-moon hidden" width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M16.5 12.2A6.8 6.8 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+          </button>
         </div>
       </header>
 
       <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
 
-      <!-- Persistent Left Sidebar Rail -->
+      <!-- Persistent Sidebar Rail / Mobile Drawer -->
       <aside id="sidebar-nav-rail" class="sidebar" aria-label="Documentation navigation">
         <div>
-          <a href="#overview" class="brand-lockup">
-            <svg class="brand-mark" width="32" height="18" viewBox="0 0 300 167" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M4.84481 163.801C3.46058 163.801 2.30705 163.339 1.38423 162.417C0.461411 161.34 0 160.186 0 158.956C0 158.187 0.0769018 157.495 0.230705 156.88L55.1386 8.5361C55.6 6.84427 56.5228 5.38313 57.9071 4.1527C59.2913 2.92227 61.2139 2.30705 63.6747 2.30705H93.205C95.6659 2.30705 97.5884 2.92227 98.9726 4.1527C100.357 5.38313 101.28 6.84427 101.741 8.5361L156.649 156.88C156.803 157.495 156.88 158.187 156.88 158.956C156.88 160.186 156.418 161.34 155.495 162.417C154.573 163.339 153.419 163.801 152.035 163.801H128.042C125.734 163.801 124.043 163.263 122.966 162.186C121.889 161.109 121.197 160.11 120.89 159.187L110.969 133.348H45.9104L35.9901 159.187C35.6824 160.11 34.9903 161.109 33.9137 162.186C32.8371 163.263 31.1452 163.801 28.8382 163.801H4.84481ZM54.4465 103.587H102.203L78.4399 37.1436L54.4465 103.587Z" fill="currentColor" />
-              <path d="M232.403 166.108C217.638 166.108 205.257 163.955 195.26 159.648C185.416 155.342 177.957 149.728 172.881 142.807C167.806 135.886 165.114 128.503 164.807 120.659C164.807 119.429 165.268 118.352 166.191 117.429C167.114 116.352 168.267 115.814 169.651 115.814H194.337C196.336 115.814 197.874 116.276 198.951 117.198C200.028 117.967 201.027 118.967 201.95 120.198C203.027 122.812 204.719 125.35 207.026 127.811C209.487 130.272 212.793 132.348 216.946 134.04C221.099 135.578 226.251 136.347 232.403 136.347C242.401 136.347 249.86 134.732 254.782 131.502C259.857 128.272 262.395 123.889 262.395 118.352C262.395 114.353 261.011 111.123 258.242 108.662C255.628 106.201 251.398 103.971 245.554 101.972C239.863 99.9724 232.249 97.8191 222.714 95.5121C211.178 93.0512 201.335 89.8982 193.183 86.0531C185.186 82.0542 179.11 76.9787 174.958 70.8266C170.959 64.5206 168.959 56.7535 168.959 47.5253C168.959 38.2971 171.497 30.1455 176.573 23.0706C181.648 15.8418 188.8 10.2279 198.028 6.22905C207.256 2.07635 218.253 0 231.019 0C241.324 0 250.398 1.38423 258.242 4.1527C266.24 6.92117 272.854 10.5356 278.083 14.9959C283.466 19.4562 287.542 24.2241 290.31 29.2996C293.079 34.3751 294.54 39.2968 294.694 44.0647C294.694 45.2952 294.232 46.4487 293.31 47.5253C292.387 48.4481 291.233 48.9096 289.849 48.9096H264.01C262.472 48.9096 261.088 48.602 259.857 47.9867C258.627 47.3715 257.627 46.2949 256.858 44.7569C255.935 40.758 253.167 37.2974 248.553 34.3751C244.092 31.299 238.248 29.761 231.019 29.761C223.483 29.761 217.484 31.1452 213.024 33.9137C208.718 36.6822 206.564 40.9118 206.564 46.6025C206.564 50.2938 207.641 53.4468 209.794 56.0614C212.101 58.5223 215.869 60.7524 221.099 62.7519C226.482 64.5975 233.557 66.6739 242.324 68.9809C255.858 71.7494 266.855 75.0562 275.315 78.9013C283.774 82.7464 290.003 87.745 294.002 93.8971C298.001 99.8955 300 107.509 300 116.737C300 127.042 297.078 135.886 291.233 143.268C285.542 150.651 277.622 156.341 267.471 160.34C257.473 164.185 245.784 166.108 232.403 166.108Z" fill="currentColor" />
-            </svg>
-            <div>
-              <span class="brand-title">@amansanoj/brand</span>
-              <span class="brand-version">4.0.0</span>
-            </div>
-          </a>
+          <div class="sidebar-top-row">
+            <a href="#overview" class="brand-lockup">
+              <svg class="brand-mark" width="28" height="16" viewBox="0 0 300 167" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M4.84481 163.801C3.46058 163.801 2.30705 163.339 1.38423 162.417C0.461411 161.34 0 160.186 0 158.956C0 158.187 0.0769018 157.495 0.230705 156.88L55.1386 8.5361C55.6 6.84427 56.5228 5.38313 57.9071 4.1527C59.2913 2.92227 61.2139 2.30705 63.6747 2.30705H93.205C95.6659 2.30705 97.5884 2.92227 98.9726 4.1527C100.357 5.38313 101.28 6.84427 101.741 8.5361L156.649 156.88C156.803 157.495 156.88 158.187 156.88 158.956C156.88 160.186 156.418 161.34 155.495 162.417C154.573 163.339 153.419 163.801 152.035 163.801H128.042C125.734 163.801 124.043 163.263 122.966 162.186C121.889 161.109 121.197 160.11 120.89 159.187L110.969 133.348H45.9104L35.9901 159.187C35.6824 160.11 34.9903 161.109 33.9137 162.186C32.8371 163.263 31.1452 163.801 28.8382 163.801H4.84481ZM54.4465 103.587H102.203L78.4399 37.1436L54.4465 103.587Z" fill="currentColor" />
+                <path d="M232.403 166.108C217.638 166.108 205.257 163.955 195.26 159.648C185.416 155.342 177.957 149.728 172.881 142.807C167.806 135.886 165.114 128.503 164.807 120.659C164.807 119.429 165.268 118.352 166.191 117.429C167.114 116.352 168.267 115.814 169.651 115.814H194.337C196.336 115.814 197.874 116.276 198.951 117.198C200.028 117.967 201.027 118.967 201.95 120.198C203.027 122.812 204.719 125.35 207.026 127.811C209.487 130.272 212.793 132.348 216.946 134.04C221.099 135.578 226.251 136.347 232.403 136.347C242.401 136.347 249.86 134.732 254.782 131.502C259.857 128.272 262.395 123.889 262.395 118.352C262.395 114.353 261.011 111.123 258.242 108.662C255.628 106.201 251.398 103.971 245.554 101.972C239.863 99.9724 232.249 97.8191 222.714 95.5121C211.178 93.0512 201.335 89.8982 193.183 86.0531C185.186 82.0542 179.11 76.9787 174.958 70.8266C170.959 64.5206 168.959 56.7535 168.959 47.5253C168.959 38.2971 171.497 30.1455 176.573 23.0706C181.648 15.8418 188.8 10.2279 198.028 6.22905C207.256 2.07635 218.253 0 231.019 0C241.324 0 250.398 1.38423 258.242 4.1527C266.24 6.92117 272.854 10.5356 278.083 14.9959C283.466 19.4562 287.542 24.2241 290.31 29.2996C293.079 34.3751 294.54 39.2968 294.694 44.0647C294.694 45.2952 294.232 46.4487 293.31 47.5253C292.387 48.4481 291.233 48.9096 289.849 48.9096H264.01C262.472 48.9096 261.088 48.602 259.857 47.9867C258.627 47.3715 257.627 46.2949 256.858 44.7569C255.935 40.758 253.167 37.2974 248.553 34.3751C244.092 31.299 238.248 29.761 231.019 29.761C223.483 29.761 217.484 31.1452 213.024 33.9137C208.718 36.6822 206.564 40.9118 206.564 46.6025C206.564 50.2938 207.641 53.4468 209.794 56.0614C212.101 58.5223 215.869 60.7524 221.099 62.7519C226.482 64.5975 233.557 66.6739 242.324 68.9809C255.858 71.7494 266.855 75.0562 275.315 78.9013C283.774 82.7464 290.003 87.745 294.002 93.8971C298.001 99.8955 300 107.509 300 116.737C300 127.042 297.078 135.886 291.233 143.268C285.542 150.651 277.622 156.341 267.471 160.34C257.473 164.185 245.784 166.108 232.403 166.108Z" fill="currentColor" />
+              </svg>
+              <span class="brand-meta">
+                <span class="brand-title">@amansanoj/brand</span>
+                <span class="brand-version">4.0.0</span>
+              </span>
+            </a>
+
+            <button
+              id="drawer-close"
+              type="button"
+              class="icon-control drawer-close-btn"
+              aria-label="Close navigation menu"
+            >
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
 
           <nav class="sidebar-nav" aria-label="Sections">
             <a href="#overview" class="sidebar-link" aria-current="location">Overview</a>
@@ -85,8 +108,19 @@
 
         <div class="sidebar-footer">
           <div class="theme-switch" role="group" aria-label="Color theme">
-            <button type="button" class="theme-switch-btn" data-set-theme="light" aria-pressed="true">Light</button>
-            <button type="button" class="theme-switch-btn" data-set-theme="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="theme-switch-btn" data-set-theme="light" aria-pressed="true">
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6" />
+                <path d="M10 2V4M10 16V18M2 10H4M16 10H18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+              Light
+            </button>
+            <button type="button" class="theme-switch-btn" data-set-theme="dark" aria-pressed="false">
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M16.5 12.2A6.8 6.8 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              </svg>
+              Dark
+            </button>
           </div>
           <div class="sidebar-links-row">
             <a class="quiet-link" href="https://www.npmjs.com/package/@amansanoj/brand" target="_blank" rel="noopener noreferrer">npm</a>
@@ -103,11 +137,9 @@
         <section id="overview" class="doc-section">
           <h1 class="doc-h1">@amansanoj/brand</h1>
           <p class="doc-lead">
-            Personal design system and token package for Aman Sanoj's web
-            applications. Version 4.0.0 standardizes the visual identity around
-            two brand colors — Primary blue and Secondary gold — retiring the v3
-            burgundy/rose accent while preserving all five explicit token
-            families and shadcn/ui CSS custom properties.
+            A design system for Aman Sanoj's digital products. Shared
+            foundations for color, typography, identity, and accessible
+            interfaces.
           </p>
 
           <div class="spec-strip">
@@ -129,31 +161,37 @@
             </div>
           </div>
 
-          <div class="overview-links">
-            <a
-              class="inline-link"
-              href="https://www.realtimecolors.com/?colors=1a1a1a-fafafa-263450-f0a133-263450&fonts=Instrument%20Sans-Geist"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Realtime Colors (Light)
-            </a>
-            <a
-              class="inline-link"
-              href="https://www.realtimecolors.com/?colors=e6e6e6-050505-afbdd9-f0a133-afbdd9&fonts=Instrument%20Sans-Geist"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Realtime Colors (Dark)
-            </a>
-            <a
-              class="inline-link"
-              href="https://amansanoj.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              amansanoj.com
-            </a>
+          <div class="overview-bar">
+            <div class="install-inline">
+              <code>bun add @amansanoj/brand</code>
+              <button type="button" class="copy-chip" data-copy="bun add @amansanoj/brand">Copy</button>
+            </div>
+            <div class="overview-links">
+              <a
+                class="inline-link"
+                href="https://www.realtimecolors.com/?colors=1a1a1a-fafafa-263450-f0a133-263450&fonts=Instrument%20Sans-Geist"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Realtime Colors (Light)
+              </a>
+              <a
+                class="inline-link"
+                href="https://www.realtimecolors.com/?colors=e6e6e6-050505-afbdd9-f0a133-afbdd9&fonts=Instrument%20Sans-Geist"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Realtime Colors (Dark)
+              </a>
+              <a
+                class="inline-link"
+                href="https://amansanoj.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                amansanoj.com
+              </a>
+            </div>
           </div>
         </section>
 
@@ -161,9 +199,9 @@
         <section id="identity" class="doc-section">
           <h2 class="doc-h2">Identity &amp; Logo</h2>
           <p class="doc-lead">
-            The <code>AS</code> monogram (<code>300×167</code> viewBox) is the
-            sole official mark exported at <code>@amansanoj/brand/assets/logo.svg</code>.
-            Render it in Primary blue or high-contrast neutral monochrome.
+            The <code>AS</code> monogram (<code>300×167</code> viewBox) is
+            exported at <code>@amansanoj/brand/assets/logo.svg</code>. Render
+            it in Primary blue or high-contrast neutral monochrome.
           </p>
 
           <div class="logo-specimens">
@@ -249,7 +287,7 @@
                   <span class="logo-caption-meta">16px</span>
                 </div>
               </div>
-              <span class="field-hint">Source asset: <code>./assets/logo.svg</code> (original artwork preserved).</span>
+              <span class="field-hint">Source asset: <code>./assets/logo.svg</code></span>
             </div>
           </div>
         </section>
@@ -283,9 +321,9 @@
 
           <h3 class="doc-h3">Complete 50–950 Shade Matrix</h3>
           <p class="doc-p">
-            <code>accent</code> preserves backwards compatibility using the
-            explicit blue values and introduces no third chromatic palette.
-            Select a format and click any swatch to copy.
+            <code>accent</code> uses explicit blue values for backwards
+            compatibility and introduces no third chromatic palette. Select a
+            format and tap or click any swatch to copy.
           </p>
 
           <div class="matrix-controls">
@@ -295,7 +333,7 @@
               <button type="button" class="segmented-btn" data-copy-format="oklch" aria-pressed="false">OKLCH</button>
               <button type="button" class="segmented-btn" data-copy-format="css" aria-pressed="false">CSS</button>
             </div>
-            <span class="field-hint">Hover or focus any swatch to inspect all formats and contrast ratios.</span>
+            <span class="field-hint">Tap, hover, or focus any swatch to inspect all formats.</span>
           </div>
 
           <div id="token-inspector" class="token-inspector" aria-live="polite">
@@ -307,9 +345,13 @@
             <span id="insp-cr">on #fafafa: 11.91:1 · on #050505: 1.77:1</span>
           </div>
 
-          <div class="scale-scroll">
+          <!-- Desktop Contiguous Matrix (>= 768px) -->
+          <div class="scale-desktop-wrap">
             <table class="scale-matrix" id="scale-matrix"></table>
           </div>
+
+          <!-- Mobile Touch Scales (< 768px) -->
+          <div id="scale-mobile" class="scale-mobile-wrap"></div>
         </section>
 
         <!-- 4. Typography -->
@@ -326,8 +368,8 @@
               <span>--font-display · 'Instrument Sans', sans-serif</span>
             </div>
             <p class="specimen-display">
-              ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />
-              abcdefghijklmnopqrstuvwxyz 0123456789
+              A B C D E F G H I J K L M N O P Q R S T U V W X Y Z<br />
+              a b c d e f g h i j k l m n o p q r s t u v w x y z · 0 1 2 3 4 5 6 7 8 9
             </p>
             <div class="weight-strip" style="font-family: var(--font-display);">
               <span style="font-weight: 400;">400 Regular</span>
@@ -516,7 +558,7 @@
                 </svg>
                 <div>
                   <strong>Success</strong> · <code>--success</code>
-                  <div class="field-hint">All 360 tokens match the v4.0.0 specification.</div>
+                  <div class="field-hint">All 360 tokens match the package specification.</div>
                 </div>
               </div>
               <div class="status-row">
@@ -577,7 +619,7 @@
             Thresholds for normal text: <code>AAA &gt;= 7.0:1</code> · <code>AA &gt;= 4.5:1</code> · <code>AA Large &gt;= 3.0:1</code> · <code>Fail &lt; 3.0:1</code>. Intentionally failing examples are marked explicitly.
           </p>
           <div class="table-wrap">
-            <table class="doc-table">
+            <table class="doc-table doc-table-stack">
               <thead>
                 <tr>
                   <th>Theme</th>
@@ -654,7 +696,7 @@
           </p>
 
           <div class="table-wrap" style="margin-top: 1.5rem;">
-            <table class="doc-table">
+            <table class="doc-table doc-table-stack">
               <thead>
                 <tr>
                   <th>Area</th>
@@ -664,29 +706,29 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><code>--accent</code> &amp; <code>50–950</code></td>
-                  <td>Retired burgundy / rose palette</td>
-                  <td>Explicit Primary blue (<code>#263450</code> / <code>#afbdd9</code>)</td>
+                  <td data-label="Area"><code>--accent</code> &amp; <code>50–950</code></td>
+                  <td data-label="v3.x">Retired burgundy / rose palette</td>
+                  <td data-label="v4.0.0">Explicit Primary blue (<code>#263450</code> / <code>#afbdd9</code>)</td>
                 </tr>
                 <tr>
-                  <td>Light <code>--secondary</code></td>
-                  <td>Darkened amber</td>
-                  <td>Vibrant gold (<code>#f0a133</code>); use <code>--secondary-800</code> for light text</td>
+                  <td data-label="Area">Light <code>--secondary</code></td>
+                  <td data-label="v3.x">Darkened amber</td>
+                  <td data-label="v4.0.0">Vibrant gold (<code>#f0a133</code>); use <code>--secondary-800</code> for light text</td>
                 </tr>
                 <tr>
-                  <td>Light <code>--secondary-foreground</code></td>
-                  <td>Light ink (<code>#fafafa</code>)</td>
-                  <td>Dark ink (<code>#1a1a1a</code>, 8.17:1 AAA on gold)</td>
+                  <td data-label="Area">Light <code>--secondary-foreground</code></td>
+                  <td data-label="v3.x">Light ink (<code>#fafafa</code>)</td>
+                  <td data-label="v4.0.0">Dark ink (<code>#1a1a1a</code>, 8.17:1 AAA on gold)</td>
                 </tr>
                 <tr>
-                  <td>Status Tokens</td>
-                  <td><code>--destructive</code> only</td>
-                  <td>Added <code>--success</code>, <code>--warning</code>, <code>--info</code> (+ <code>-foreground</code>)</td>
+                  <td data-label="Area">Status Tokens</td>
+                  <td data-label="v3.x"><code>--destructive</code> only</td>
+                  <td data-label="v4.0.0">Added <code>--success</code>, <code>--warning</code>, <code>--info</code> (+ <code>-foreground</code>)</td>
                 </tr>
                 <tr>
-                  <td>Color Balance</td>
-                  <td>60 / 30 / 10 (with rose accent)</td>
-                  <td>~80 / 20 Primary blue to Secondary gold</td>
+                  <td data-label="Area">Color Balance</td>
+                  <td data-label="v3.x">60 / 30 / 10 (with rose accent)</td>
+                  <td data-label="v4.0.0">~80 / 20 Primary blue to Secondary gold</td>
                 </tr>
               </tbody>
             </table>
@@ -703,6 +745,7 @@
         const sidebar = document.getElementById("sidebar-nav-rail");
         const backdrop = document.getElementById("sidebar-backdrop");
         const drawerToggle = document.getElementById("drawer-toggle");
+        const drawerClose = document.getElementById("drawer-close");
         const mobileThemeBtn = document.querySelector(".js-mobile-theme");
         const themeButtons = document.querySelectorAll("[data-set-theme]");
 
@@ -720,16 +763,24 @@
           document.documentElement.style.colorScheme = isDark ? "dark" : "light";
           localStorage.setItem("theme", next);
           syncThemeControls();
-          if (tokensData) renderScaleMatrix(tokensData);
+          if (tokensData) {
+            renderScaleMatrix(tokensData);
+            renderMobileScales(tokensData);
+          }
         }
 
         function syncThemeControls() {
-          const active = currentTheme();
+          const isDark = currentTheme() === "dark";
           themeButtons.forEach((btn) => {
-            btn.setAttribute("aria-pressed", String(btn.dataset.setTheme === active));
+            btn.setAttribute("aria-pressed", String(btn.dataset.setTheme === (isDark ? "dark" : "light")));
           });
           if (mobileThemeBtn) {
-            mobileThemeBtn.textContent = active === "dark" ? "Light" : "Dark";
+            mobileThemeBtn.querySelector(".js-icon-sun")?.classList.toggle("hidden", !isDark);
+            mobileThemeBtn.querySelector(".js-icon-moon")?.classList.toggle("hidden", isDark);
+            mobileThemeBtn.setAttribute(
+              "aria-label",
+              isDark ? "Switch to light mode" : "Switch to dark mode",
+            );
           }
         }
 
@@ -745,17 +796,26 @@
           });
         }
 
-        /* Mobile Drawer */
+        /* Mobile Drawer with Focus Management & Scroll Lock */
         function setDrawer(open) {
           sidebar.classList.toggle("is-open", open);
           backdrop.classList.toggle("is-open", open);
+          document.body.classList.toggle("drawer-open", open);
           drawerToggle.setAttribute("aria-expanded", String(open));
+          if (open) {
+            drawerClose.focus();
+          }
         }
 
-        drawerToggle.addEventListener("click", () => {
-          setDrawer(!sidebar.classList.contains("is-open"));
+        drawerToggle.addEventListener("click", () => setDrawer(true));
+        drawerClose.addEventListener("click", () => {
+          setDrawer(false);
+          drawerToggle.focus();
         });
-        backdrop.addEventListener("click", () => setDrawer(false));
+        backdrop.addEventListener("click", () => {
+          setDrawer(false);
+          drawerToggle.focus();
+        });
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape" && sidebar.classList.contains("is-open")) {
             setDrawer(false);
@@ -790,7 +850,7 @@
           sections.forEach((s) => observer.observe(s));
         }
 
-        /* Clipboard */
+        /* Unified Clipboard Feedback */
         function showToast(msg) {
           toast.textContent = msg;
           toast.classList.add("is-visible");
@@ -799,10 +859,9 @@
         }
 
         function copyText(value) {
+          showToast(`Copied ${value}`);
           if (navigator.clipboard?.writeText) {
-            navigator.clipboard.writeText(value).then(() => showToast(`Copied ${value}`));
-          } else {
-            showToast(`Copied ${value}`);
+            navigator.clipboard.writeText(value).catch(() => {});
           }
         }
 
@@ -961,6 +1020,63 @@
           document.getElementById("scale-matrix").innerHTML = thead + tbody;
         }
 
+        function renderMobileScales(data) {
+          const theme = currentTheme();
+          const shades = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
+          const families = ["primary", "secondary", "accent", "text", "background"];
+
+          document.getElementById("scale-mobile").innerHTML = families
+            .map((fam) => {
+              const baseHex = getVal(data, "hex", theme, fam, "base");
+              const baseCopy = getVal(data, copyFormat, theme, fam, "base");
+              const baseInk = luminance(baseHex) > 0.35 ? "#1a1a1a" : "#fafafa";
+
+              const shadeButtons = shades
+                .map((step) => {
+                  const hex = getVal(data, "hex", theme, fam, step);
+                  const copyVal = getVal(data, copyFormat, theme, fam, step);
+                  const ink = luminance(hex) > 0.35 ? "#1a1a1a" : "#fafafa";
+                  return `
+                    <button
+                      type="button"
+                      class="mobile-shade-btn"
+                      style="background-color: ${hex}; color: ${ink};"
+                      data-copy="${copyVal}"
+                      data-fam="${fam}"
+                      data-step="${step}"
+                      aria-label="Copy ${fam}-${step}: ${copyVal}"
+                    >
+                      ${step}
+                    </button>
+                  `;
+                })
+                .join("");
+
+              return `
+                <div class="mobile-scale-family">
+                  <div class="mobile-scale-head">
+                    <span class="mobile-scale-name">${fam}</span>
+                    <span class="field-hint mono">--${fam}</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="mobile-base-btn"
+                    style="background-color: ${baseHex}; color: ${baseInk};"
+                    data-copy="${baseCopy}"
+                    data-fam="${fam}"
+                    data-step="base"
+                    aria-label="Copy ${fam} base: ${baseCopy}"
+                  >
+                    <span>Base</span>
+                    <span>${baseCopy}</span>
+                  </button>
+                  <div class="mobile-shade-grid">${shadeButtons}</div>
+                </div>
+              `;
+            })
+            .join("");
+        }
+
         function renderTypographyScale(data) {
           const sizes = data.typography.size;
           const order = ["6xl", "5xl", "4xl", "3xl", "2xl", "xl", "lg", "md", "sm", "xs"];
@@ -977,7 +1093,7 @@
                   <td><code>${rem}</code> (${px}px)</td>
                   <td><code>${lh[k]}</code></td>
                   <td><code>${tracking[k] || "0em"}</code></td>
-                  <td style="font-family: ${k === "4xl" || k === "5xl" || k === "6xl" || k === "3xl" ? "var(--font-display)" : "var(--font-body)"}; font-size: ${Math.min(px, 28)}px; font-weight: ${px >= 24 ? 600 : 400}; line-height: 1.25;">Aa</td>
+                  <td style="font-family: ${k === "4xl" || k === "5xl" || k === "6xl" || k === "3xl" ? "var(--font-display)" : "var(--font-body)"}; font-size: ${Math.min(px, 26)}px; font-weight: ${px >= 24 ? 600 : 400}; line-height: 1.25;">Aa</td>
                 </tr>
               `;
             })
@@ -988,11 +1104,14 @@
           document.getElementById("spacing-list").innerHTML = Object.entries(data.spacing)
             .map(([k, v]) => {
               const px = parseFloat(v) * 16;
+              const pct = Math.min(100, (px / 128) * 100);
               return `
                 <div class="spacing-row">
                   <span>spacing-${k}</span>
                   <span style="color: var(--muted-foreground);">${v} (${px}px)</span>
-                  <div class="spacing-bar" style="width: ${Math.min(px * 2, 260)}px;"></div>
+                  <div class="spacing-bar-track">
+                    <div class="spacing-bar" style="width: ${pct}%;"></div>
+                  </div>
                 </div>
               `;
             })
@@ -1058,12 +1177,12 @@
               const { label: lvl, cls } = classifyNormalText(r);
               return `
                 <tr>
-                  <td>${theme}</td>
-                  <td>${label}</td>
-                  <td><code>${fg}</code></td>
-                  <td><code>${bg}</code></td>
-                  <td><strong>${r.toFixed(2)}:1</strong></td>
-                  <td><span class="level-tag ${cls}">${lvl}</span></td>
+                  <td data-label="Theme">${theme}</td>
+                  <td data-label="Pairing">${label}</td>
+                  <td data-label="Foreground"><code>${fg}</code></td>
+                  <td data-label="Background"><code>${bg}</code></td>
+                  <td data-label="Ratio"><strong>${r.toFixed(2)}:1</strong></td>
+                  <td data-label="Level"><span class="level-tag ${cls}">${lvl}</span></td>
                 </tr>
               `;
             })
@@ -1073,6 +1192,9 @@
         document.addEventListener("click", (e) => {
           const copyBtn = e.target.closest("[data-copy]");
           if (copyBtn) {
+            if (copyBtn.dataset.fam && tokensData) {
+              updateInspector(tokensData, currentTheme(), copyBtn.dataset.fam, copyBtn.dataset.step);
+            }
             copyText(copyBtn.dataset.copy);
             return;
           }
@@ -1082,12 +1204,15 @@
             document.querySelectorAll("[data-copy-format]").forEach((b) => {
               b.setAttribute("aria-pressed", String(b === fmtBtn));
             });
-            if (tokensData) renderScaleMatrix(tokensData);
+            if (tokensData) {
+              renderScaleMatrix(tokensData);
+              renderMobileScales(tokensData);
+            }
           }
         });
 
         function handleInspect(e) {
-          const swatch = e.target.closest(".swatch-cell-btn");
+          const swatch = e.target.closest(".swatch-cell-btn, .mobile-shade-btn, .mobile-base-btn");
           if (swatch && tokensData) {
             updateInspector(tokensData, currentTheme(), swatch.dataset.fam, swatch.dataset.step);
           }
@@ -1104,6 +1229,7 @@
             tokensData = data;
             renderCoreCompare(data);
             renderScaleMatrix(data);
+            renderMobileScales(data);
             renderTypographyScale(data);
             renderFoundations(data);
             renderContrastTable(data);
