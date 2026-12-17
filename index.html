@@ -3,18 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@amansanoj/brand v4.0.0 — Design System &amp; Styleguide</title>
+    <title>@amansanoj/brand — Design System Reference (v4.0.0)</title>
     <meta
       name="description"
-      content="Version 4.0.0 of Aman Sanoj's design system: two-color visual identity (Primary blue and Secondary gold), explicit tokens, typography, components, and WCAG 2.2 AAA contrast verification."
+      content="Technical design system specification for @amansanoj/brand v4.0.0: primary blue and secondary gold tokens, typography, foundations, components, and WCAG 2.2 AAA contrast verification."
     />
     <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
     <link rel="stylesheet" href="./globals.css" />
     <link rel="stylesheet" href="./style.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@latest/src/duotone/style.css"
-    />
     <script>
       (() => {
         const saved = localStorage.getItem("theme");
@@ -29,514 +25,559 @@
   </head>
 
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <a href="#top" class="brand-lockup" aria-label="Aman Sanoj Brand Home">
-          <svg
-            class="brand-mark"
-            width="36"
-            height="20"
-            viewBox="0 0 300 167"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              d="M4.84481 163.801C3.46058 163.801 2.30705 163.339 1.38423 162.417C0.461411 161.34 0 160.186 0 158.956C0 158.187 0.0769018 157.495 0.230705 156.88L55.1386 8.5361C55.6 6.84427 56.5228 5.38313 57.9071 4.1527C59.2913 2.92227 61.2139 2.30705 63.6747 2.30705H93.205C95.6659 2.30705 97.5884 2.92227 98.9726 4.1527C100.357 5.38313 101.28 6.84427 101.741 8.5361L156.649 156.88C156.803 157.495 156.88 158.187 156.88 158.956C156.88 160.186 156.418 161.34 155.495 162.417C154.573 163.339 153.419 163.801 152.035 163.801H128.042C125.734 163.801 124.043 163.263 122.966 162.186C121.889 161.109 121.197 160.11 120.89 159.187L110.969 133.348H45.9104L35.9901 159.187C35.6824 160.11 34.9903 161.109 33.9137 162.186C32.8371 163.263 31.1452 163.801 28.8382 163.801H4.84481ZM54.4465 103.587H102.203L78.4399 37.1436L54.4465 103.587Z"
-              fill="currentColor"
-            />
-            <path
-              d="M232.403 166.108C217.638 166.108 205.257 163.955 195.26 159.648C185.416 155.342 177.957 149.728 172.881 142.807C167.806 135.886 165.114 128.503 164.807 120.659C164.807 119.429 165.268 118.352 166.191 117.429C167.114 116.352 168.267 115.814 169.651 115.814H194.337C196.336 115.814 197.874 116.276 198.951 117.198C200.028 117.967 201.027 118.967 201.95 120.198C203.027 122.812 204.719 125.35 207.026 127.811C209.487 130.272 212.793 132.348 216.946 134.04C221.099 135.578 226.251 136.347 232.403 136.347C242.401 136.347 249.86 134.732 254.782 131.502C259.857 128.272 262.395 123.889 262.395 118.352C262.395 114.353 261.011 111.123 258.242 108.662C255.628 106.201 251.398 103.971 245.554 101.972C239.863 99.9724 232.249 97.8191 222.714 95.5121C211.178 93.0512 201.335 89.8982 193.183 86.0531C185.186 82.0542 179.11 76.9787 174.958 70.8266C170.959 64.5206 168.959 56.7535 168.959 47.5253C168.959 38.2971 171.497 30.1455 176.573 23.0706C181.648 15.8418 188.8 10.2279 198.028 6.22905C207.256 2.07635 218.253 0 231.019 0C241.324 0 250.398 1.38423 258.242 4.1527C266.24 6.92117 272.854 10.5356 278.083 14.9959C283.466 19.4562 287.542 24.2241 290.31 29.2996C293.079 34.3751 294.54 39.2968 294.694 44.0647C294.694 45.2952 294.232 46.4487 293.31 47.5253C292.387 48.4481 291.233 48.9096 289.849 48.9096H264.01C262.472 48.9096 261.088 48.602 259.857 47.9867C258.627 47.3715 257.627 46.2949 256.858 44.7569C255.935 40.758 253.167 37.2974 248.553 34.3751C244.092 31.299 238.248 29.761 231.019 29.761C223.483 29.761 217.484 31.1452 213.024 33.9137C208.718 36.6822 206.564 40.9118 206.564 46.6025C206.564 50.2938 207.641 53.4468 209.794 56.0614C212.101 58.5223 215.869 60.7524 221.099 62.7519C226.482 64.5975 233.557 66.6739 242.324 68.9809C255.858 71.7494 266.855 75.0562 275.315 78.9013C283.774 82.7464 290.003 87.745 294.002 93.8971C298.001 99.8955 300 107.509 300 116.737C300 127.042 297.078 135.886 291.233 143.268C285.542 150.651 277.622 156.341 267.471 160.34C257.473 164.185 245.784 166.108 232.403 166.108Z"
-              fill="currentColor"
-            />
-          </svg>
-          <span>@amansanoj/brand</span>
-          <span class="version-pill">v4.0.0</span>
-        </a>
-
-        <nav class="header-nav" aria-label="Section navigation">
-          <a href="#colors" class="nav-link">Colors</a>
-          <a href="#scales" class="nav-link">Scales</a>
-          <a href="#typography" class="nav-link">Typography</a>
-          <a href="#components" class="nav-link">Components</a>
-          <a href="#accessibility" class="nav-link">Accessibility</a>
-          <a href="#usage" class="nav-link">Usage &amp; Migration</a>
-        </nav>
-
-        <div class="header-actions">
+    <div class="doc-shell">
+      <!-- Mobile Header (< 960px) -->
+      <header class="mobile-bar">
+        <div class="mobile-bar-left">
           <button
-            id="theme-toggle"
+            id="drawer-toggle"
             type="button"
             class="icon-btn"
-            aria-label="Toggle color theme"
+            aria-expanded="false"
+            aria-controls="sidebar-nav-rail"
+            aria-label="Toggle navigation menu"
           >
-            <i id="icon-sun" class="ph-duotone ph-sun hidden" aria-hidden="true"></i>
-            <i id="icon-moon" class="ph-duotone ph-moon hidden" aria-hidden="true"></i>
-            <span id="theme-label">Theme</span>
+            Menu
           </button>
-          <a
-            href="https://www.npmjs.com/package/@amansanoj/brand"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="icon-btn"
-            aria-label="View @amansanoj/brand on npm"
-          >
-            <span>npm</span>
-          </a>
-          <a
-            href="https://github.com/amansanoj/brand"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="icon-btn"
-            aria-label="View amansanoj/brand on GitHub"
-          >
-            <span>GitHub</span>
+          <a href="#overview" class="brand-lockup">
+            <svg class="brand-mark" width="28" height="16" viewBox="0 0 300 167" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4.84481 163.801C3.46058 163.801 2.30705 163.339 1.38423 162.417C0.461411 161.34 0 160.186 0 158.956C0 158.187 0.0769018 157.495 0.230705 156.88L55.1386 8.5361C55.6 6.84427 56.5228 5.38313 57.9071 4.1527C59.2913 2.92227 61.2139 2.30705 63.6747 2.30705H93.205C95.6659 2.30705 97.5884 2.92227 98.9726 4.1527C100.357 5.38313 101.28 6.84427 101.741 8.5361L156.649 156.88C156.803 157.495 156.88 158.187 156.88 158.956C156.88 160.186 156.418 161.34 155.495 162.417C154.573 163.339 153.419 163.801 152.035 163.801H128.042C125.734 163.801 124.043 163.263 122.966 162.186C121.889 161.109 121.197 160.11 120.89 159.187L110.969 133.348H45.9104L35.9901 159.187C35.6824 160.11 34.9903 161.109 33.9137 162.186C32.8371 163.263 31.1452 163.801 28.8382 163.801H4.84481ZM54.4465 103.587H102.203L78.4399 37.1436L54.4465 103.587Z" fill="currentColor" />
+              <path d="M232.403 166.108C217.638 166.108 205.257 163.955 195.26 159.648C185.416 155.342 177.957 149.728 172.881 142.807C167.806 135.886 165.114 128.503 164.807 120.659C164.807 119.429 165.268 118.352 166.191 117.429C167.114 116.352 168.267 115.814 169.651 115.814H194.337C196.336 115.814 197.874 116.276 198.951 117.198C200.028 117.967 201.027 118.967 201.95 120.198C203.027 122.812 204.719 125.35 207.026 127.811C209.487 130.272 212.793 132.348 216.946 134.04C221.099 135.578 226.251 136.347 232.403 136.347C242.401 136.347 249.86 134.732 254.782 131.502C259.857 128.272 262.395 123.889 262.395 118.352C262.395 114.353 261.011 111.123 258.242 108.662C255.628 106.201 251.398 103.971 245.554 101.972C239.863 99.9724 232.249 97.8191 222.714 95.5121C211.178 93.0512 201.335 89.8982 193.183 86.0531C185.186 82.0542 179.11 76.9787 174.958 70.8266C170.959 64.5206 168.959 56.7535 168.959 47.5253C168.959 38.2971 171.497 30.1455 176.573 23.0706C181.648 15.8418 188.8 10.2279 198.028 6.22905C207.256 2.07635 218.253 0 231.019 0C241.324 0 250.398 1.38423 258.242 4.1527C266.24 6.92117 272.854 10.5356 278.083 14.9959C283.466 19.4562 287.542 24.2241 290.31 29.2996C293.079 34.3751 294.54 39.2968 294.694 44.0647C294.694 45.2952 294.232 46.4487 293.31 47.5253C292.387 48.4481 291.233 48.9096 289.849 48.9096H264.01C262.472 48.9096 261.088 48.602 259.857 47.9867C258.627 47.3715 257.627 46.2949 256.858 44.7569C255.935 40.758 253.167 37.2974 248.553 34.3751C244.092 31.299 238.248 29.761 231.019 29.761C223.483 29.761 217.484 31.1452 213.024 33.9137C208.718 36.6822 206.564 40.9118 206.564 46.6025C206.564 50.2938 207.641 53.4468 209.794 56.0614C212.101 58.5223 215.869 60.7524 221.099 62.7519C226.482 64.5975 233.557 66.6739 242.324 68.9809C255.858 71.7494 266.855 75.0562 275.315 78.9013C283.774 82.7464 290.003 87.745 294.002 93.8971C298.001 99.8955 300 107.509 300 116.737C300 127.042 297.078 135.886 291.233 143.268C285.542 150.651 277.622 156.341 267.471 160.34C257.473 164.185 245.784 166.108 232.403 166.108Z" fill="currentColor" />
+            </svg>
+            <span class="brand-title">@amansanoj/brand</span>
           </a>
         </div>
-      </div>
-    </header>
+        <div class="mobile-bar-right">
+          <button type="button" class="icon-btn js-mobile-theme" aria-label="Toggle color theme">Theme</button>
+        </div>
+      </header>
 
-    <main id="main-content">
-      <!-- 1. Hero & Philosophy -->
-      <section id="top" class="hero">
-        <div class="container hero-grid">
-          <div>
-            <span class="section-eyebrow">Design System · Release 4.0.0</span>
-            <h1 class="hero-title">
-              Two brand colors.<br />Precision over noise.
-            </h1>
-            <p class="hero-subtitle">
-              Version 4.0.0 simplifies Aman Sanoj's visual identity to two
-              independent brand colors — <strong>Primary blue</strong> and
-              <strong>Secondary gold</strong> — retiring the v3 burgundy/rose
-              accent palette in favor of disciplined hierarchy, explicit tokens,
-              and WCAG 2.2 AAA text contrast.
-            </p>
-            <div class="hero-actions">
-              <a
-                id="rt-link-light"
-                href="https://www.realtimecolors.com/?colors=1a1a1a-fafafa-263450-f0a133-263450&fonts=Instrument%20Sans-Geist"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary"
-              >
-                Realtime Colors (Light)
-              </a>
-              <a
-                id="rt-link-dark"
-                href="https://www.realtimecolors.com/?colors=e6e6e6-050505-afbdd9-f0a133-afbdd9&fonts=Instrument%20Sans-Geist"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-outline"
-              >
-                Realtime Colors (Dark)
-              </a>
-              <a href="#usage" class="btn btn-ghost">Migrate from v3</a>
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+      <!-- Persistent Left Sidebar Rail -->
+      <aside id="sidebar-nav-rail" class="sidebar" aria-label="Documentation navigation">
+        <div>
+          <a href="#overview" class="brand-lockup">
+            <svg class="brand-mark" width="32" height="18" viewBox="0 0 300 167" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4.84481 163.801C3.46058 163.801 2.30705 163.339 1.38423 162.417C0.461411 161.34 0 160.186 0 158.956C0 158.187 0.0769018 157.495 0.230705 156.88L55.1386 8.5361C55.6 6.84427 56.5228 5.38313 57.9071 4.1527C59.2913 2.92227 61.2139 2.30705 63.6747 2.30705H93.205C95.6659 2.30705 97.5884 2.92227 98.9726 4.1527C100.357 5.38313 101.28 6.84427 101.741 8.5361L156.649 156.88C156.803 157.495 156.88 158.187 156.88 158.956C156.88 160.186 156.418 161.34 155.495 162.417C154.573 163.339 153.419 163.801 152.035 163.801H128.042C125.734 163.801 124.043 163.263 122.966 162.186C121.889 161.109 121.197 160.11 120.89 159.187L110.969 133.348H45.9104L35.9901 159.187C35.6824 160.11 34.9903 161.109 33.9137 162.186C32.8371 163.263 31.1452 163.801 28.8382 163.801H4.84481ZM54.4465 103.587H102.203L78.4399 37.1436L54.4465 103.587Z" fill="currentColor" />
+              <path d="M232.403 166.108C217.638 166.108 205.257 163.955 195.26 159.648C185.416 155.342 177.957 149.728 172.881 142.807C167.806 135.886 165.114 128.503 164.807 120.659C164.807 119.429 165.268 118.352 166.191 117.429C167.114 116.352 168.267 115.814 169.651 115.814H194.337C196.336 115.814 197.874 116.276 198.951 117.198C200.028 117.967 201.027 118.967 201.95 120.198C203.027 122.812 204.719 125.35 207.026 127.811C209.487 130.272 212.793 132.348 216.946 134.04C221.099 135.578 226.251 136.347 232.403 136.347C242.401 136.347 249.86 134.732 254.782 131.502C259.857 128.272 262.395 123.889 262.395 118.352C262.395 114.353 261.011 111.123 258.242 108.662C255.628 106.201 251.398 103.971 245.554 101.972C239.863 99.9724 232.249 97.8191 222.714 95.5121C211.178 93.0512 201.335 89.8982 193.183 86.0531C185.186 82.0542 179.11 76.9787 174.958 70.8266C170.959 64.5206 168.959 56.7535 168.959 47.5253C168.959 38.2971 171.497 30.1455 176.573 23.0706C181.648 15.8418 188.8 10.2279 198.028 6.22905C207.256 2.07635 218.253 0 231.019 0C241.324 0 250.398 1.38423 258.242 4.1527C266.24 6.92117 272.854 10.5356 278.083 14.9959C283.466 19.4562 287.542 24.2241 290.31 29.2996C293.079 34.3751 294.54 39.2968 294.694 44.0647C294.694 45.2952 294.232 46.4487 293.31 47.5253C292.387 48.4481 291.233 48.9096 289.849 48.9096H264.01C262.472 48.9096 261.088 48.602 259.857 47.9867C258.627 47.3715 257.627 46.2949 256.858 44.7569C255.935 40.758 253.167 37.2974 248.553 34.3751C244.092 31.299 238.248 29.761 231.019 29.761C223.483 29.761 217.484 31.1452 213.024 33.9137C208.718 36.6822 206.564 40.9118 206.564 46.6025C206.564 50.2938 207.641 53.4468 209.794 56.0614C212.101 58.5223 215.869 60.7524 221.099 62.7519C226.482 64.5975 233.557 66.6739 242.324 68.9809C255.858 71.7494 266.855 75.0562 275.315 78.9013C283.774 82.7464 290.003 87.745 294.002 93.8971C298.001 99.8955 300 107.509 300 116.737C300 127.042 297.078 135.886 291.233 143.268C285.542 150.651 277.622 156.341 267.471 160.34C257.473 164.185 245.784 166.108 232.403 166.108Z" fill="currentColor" />
+            </svg>
+            <div>
+              <span class="brand-title">@amansanoj/brand</span>
+              <span class="brand-version">4.0.0</span>
             </div>
+          </a>
+
+          <nav class="sidebar-nav" aria-label="Sections">
+            <a href="#overview" class="sidebar-link" aria-current="location">Overview</a>
+            <a href="#identity" class="sidebar-link">Identity &amp; Logo</a>
+            <a href="#colors" class="sidebar-link">Colors</a>
+            <a href="#typography" class="sidebar-link">Typography</a>
+            <a href="#foundations" class="sidebar-link">Foundations</a>
+            <a href="#components" class="sidebar-link">Components</a>
+            <a href="#accessibility" class="sidebar-link">Accessibility</a>
+            <a href="#installation" class="sidebar-link">Installation</a>
+            <a href="#migration" class="sidebar-link">Migration</a>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="theme-switch" role="group" aria-label="Color theme">
+            <button type="button" class="theme-switch-btn" data-set-theme="light" aria-pressed="true">Light</button>
+            <button type="button" class="theme-switch-btn" data-set-theme="dark" aria-pressed="false">Dark</button>
           </div>
-
-          <div class="card ratio-card" aria-label="80/20 brand color balance">
-            <div class="section-eyebrow">Visual Hierarchy</div>
-            <div class="ratio-bar" role="img" aria-label="80% Primary Blue, 20% Secondary Gold">
-              <div class="ratio-primary"></div>
-              <div class="ratio-secondary"></div>
-            </div>
-            <div class="ratio-legend">
-              <span><span class="dot" style="background: var(--primary)"></span>~80% Primary Blue</span>
-              <span><span class="dot" style="background: var(--secondary)"></span>~20% Secondary Gold</span>
-            </div>
-            <p class="callout-body">
-              Neutral surfaces, backgrounds, borders, and body text are excluded
-              from this balance. Gold is reserved for deliberate emphasis and
-              complementary highlights.
-            </p>
+          <div class="sidebar-links-row">
+            <a class="quiet-link" href="https://www.npmjs.com/package/@amansanoj/brand" target="_blank" rel="noopener noreferrer">npm</a>
+            <a class="quiet-link" href="https://github.com/amansanoj/brand" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="quiet-link" href="./tokens.json" target="_blank" rel="noopener noreferrer">tokens.json</a>
+            <a class="quiet-link" href="./globals.css" target="_blank" rel="noopener noreferrer">globals.css</a>
           </div>
         </div>
-      </section>
+      </aside>
 
-      <!-- 2. Base Brand Tokens -->
-      <section id="colors" class="section">
-        <div class="container">
-          <div class="section-head">
-            <span class="section-eyebrow">01 · Core Identity</span>
-            <h2 class="section-title">Primary &amp; Secondary Colors</h2>
-            <p class="section-desc">
-              Primary anchors identity, actions, links, and interactive states.
-              Secondary (<code>#f0a133</code>) remains vibrant in both themes
-              without darkening the base token. Click any chip to copy.
-            </p>
+      <!-- Main Documentation Content -->
+      <main id="main-content" class="doc-main">
+        <!-- 1. Overview -->
+        <section id="overview" class="doc-section">
+          <h1 class="doc-h1">@amansanoj/brand</h1>
+          <p class="doc-lead">
+            Personal design system and token package for Aman Sanoj's web
+            applications. Version 4.0.0 standardizes the visual identity around
+            two brand colors — Primary blue and Secondary gold — retiring the v3
+            burgundy/rose accent while preserving all five explicit token
+            families and shadcn/ui CSS custom properties.
+          </p>
+
+          <div class="spec-strip">
+            <div class="spec-cell">
+              <span class="spec-label">Version</span>
+              <span class="spec-value">4.0.0</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">Brand Palette</span>
+              <span class="spec-value">Blue &amp; Gold (80/20)</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">Color Tokens</span>
+              <span class="spec-value">5 Families · 360 Values</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">Contrast Target</span>
+              <span class="spec-value">WCAG 2.2 AAA (7:1)</span>
+            </div>
           </div>
 
-          <div id="base-cards-container" class="base-grid"></div>
-
-          <div class="callout">
-            <h3 class="callout-title">
-              Accent Token Compatibility (<code>--accent</code>)
-            </h3>
-            <p class="callout-body">
-              The <code>accent</code> token family and its 50–950 scale are
-              preserved for existing consumers, using the exact same explicit
-              blue values as <code>primary</code> without CSS
-              <code>var()</code> aliasing or token inheritance. It no longer
-              introduces a third independent brand color.
-            </p>
+          <div class="overview-links">
+            <a
+              class="inline-link"
+              href="https://www.realtimecolors.com/?colors=1a1a1a-fafafa-263450-f0a133-263450&fonts=Instrument%20Sans-Geist"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Realtime Colors (Light)
+            </a>
+            <a
+              class="inline-link"
+              href="https://www.realtimecolors.com/?colors=e6e6e6-050505-afbdd9-f0a133-afbdd9&fonts=Instrument%20Sans-Geist"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Realtime Colors (Dark)
+            </a>
+            <a
+              class="inline-link"
+              href="https://amansanoj.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              amansanoj.com
+            </a>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 3. Complete 50-950 Shade Scales -->
-      <section id="scales" class="section">
-        <div class="container">
-          <div class="format-toolbar">
-            <div class="section-head" style="margin-bottom: 0;">
-              <span class="section-eyebrow">02 · Token Scales</span>
-              <h2 class="section-title">Complete 50–950 Shade Scales</h2>
-              <p class="section-desc">
-                All five token families (<code>primary</code>,
-                <code>secondary</code>, <code>accent</code>, <code>text</code>,
-                <code>background</code>) are stored explicitly and remain
-                un-inverted across light and dark themes.
-              </p>
+        <!-- 2. Identity & Logo -->
+        <section id="identity" class="doc-section">
+          <h2 class="doc-h2">Identity &amp; Logo</h2>
+          <p class="doc-lead">
+            The <code>AS</code> monogram (<code>300×167</code> viewBox) is the
+            sole official mark exported at <code>@amansanoj/brand/assets/logo.svg</code>.
+            Render it in Primary blue or high-contrast neutral monochrome.
+          </p>
+
+          <div class="logo-specimens">
+            <div class="logo-cell">
+              <div class="logo-canvas" style="background-color: #fafafa; color: #263450;">
+                <svg width="108" height="60" viewBox="0 0 300 167" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Primary blue AS monogram on light background">
+                  <path d="M4.84481 163.801C3.46058 163.801 2.30705 163.339 1.38423 162.417C0.461411 161.34 0 160.186 0 158.956C0 158.187 0.0769018 157.495 0.230705 156.88L55.1386 8.5361C55.6 6.84427 56.5228 5.38313 57.9071 4.1527C59.2913 2.92227 61.2139 2.30705 63.6747 2.30705H93.205C95.6659 2.30705 97.5884 2.92227 98.9726 4.1527C100.357 5.38313 101.28 6.84427 101.741 8.5361L156.649 156.88C156.803 157.495 156.88 158.187 156.88 158.956C156.88 160.186 156.418 161.34 155.495 162.417C154.573 163.339 153.419 163.801 152.035 163.801H128.042C125.734 163.801 124.043 163.263 122.966 162.186C121.889 161.109 121.197 160.11 120.89 159.187L110.969 133.348H45.9104L35.9901 159.187C35.6824 160.11 34.9903 161.109 33.9137 162.186C32.8371 163.263 31.1452 163.801 28.8382 163.801H4.84481ZM54.4465 103.587H102.203L78.4399 37.1436L54.4465 103.587Z" fill="currentColor" />
+                  <path d="M232.403 166.108C217.638 166.108 205.257 163.955 195.26 159.648C185.416 155.342 177.957 149.728 172.881 142.807C167.806 135.886 165.114 128.503 164.807 120.659C164.807 119.429 165.268 118.352 166.191 117.429C167.114 116.352 168.267 115.814 169.651 115.814H194.337C196.336 115.814 197.874 116.276 198.951 117.198C200.028 117.967 201.027 118.967 201.95 120.198C203.027 122.812 204.719 125.35 207.026 127.811C209.487 130.272 212.793 132.348 216.946 134.04C221.099 135.578 226.251 136.347 232.403 136.347C242.401 136.347 249.86 134.732 254.782 131.502C259.857 128.272 262.395 123.889 262.395 118.352C262.395 114.353 261.011 111.123 258.242 108.662C255.628 106.201 251.398 103.971 245.554 101.972C239.863 99.9724 232.249 97.8191 222.714 95.5121C211.178 93.0512 201.335 89.8982 193.183 86.0531C185.186 82.0542 179.11 76.9787 174.958 70.8266C170.959 64.5206 168.959 56.7535 168.959 47.5253C168.959 38.2971 171.497 30.1455 176.573 23.0706C181.648 15.8418 188.8 10.2279 198.028 6.22905C207.256 2.07635 218.253 0 231.019 0C241.324 0 250.398 1.38423 258.242 4.1527C266.24 6.92117 272.854 10.5356 278.083 14.9959C283.466 19.4562 287.542 24.2241 290.31 29.2996C293.079 34.3751 294.54 39.2968 294.694 44.0647C294.694 45.2952 294.232 46.4487 293.31 47.5253C292.387 48.4481 291.233 48.9096 289.849 48.9096H264.01C262.472 48.9096 261.088 48.602 259.857 47.9867C258.627 47.3715 257.627 46.2949 256.858 44.7569C255.935 40.758 253.167 37.2974 248.553 34.3751C244.092 31.299 238.248 29.761 231.019 29.761C223.483 29.761 217.484 31.1452 213.024 33.9137C208.718 36.6822 206.564 40.9118 206.564 46.6025C206.564 50.2938 207.641 53.4468 209.794 56.0614C212.101 58.5223 215.869 60.7524 221.099 62.7519C226.482 64.5975 233.557 66.6739 242.324 68.9809C255.858 71.7494 266.855 75.0562 275.315 78.9013C283.774 82.7464 290.003 87.745 294.002 93.8971C298.001 99.8955 300 107.509 300 116.737C300 127.042 297.078 135.886 291.233 143.268C285.542 150.651 277.622 156.341 267.471 160.34C257.473 164.185 245.784 166.108 232.403 166.108Z" fill="currentColor" />
+                </svg>
+              </div>
+              <div class="logo-caption">
+                <span>Primary (Light)</span>
+                <span class="logo-caption-meta">#263450 / #fafafa</span>
+              </div>
             </div>
 
-            <div class="segmented" role="group" aria-label="Copy token format">
+            <div class="logo-cell">
+              <div class="logo-canvas" style="background-color: #050505; color: #afbdd9;">
+                <svg width="108" height="60" viewBox="0 0 300 167" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Primary light-blue AS monogram on dark background">
+                  <path d="M4.84481 163.801C3.46058 163.801 2.30705 163.339 1.38423 162.417C0.461411 161.34 0 160.186 0 158.956C0 158.187 0.0769018 157.495 0.230705 156.88L55.1386 8.5361C55.6 6.84427 56.5228 5.38313 57.9071 4.1527C59.2913 2.92227 61.2139 2.30705 63.6747 2.30705H93.205C95.6659 2.30705 97.5884 2.92227 98.9726 4.1527C100.357 5.38313 101.28 6.84427 101.741 8.5361L156.649 156.88C156.803 157.495 156.88 158.187 156.88 158.956C156.88 160.186 156.418 161.34 155.495 162.417C154.573 163.339 153.419 163.801 152.035 163.801H128.042C125.734 163.801 124.043 163.263 122.966 162.186C121.889 161.109 121.197 160.11 120.89 159.187L110.969 133.348H45.9104L35.9901 159.187C35.6824 160.11 34.9903 161.109 33.9137 162.186C32.8371 163.263 31.1452 163.801 28.8382 163.801H4.84481ZM54.4465 103.587H102.203L78.4399 37.1436L54.4465 103.587Z" fill="currentColor" />
+                  <path d="M232.403 166.108C217.638 166.108 205.257 163.955 195.26 159.648C185.416 155.342 177.957 149.728 172.881 142.807C167.806 135.886 165.114 128.503 164.807 120.659C164.807 119.429 165.268 118.352 166.191 117.429C167.114 116.352 168.267 115.814 169.651 115.814H194.337C196.336 115.814 197.874 116.276 198.951 117.198C200.028 117.967 201.027 118.967 201.95 120.198C203.027 122.812 204.719 125.35 207.026 127.811C209.487 130.272 212.793 132.348 216.946 134.04C221.099 135.578 226.251 136.347 232.403 136.347C242.401 136.347 249.86 134.732 254.782 131.502C259.857 128.272 262.395 123.889 262.395 118.352C262.395 114.353 261.011 111.123 258.242 108.662C255.628 106.201 251.398 103.971 245.554 101.972C239.863 99.9724 232.249 97.8191 222.714 95.5121C211.178 93.0512 201.335 89.8982 193.183 86.0531C185.186 82.0542 179.11 76.9787 174.958 70.8266C170.959 64.5206 168.959 56.7535 168.959 47.5253C168.959 38.2971 171.497 30.1455 176.573 23.0706C181.648 15.8418 188.8 10.2279 198.028 6.22905C207.256 2.07635 218.253 0 231.019 0C241.324 0 250.398 1.38423 258.242 4.1527C266.24 6.92117 272.854 10.5356 278.083 14.9959C283.466 19.4562 287.542 24.2241 290.31 29.2996C293.079 34.3751 294.54 39.2968 294.694 44.0647C294.694 45.2952 294.232 46.4487 293.31 47.5253C292.387 48.4481 291.233 48.9096 289.849 48.9096H264.01C262.472 48.9096 261.088 48.602 259.857 47.9867C258.627 47.3715 257.627 46.2949 256.858 44.7569C255.935 40.758 253.167 37.2974 248.553 34.3751C244.092 31.299 238.248 29.761 231.019 29.761C223.483 29.761 217.484 31.1452 213.024 33.9137C208.718 36.6822 206.564 40.9118 206.564 46.6025C206.564 50.2938 207.641 53.4468 209.794 56.0614C212.101 58.5223 215.869 60.7524 221.099 62.7519C226.482 64.5975 233.557 66.6739 242.324 68.9809C255.858 71.7494 266.855 75.0562 275.315 78.9013C283.774 82.7464 290.003 87.745 294.002 93.8971C298.001 99.8955 300 107.509 300 116.737C300 127.042 297.078 135.886 291.233 143.268C285.542 150.651 277.622 156.341 267.471 160.34C257.473 164.185 245.784 166.108 232.403 166.108Z" fill="currentColor" />
+                </svg>
+              </div>
+              <div class="logo-caption">
+                <span>Primary (Dark)</span>
+                <span class="logo-caption-meta">#afbdd9 / #050505</span>
+              </div>
+            </div>
+
+            <div class="logo-cell">
+              <div class="logo-canvas" style="background-color: var(--muted); color: var(--text);">
+                <svg width="108" height="60" viewBox="0 0 300 167" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monochrome AS monogram">
+                  <path d="M4.84481 163.801C3.46058 163.801 2.30705 163.339 1.38423 162.417C0.461411 161.34 0 160.186 0 158.956C0 158.187 0.0769018 157.495 0.230705 156.88L55.1386 8.5361C55.6 6.84427 56.5228 5.38313 57.9071 4.1527C59.2913 2.92227 61.2139 2.30705 63.6747 2.30705H93.205C95.6659 2.30705 97.5884 2.92227 98.9726 4.1527C100.357 5.38313 101.28 6.84427 101.741 8.5361L156.649 156.88C156.803 157.495 156.88 158.187 156.88 158.956C156.88 160.186 156.418 161.34 155.495 162.417C154.573 163.339 153.419 163.801 152.035 163.801H128.042C125.734 163.801 124.043 163.263 122.966 162.186C121.889 161.109 121.197 160.11 120.89 159.187L110.969 133.348H45.9104L35.9901 159.187C35.6824 160.11 34.9903 161.109 33.9137 162.186C32.8371 163.263 31.1452 163.801 28.8382 163.801H4.84481ZM54.4465 103.587H102.203L78.4399 37.1436L54.4465 103.587Z" fill="currentColor" />
+                  <path d="M232.403 166.108C217.638 166.108 205.257 163.955 195.26 159.648C185.416 155.342 177.957 149.728 172.881 142.807C167.806 135.886 165.114 128.503 164.807 120.659C164.807 119.429 165.268 118.352 166.191 117.429C167.114 116.352 168.267 115.814 169.651 115.814H194.337C196.336 115.814 197.874 116.276 198.951 117.198C200.028 117.967 201.027 118.967 201.95 120.198C203.027 122.812 204.719 125.35 207.026 127.811C209.487 130.272 212.793 132.348 216.946 134.04C221.099 135.578 226.251 136.347 232.403 136.347C242.401 136.347 249.86 134.732 254.782 131.502C259.857 128.272 262.395 123.889 262.395 118.352C262.395 114.353 261.011 111.123 258.242 108.662C255.628 106.201 251.398 103.971 245.554 101.972C239.863 99.9724 232.249 97.8191 222.714 95.5121C211.178 93.0512 201.335 89.8982 193.183 86.0531C185.186 82.0542 179.11 76.9787 174.958 70.8266C170.959 64.5206 168.959 56.7535 168.959 47.5253C168.959 38.2971 171.497 30.1455 176.573 23.0706C181.648 15.8418 188.8 10.2279 198.028 6.22905C207.256 2.07635 218.253 0 231.019 0C241.324 0 250.398 1.38423 258.242 4.1527C266.24 6.92117 272.854 10.5356 278.083 14.9959C283.466 19.4562 287.542 24.2241 290.31 29.2996C293.079 34.3751 294.54 39.2968 294.694 44.0647C294.694 45.2952 294.232 46.4487 293.31 47.5253C292.387 48.4481 291.233 48.9096 289.849 48.9096H264.01C262.472 48.9096 261.088 48.602 259.857 47.9867C258.627 47.3715 257.627 46.2949 256.858 44.7569C255.935 40.758 253.167 37.2974 248.553 34.3751C244.092 31.299 238.248 29.761 231.019 29.761C223.483 29.761 217.484 31.1452 213.024 33.9137C208.718 36.6822 206.564 40.9118 206.564 46.6025C206.564 50.2938 207.641 53.4468 209.794 56.0614C212.101 58.5223 215.869 60.7524 221.099 62.7519C226.482 64.5975 233.557 66.6739 242.324 68.9809C255.858 71.7494 266.855 75.0562 275.315 78.9013C283.774 82.7464 290.003 87.745 294.002 93.8971C298.001 99.8955 300 107.509 300 116.737C300 127.042 297.078 135.886 291.233 143.268C285.542 150.651 277.622 156.341 267.471 160.34C257.473 164.185 245.784 166.108 232.403 166.108Z" fill="currentColor" />
+                </svg>
+              </div>
+              <div class="logo-caption">
+                <span>Monochrome</span>
+                <span class="logo-caption-meta">currentColor</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="logo-construction">
+            <div class="clearspace-box">
+              <div>
+                <strong>Clear Space</strong>
+                <p class="field-hint" style="margin: 0.25rem 0 0;">Maintain at least <code>0.5×</code> mark height on all four sides.</p>
+              </div>
+              <div class="clearspace-frame">
+                <span class="clearspace-tag" style="top: -0.55rem; left: 50%; transform: translateX(-50%);">0.5x</span>
+                <span class="clearspace-tag" style="left: -1.1rem; top: 50%; transform: translateY(-50%);">0.5x</span>
+                <div class="clearspace-inner">
+                  <svg width="86" height="48" viewBox="0 0 300 167" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--primary);" aria-hidden="true">
+                    <path d="M4.84481 163.801C3.46058 163.801 2.30705 163.339 1.38423 162.417C0.461411 161.34 0 160.186 0 158.956C0 158.187 0.0769018 157.495 0.230705 156.88L55.1386 8.5361C55.6 6.84427 56.5228 5.38313 57.9071 4.1527C59.2913 2.92227 61.2139 2.30705 63.6747 2.30705H93.205C95.6659 2.30705 97.5884 2.92227 98.9726 4.1527C100.357 5.38313 101.28 6.84427 101.741 8.5361L156.649 156.88C156.803 157.495 156.88 158.187 156.88 158.956C156.88 160.186 156.418 161.34 155.495 162.417C154.573 163.339 153.419 163.801 152.035 163.801H128.042C125.734 163.801 124.043 163.263 122.966 162.186C121.889 161.109 121.197 160.11 120.89 159.187L110.969 133.348H45.9104L35.9901 159.187C35.6824 160.11 34.9903 161.109 33.9137 162.186C32.8371 163.263 31.1452 163.801 28.8382 163.801H4.84481ZM54.4465 103.587H102.203L78.4399 37.1436L54.4465 103.587Z" fill="currentColor" />
+                    <path d="M232.403 166.108C217.638 166.108 205.257 163.955 195.26 159.648C185.416 155.342 177.957 149.728 172.881 142.807C167.806 135.886 165.114 128.503 164.807 120.659C164.807 119.429 165.268 118.352 166.191 117.429C167.114 116.352 168.267 115.814 169.651 115.814H194.337C196.336 115.814 197.874 116.276 198.951 117.198C200.028 117.967 201.027 118.967 201.95 120.198C203.027 122.812 204.719 125.35 207.026 127.811C209.487 130.272 212.793 132.348 216.946 134.04C221.099 135.578 226.251 136.347 232.403 136.347C242.401 136.347 249.86 134.732 254.782 131.502C259.857 128.272 262.395 123.889 262.395 118.352C262.395 114.353 261.011 111.123 258.242 108.662C255.628 106.201 251.398 103.971 245.554 101.972C239.863 99.9724 232.249 97.8191 222.714 95.5121C211.178 93.0512 201.335 89.8982 193.183 86.0531C185.186 82.0542 179.11 76.9787 174.958 70.8266C170.959 64.5206 168.959 56.7535 168.959 47.5253C168.959 38.2971 171.497 30.1455 176.573 23.0706C181.648 15.8418 188.8 10.2279 198.028 6.22905C207.256 2.07635 218.253 0 231.019 0C241.324 0 250.398 1.38423 258.242 4.1527C266.24 6.92117 272.854 10.5356 278.083 14.9959C283.466 19.4562 287.542 24.2241 290.31 29.2996C293.079 34.3751 294.54 39.2968 294.694 44.0647C294.694 45.2952 294.232 46.4487 293.31 47.5253C292.387 48.4481 291.233 48.9096 289.849 48.9096H264.01C262.472 48.9096 261.088 48.602 259.857 47.9867C258.627 47.3715 257.627 46.2949 256.858 44.7569C255.935 40.758 253.167 37.2974 248.553 34.3751C244.092 31.299 238.248 29.761 231.019 29.761C223.483 29.761 217.484 31.1452 213.024 33.9137C208.718 36.6822 206.564 40.9118 206.564 46.6025C206.564 50.2938 207.641 53.4468 209.794 56.0614C212.101 58.5223 215.869 60.7524 221.099 62.7519C226.482 64.5975 233.557 66.6739 242.324 68.9809C255.858 71.7494 266.855 75.0562 275.315 78.9013C283.774 82.7464 290.003 87.745 294.002 93.8971C298.001 99.8955 300 107.509 300 116.737C300 127.042 297.078 135.886 291.233 143.268C285.542 150.651 277.622 156.341 267.471 160.34C257.473 164.185 245.784 166.108 232.403 166.108Z" fill="currentColor" />
+                  </svg>
+                </div>
+              </div>
+              <a class="inline-link" href="./assets/logo.svg" download="amansanoj-logo.svg" style="font-size: 0.875rem;">Download logo.svg</a>
+            </div>
+
+            <div class="clearspace-box">
+              <div>
+                <strong>Scale &amp; Favicon</strong>
+                <p class="field-hint" style="margin: 0.25rem 0 0;">Minimum recommended width is <code>16px</code> for favicons and <code>24px</code> in UI headers.</p>
+              </div>
+              <div class="size-row" style="color: var(--primary);">
+                <div class="size-sample">
+                  <svg width="64" height="36" viewBox="0 0 300 167" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="64px logo scale"><path d="M4.84481 163.801C3.46058 163.801 2.30705 163.339 1.38423 162.417C0.461411 161.34 0 160.186 0 158.956C0 158.187 0.0769018 157.495 0.230705 156.88L55.1386 8.5361C55.6 6.84427 56.5228 5.38313 57.9071 4.1527C59.2913 2.92227 61.2139 2.30705 63.6747 2.30705H93.205C95.6659 2.30705 97.5884 2.92227 98.9726 4.1527C100.357 5.38313 101.28 6.84427 101.741 8.5361L156.649 156.88C156.803 157.495 156.88 158.187 156.88 158.956C156.88 160.186 156.418 161.34 155.495 162.417C154.573 163.339 153.419 163.801 152.035 163.801H128.042C125.734 163.801 124.043 163.263 122.966 162.186C121.889 161.109 121.197 160.11 120.89 159.187L110.969 133.348H45.9104L35.9901 159.187C35.6824 160.11 34.9903 161.109 33.9137 162.186C32.8371 163.263 31.1452 163.801 28.8382 163.801H4.84481ZM54.4465 103.587H102.203L78.4399 37.1436L54.4465 103.587Z" fill="currentColor"/><path d="M232.403 166.108C217.638 166.108 205.257 163.955 195.26 159.648C185.416 155.342 177.957 149.728 172.881 142.807C167.806 135.886 165.114 128.503 164.807 120.659C164.807 119.429 165.268 118.352 166.191 117.429C167.114 116.352 168.267 115.814 169.651 115.814H194.337C196.336 115.814 197.874 116.276 198.951 117.198C200.028 117.967 201.027 118.967 201.95 120.198C203.027 122.812 204.719 125.35 207.026 127.811C209.487 130.272 212.793 132.348 216.946 134.04C221.099 135.578 226.251 136.347 232.403 136.347C242.401 136.347 249.86 134.732 254.782 131.502C259.857 128.272 262.395 123.889 262.395 118.352C262.395 114.353 261.011 111.123 258.242 108.662C255.628 106.201 251.398 103.971 245.554 101.972C239.863 99.9724 232.249 97.8191 222.714 95.5121C211.178 93.0512 201.335 89.8982 193.183 86.0531C185.186 82.0542 179.11 76.9787 174.958 70.8266C170.959 64.5206 168.959 56.7535 168.959 47.5253C168.959 38.2971 171.497 30.1455 176.573 23.0706C181.648 15.8418 188.8 10.2279 198.028 6.22905C207.256 2.07635 218.253 0 231.019 0C241.324 0 250.398 1.38423 258.242 4.1527C266.24 6.92117 272.854 10.5356 278.083 14.9959C283.466 19.4562 287.542 24.2241 290.31 29.2996C293.079 34.3751 294.54 39.2968 294.694 44.0647C294.694 45.2952 294.232 46.4487 293.31 47.5253C292.387 48.4481 291.233 48.9096 289.849 48.9096H264.01C262.472 48.9096 261.088 48.602 259.857 47.9867C258.627 47.3715 257.627 46.2949 256.858 44.7569C255.935 40.758 253.167 37.2974 248.553 34.3751C244.092 31.299 238.248 29.761 231.019 29.761C223.483 29.761 217.484 31.1452 213.024 33.9137C208.718 36.6822 206.564 40.9118 206.564 46.6025C206.564 50.2938 207.641 53.4468 209.794 56.0614C212.101 58.5223 215.869 60.7524 221.099 62.7519C226.482 64.5975 233.557 66.6739 242.324 68.9809C255.858 71.7494 266.855 75.0562 275.315 78.9013C283.774 82.7464 290.003 87.745 294.002 93.8971C298.001 99.8955 300 107.509 300 116.737C300 127.042 297.078 135.886 291.233 143.268C285.542 150.651 277.622 156.341 267.471 160.34C257.473 164.185 245.784 166.108 232.403 166.108Z" fill="currentColor"/></svg>
+                  <span class="logo-caption-meta">64px</span>
+                </div>
+                <div class="size-sample">
+                  <svg width="32" height="18" viewBox="0 0 300 167" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="32px logo scale"><path d="M4.84481 163.801C3.46058 163.801 2.30705 163.339 1.38423 162.417C0.461411 161.34 0 160.186 0 158.956C0 158.187 0.0769018 157.495 0.230705 156.88L55.1386 8.5361C55.6 6.84427 56.5228 5.38313 57.9071 4.1527C59.2913 2.92227 61.2139 2.30705 63.6747 2.30705H93.205C95.6659 2.30705 97.5884 2.92227 98.9726 4.1527C100.357 5.38313 101.28 6.84427 101.741 8.5361L156.649 156.88C156.803 157.495 156.88 158.187 156.88 158.956C156.88 160.186 156.418 161.34 155.495 162.417C154.573 163.339 153.419 163.801 152.035 163.801H128.042C125.734 163.801 124.043 163.263 122.966 162.186C121.889 161.109 121.197 160.11 120.89 159.187L110.969 133.348H45.9104L35.9901 159.187C35.6824 160.11 34.9903 161.109 33.9137 162.186C32.8371 163.263 31.1452 163.801 28.8382 163.801H4.84481ZM54.4465 103.587H102.203L78.4399 37.1436L54.4465 103.587Z" fill="currentColor"/><path d="M232.403 166.108C217.638 166.108 205.257 163.955 195.26 159.648C185.416 155.342 177.957 149.728 172.881 142.807C167.806 135.886 165.114 128.503 164.807 120.659C164.807 119.429 165.268 118.352 166.191 117.429C167.114 116.352 168.267 115.814 169.651 115.814H194.337C196.336 115.814 197.874 116.276 198.951 117.198C200.028 117.967 201.027 118.967 201.95 120.198C203.027 122.812 204.719 125.35 207.026 127.811C209.487 130.272 212.793 132.348 216.946 134.04C221.099 135.578 226.251 136.347 232.403 136.347C242.401 136.347 249.86 134.732 254.782 131.502C259.857 128.272 262.395 123.889 262.395 118.352C262.395 114.353 261.011 111.123 258.242 108.662C255.628 106.201 251.398 103.971 245.554 101.972C239.863 99.9724 232.249 97.8191 222.714 95.5121C211.178 93.0512 201.335 89.8982 193.183 86.0531C185.186 82.0542 179.11 76.9787 174.958 70.8266C170.959 64.5206 168.959 56.7535 168.959 47.5253C168.959 38.2971 171.497 30.1455 176.573 23.0706C181.648 15.8418 188.8 10.2279 198.028 6.22905C207.256 2.07635 218.253 0 231.019 0C241.324 0 250.398 1.38423 258.242 4.1527C266.24 6.92117 272.854 10.5356 278.083 14.9959C283.466 19.4562 287.542 24.2241 290.31 29.2996C293.079 34.3751 294.54 39.2968 294.694 44.0647C294.694 45.2952 294.232 46.4487 293.31 47.5253C292.387 48.4481 291.233 48.9096 289.849 48.9096H264.01C262.472 48.9096 261.088 48.602 259.857 47.9867C258.627 47.3715 257.627 46.2949 256.858 44.7569C255.935 40.758 253.167 37.2974 248.553 34.3751C244.092 31.299 238.248 29.761 231.019 29.761C223.483 29.761 217.484 31.1452 213.024 33.9137C208.718 36.6822 206.564 40.9118 206.564 46.6025C206.564 50.2938 207.641 53.4468 209.794 56.0614C212.101 58.5223 215.869 60.7524 221.099 62.7519C226.482 64.5975 233.557 66.6739 242.324 68.9809C255.858 71.7494 266.855 75.0562 275.315 78.9013C283.774 82.7464 290.003 87.745 294.002 93.8971C298.001 99.8955 300 107.509 300 116.737C300 127.042 297.078 135.886 291.233 143.268C285.542 150.651 277.622 156.341 267.471 160.34C257.473 164.185 245.784 166.108 232.403 166.108Z" fill="currentColor"/></svg>
+                  <span class="logo-caption-meta">32px</span>
+                </div>
+                <div class="size-sample">
+                  <svg width="24" height="13" viewBox="0 0 300 167" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="24px logo scale"><path d="M4.84481 163.801C3.46058 163.801 2.30705 163.339 1.38423 162.417C0.461411 161.34 0 160.186 0 158.956C0 158.187 0.0769018 157.495 0.230705 156.88L55.1386 8.5361C55.6 6.84427 56.5228 5.38313 57.9071 4.1527C59.2913 2.92227 61.2139 2.30705 63.6747 2.30705H93.205C95.6659 2.30705 97.5884 2.92227 98.9726 4.1527C100.357 5.38313 101.28 6.84427 101.741 8.5361L156.649 156.88C156.803 157.495 156.88 158.187 156.88 158.956C156.88 160.186 156.418 161.34 155.495 162.417C154.573 163.339 153.419 163.801 152.035 163.801H128.042C125.734 163.801 124.043 163.263 122.966 162.186C121.889 161.109 121.197 160.11 120.89 159.187L110.969 133.348H45.9104L35.9901 159.187C35.6824 160.11 34.9903 161.109 33.9137 162.186C32.8371 163.263 31.1452 163.801 28.8382 163.801H4.84481ZM54.4465 103.587H102.203L78.4399 37.1436L54.4465 103.587Z" fill="currentColor"/><path d="M232.403 166.108C217.638 166.108 205.257 163.955 195.26 159.648C185.416 155.342 177.957 149.728 172.881 142.807C167.806 135.886 165.114 128.503 164.807 120.659C164.807 119.429 165.268 118.352 166.191 117.429C167.114 116.352 168.267 115.814 169.651 115.814H194.337C196.336 115.814 197.874 116.276 198.951 117.198C200.028 117.967 201.027 118.967 201.95 120.198C203.027 122.812 204.719 125.35 207.026 127.811C209.487 130.272 212.793 132.348 216.946 134.04C221.099 135.578 226.251 136.347 232.403 136.347C242.401 136.347 249.86 134.732 254.782 131.502C259.857 128.272 262.395 123.889 262.395 118.352C262.395 114.353 261.011 111.123 258.242 108.662C255.628 106.201 251.398 103.971 245.554 101.972C239.863 99.9724 232.249 97.8191 222.714 95.5121C211.178 93.0512 201.335 89.8982 193.183 86.0531C185.186 82.0542 179.11 76.9787 174.958 70.8266C170.959 64.5206 168.959 56.7535 168.959 47.5253C168.959 38.2971 171.497 30.1455 176.573 23.0706C181.648 15.8418 188.8 10.2279 198.028 6.22905C207.256 2.07635 218.253 0 231.019 0C241.324 0 250.398 1.38423 258.242 4.1527C266.24 6.92117 272.854 10.5356 278.083 14.9959C283.466 19.4562 287.542 24.2241 290.31 29.2996C293.079 34.3751 294.54 39.2968 294.694 44.0647C294.694 45.2952 294.232 46.4487 293.31 47.5253C292.387 48.4481 291.233 48.9096 289.849 48.9096H264.01C262.472 48.9096 261.088 48.602 259.857 47.9867C258.627 47.3715 257.627 46.2949 256.858 44.7569C255.935 40.758 253.167 37.2974 248.553 34.3751C244.092 31.299 238.248 29.761 231.019 29.761C223.483 29.761 217.484 31.1452 213.024 33.9137C208.718 36.6822 206.564 40.9118 206.564 46.6025C206.564 50.2938 207.641 53.4468 209.794 56.0614C212.101 58.5223 215.869 60.7524 221.099 62.7519C226.482 64.5975 233.557 66.6739 242.324 68.9809C255.858 71.7494 266.855 75.0562 275.315 78.9013C283.774 82.7464 290.003 87.745 294.002 93.8971C298.001 99.8955 300 107.509 300 116.737C300 127.042 297.078 135.886 291.233 143.268C285.542 150.651 277.622 156.341 267.471 160.34C257.473 164.185 245.784 166.108 232.403 166.108Z" fill="currentColor"/></svg>
+                  <span class="logo-caption-meta">24px</span>
+                </div>
+                <div class="size-sample">
+                  <svg width="16" height="9" viewBox="0 0 300 167" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="16px favicon scale"><path d="M4.84481 163.801C3.46058 163.801 2.30705 163.339 1.38423 162.417C0.461411 161.34 0 160.186 0 158.956C0 158.187 0.0769018 157.495 0.230705 156.88L55.1386 8.5361C55.6 6.84427 56.5228 5.38313 57.9071 4.1527C59.2913 2.92227 61.2139 2.30705 63.6747 2.30705H93.205C95.6659 2.30705 97.5884 2.92227 98.9726 4.1527C100.357 5.38313 101.28 6.84427 101.741 8.5361L156.649 156.88C156.803 157.495 156.88 158.187 156.88 158.956C156.88 160.186 156.418 161.34 155.495 162.417C154.573 163.339 153.419 163.801 152.035 163.801H128.042C125.734 163.801 124.043 163.263 122.966 162.186C121.889 161.109 121.197 160.11 120.89 159.187L110.969 133.348H45.9104L35.9901 159.187C35.6824 160.11 34.9903 161.109 33.9137 162.186C32.8371 163.263 31.1452 163.801 28.8382 163.801H4.84481ZM54.4465 103.587H102.203L78.4399 37.1436L54.4465 103.587Z" fill="currentColor"/><path d="M232.403 166.108C217.638 166.108 205.257 163.955 195.26 159.648C185.416 155.342 177.957 149.728 172.881 142.807C167.806 135.886 165.114 128.503 164.807 120.659C164.807 119.429 165.268 118.352 166.191 117.429C167.114 116.352 168.267 115.814 169.651 115.814H194.337C196.336 115.814 197.874 116.276 198.951 117.198C200.028 117.967 201.027 118.967 201.95 120.198C203.027 122.812 204.719 125.35 207.026 127.811C209.487 130.272 212.793 132.348 216.946 134.04C221.099 135.578 226.251 136.347 232.403 136.347C242.401 136.347 249.86 134.732 254.782 131.502C259.857 128.272 262.395 123.889 262.395 118.352C262.395 114.353 261.011 111.123 258.242 108.662C255.628 106.201 251.398 103.971 245.554 101.972C239.863 99.9724 232.249 97.8191 222.714 95.5121C211.178 93.0512 201.335 89.8982 193.183 86.0531C185.186 82.0542 179.11 76.9787 174.958 70.8266C170.959 64.5206 168.959 56.7535 168.959 47.5253C168.959 38.2971 171.497 30.1455 176.573 23.0706C181.648 15.8418 188.8 10.2279 198.028 6.22905C207.256 2.07635 218.253 0 231.019 0C241.324 0 250.398 1.38423 258.242 4.1527C266.24 6.92117 272.854 10.5356 278.083 14.9959C283.466 19.4562 287.542 24.2241 290.31 29.2996C293.079 34.3751 294.54 39.2968 294.694 44.0647C294.694 45.2952 294.232 46.4487 293.31 47.5253C292.387 48.4481 291.233 48.9096 289.849 48.9096H264.01C262.472 48.9096 261.088 48.602 259.857 47.9867C258.627 47.3715 257.627 46.2949 256.858 44.7569C255.935 40.758 253.167 37.2974 248.553 34.3751C244.092 31.299 238.248 29.761 231.019 29.761C223.483 29.761 217.484 31.1452 213.024 33.9137C208.718 36.6822 206.564 40.9118 206.564 46.6025C206.564 50.2938 207.641 53.4468 209.794 56.0614C212.101 58.5223 215.869 60.7524 221.099 62.7519C226.482 64.5975 233.557 66.6739 242.324 68.9809C255.858 71.7494 266.855 75.0562 275.315 78.9013C283.774 82.7464 290.003 87.745 294.002 93.8971C298.001 99.8955 300 107.509 300 116.737C300 127.042 297.078 135.886 291.233 143.268C285.542 150.651 277.622 156.341 267.471 160.34C257.473 164.185 245.784 166.108 232.403 166.108Z" fill="currentColor"/></svg>
+                  <span class="logo-caption-meta">16px</span>
+                </div>
+              </div>
+              <span class="field-hint">Source asset: <code>./assets/logo.svg</code> (original artwork preserved).</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Colors -->
+        <section id="colors" class="doc-section">
+          <h2 class="doc-h2">Colors</h2>
+          <p class="doc-lead">
+            Two independent brand colors govern all interfaces: Primary blue
+            (<code>#263450</code> light / <code>#afbdd9</code> dark) and
+            Secondary gold (<code>#f0a133</code>). Neutrals (<code>text</code>,
+            <code>background</code>) and <code>accent</code> are defined
+            explicitly without CSS variable aliasing or dark-mode shade
+            inversion.
+          </p>
+
+          <h3 class="doc-h3">Core Brand Colors (Light &amp; Dark)</h3>
+          <div id="core-compare-container" class="core-compare"></div>
+
+          <div class="ratio-wrap">
+            <div class="ratio-labels">
+              <span>~80% Primary Blue (identity, actions, links, states)</span>
+              <span>~20% Secondary Gold (emphasis, highlights)</span>
+            </div>
+            <div class="ratio-track" role="img" aria-label="Approximate 80 to 20 primary to secondary visual balance">
+              <div class="ratio-blue"></div>
+              <div class="ratio-gold"></div>
+            </div>
+            <span class="field-hint">Neutral backgrounds, surfaces, borders, and body text are excluded from this distribution.</span>
+          </div>
+
+          <h3 class="doc-h3">Complete 50–950 Shade Matrix</h3>
+          <p class="doc-p">
+            <code>accent</code> preserves backwards compatibility using the
+            explicit blue values and introduces no third chromatic palette.
+            Select a format and click any swatch to copy.
+          </p>
+
+          <div class="matrix-controls">
+            <div class="segmented" role="group" aria-label="Color output format">
               <button type="button" class="segmented-btn" data-copy-format="hex" aria-pressed="true">HEX</button>
               <button type="button" class="segmented-btn" data-copy-format="rgb" aria-pressed="false">RGB</button>
               <button type="button" class="segmented-btn" data-copy-format="oklch" aria-pressed="false">OKLCH</button>
               <button type="button" class="segmented-btn" data-copy-format="css" aria-pressed="false">CSS</button>
             </div>
+            <span class="field-hint">Hover or focus any swatch to inspect all formats and contrast ratios.</span>
           </div>
 
-          <div id="scales-container" class="scale-stack"></div>
-        </div>
-      </section>
+          <div id="token-inspector" class="token-inspector" aria-live="polite">
+            <span class="inspector-chip" id="insp-chip" style="background: #263450;"></span>
+            <strong id="insp-name">--primary</strong>
+            <span id="insp-hex">#263450</span>
+            <span id="insp-rgb">rgb(38, 52, 80)</span>
+            <span id="insp-oklch">oklch(32.65% 0.053 263.43)</span>
+            <span id="insp-cr">on #fafafa: 11.91:1 · on #050505: 1.77:1</span>
+          </div>
 
-      <!-- 4. Typography & Hierarchy -->
-      <section id="typography" class="section">
-        <div class="container">
-          <div class="section-head">
-            <span class="section-eyebrow">03 · Typography</span>
-            <h2 class="section-title">Typefaces &amp; Scale Hierarchy</h2>
-            <p class="section-desc">
-              Instrument Sans leads display headings, Geist carries body prose
-              and UI controls, and Geist Mono handles token identifiers and code.
+          <div class="scale-scroll">
+            <table class="scale-matrix" id="scale-matrix"></table>
+          </div>
+        </section>
+
+        <!-- 4. Typography -->
+        <section id="typography" class="doc-section">
+          <h2 class="doc-h2">Typography</h2>
+          <p class="doc-lead">
+            Three typefaces establish hierarchy across display headings, body
+            prose, and technical specifications.
+          </p>
+
+          <div class="type-specimen-block" style="margin-top: 1.5rem;">
+            <div class="type-meta-row">
+              <strong>Instrument Sans — Display</strong>
+              <span>--font-display · 'Instrument Sans', sans-serif</span>
+            </div>
+            <p class="specimen-display">
+              ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />
+              abcdefghijklmnopqrstuvwxyz 0123456789
+            </p>
+            <div class="weight-strip" style="font-family: var(--font-display);">
+              <span style="font-weight: 400;">400 Regular</span>
+              <span style="font-weight: 500;">500 Medium</span>
+              <span style="font-weight: 600;">600 Semibold</span>
+              <span style="font-weight: 700;">700 Bold</span>
+            </div>
+          </div>
+
+          <div class="type-specimen-block">
+            <div class="type-meta-row">
+              <strong>Geist — Body &amp; Interface</strong>
+              <span>--font-body · 'Geist', sans-serif</span>
+            </div>
+            <p class="specimen-body-prose">
+              Consistent line lengths (<code>68ch</code> maximum prose width) and
+              a <code>1.5</code> default line height keep technical documentation,
+              interface labels, and dense tables legible across light and dark
+              surfaces without visual fatigue.
             </p>
           </div>
 
-          <div class="type-cards">
-            <article class="type-card">
-              <div>
-                <div class="section-eyebrow" style="margin-bottom: 0.75rem;">Display · Instrument Sans</div>
-                <p class="type-specimen-display">
-                  Clarity emerges when every unnecessary color is removed.
-                </p>
-              </div>
-              <div class="scale-header" style="margin-bottom: 0;">
-                <code>--font-display</code>
-                <a class="inline-link" href="https://fonts.google.com/specimen/Instrument+Sans" target="_blank" rel="noopener noreferrer">Google Fonts</a>
-              </div>
-            </article>
-
-            <article class="type-card">
-              <div>
-                <div class="section-eyebrow" style="margin-bottom: 0.75rem;">Body · Geist</div>
-                <p class="type-specimen-body">
-                  Designed for dense technical documentation, interfaces, and
-                  long-form reading with crisp metrics and neutral proportions.
-                </p>
-              </div>
-              <div class="scale-header" style="margin-bottom: 0;">
-                <code>--font-body</code>
-                <a class="inline-link" href="https://fonts.google.com/specimen/Geist" target="_blank" rel="noopener noreferrer">Google Fonts</a>
-              </div>
-            </article>
-
-            <article class="type-card">
-              <div>
-                <div class="section-eyebrow" style="margin-bottom: 0.75rem;">Mono · Geist Mono</div>
-                <p class="type-specimen-mono">--primary: #263450;
---secondary: #f0a133;
---contrast: 11.91:1 (AAA);</p>
-              </div>
-              <div class="scale-header" style="margin-bottom: 0;">
-                <code>--font-mono</code>
-                <a class="inline-link" href="https://fonts.google.com/specimen/Geist+Mono" target="_blank" rel="noopener noreferrer">Google Fonts</a>
-              </div>
-            </article>
+          <div class="type-specimen-block">
+            <div class="type-meta-row">
+              <strong>Geist Mono — Technical &amp; Tokens</strong>
+              <span>--font-mono · 'Geist Mono', monospace</span>
+            </div>
+            <pre class="specimen-mono-block">--primary:   #263450   /* light 11.91:1 AAA */
+--secondary: #f0a133   /* dark   9.56:1 AAA */
+--text:      #1a1a1a   /* light 16.67:1 AAA */</pre>
           </div>
 
+          <h3 class="doc-h3">Type Scale</h3>
           <div class="table-wrap">
-            <table>
+            <table class="doc-table">
               <thead>
                 <tr>
                   <th>Token</th>
                   <th>Size</th>
                   <th>Line Height</th>
-                  <th>Sample</th>
+                  <th>Tracking</th>
+                  <th>Specimen</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td><code>text-4xl</code></td>
-                  <td><code>2.25rem</code> (36px)</td>
-                  <td><code>2.5rem</code></td>
-                  <td style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 600;">Section Heading</td>
-                </tr>
-                <tr>
-                  <td><code>text-2xl</code></td>
-                  <td><code>1.5rem</code> (24px)</td>
-                  <td><code>2rem</code></td>
-                  <td style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 600;">Card &amp; Module Title</td>
-                </tr>
-                <tr>
-                  <td><code>text-base</code></td>
-                  <td><code>1rem</code> (16px)</td>
-                  <td><code>1.5rem</code></td>
-                  <td>Primary body copy and interface descriptions.</td>
-                </tr>
-                <tr>
-                  <td><code>text-sm</code></td>
-                  <td><code>0.875rem</code> (14px)</td>
-                  <td><code>1.25rem</code></td>
-                  <td>Controls, labels, navigation, and table cells.</td>
-                </tr>
-                <tr>
-                  <td><code>text-xs</code></td>
-                  <td><code>0.75rem</code> (12px)</td>
-                  <td><code>1rem</code></td>
-                  <td style="color: var(--muted-foreground);">Metadata, token values, and field hints.</td>
-                </tr>
-              </tbody>
+              <tbody id="type-scale-body"></tbody>
             </table>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 5. Components & Interactive States -->
-      <section id="components" class="section">
-        <div class="container">
-          <div class="section-head">
-            <span class="section-eyebrow">04 · Components &amp; States</span>
-            <h2 class="section-title">Buttons, Controls &amp; Interactive States</h2>
-            <p class="section-desc">
-              Every interactive element uses explicit focus rings
-              (<code>--ring</code>), accessible foreground pairings, and clear
-              state differentiation.
+        <!-- 5. Foundations -->
+        <section id="foundations" class="doc-section">
+          <h2 class="doc-h2">Foundations</h2>
+          <p class="doc-lead">
+            Spacing, border radius, surface hierarchy, shadows, transitions, and
+            z-index tokens exported directly by <code>tokens.json</code> and
+            <code>tailwind.config.ts</code>.
+          </p>
+
+          <h3 class="doc-h3">Spacing Scale</h3>
+          <div id="spacing-list" class="spacing-list"></div>
+
+          <h3 class="doc-h3">Border Radius</h3>
+          <div id="radius-grid" class="radius-grid"></div>
+
+          <h3 class="doc-h3">Surfaces &amp; Borders</h3>
+          <div class="surface-demo">
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 0.75rem;">
+              <span>--background</span>
+              <span style="color: var(--muted-foreground);">Canvas</span>
+            </div>
+            <div class="surface-demo-card">
+              <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.75rem;">
+                <span>--card / --popover</span>
+                <span style="color: var(--muted-foreground);">1px solid --border</span>
+              </div>
+              <div class="surface-demo-muted">
+                --muted · inset container &amp; table header surface
+              </div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3">Elevation, Motion &amp; Layering</h3>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Token</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody id="foundations-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. Components -->
+        <section id="components" class="doc-section">
+          <h2 class="doc-h2">Components</h2>
+          <p class="doc-lead">
+            Interactive reference for core UI primitives styled with semantic
+            brand tokens and accessible state indicators.
+          </p>
+
+          <h3 class="doc-h3">Buttons &amp; Interaction States</h3>
+          <div class="component-stage">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary">Primary</button>
+              <button type="button" class="btn btn-secondary">Secondary</button>
+              <button type="button" class="btn btn-outline">Outline</button>
+              <button type="button" class="btn btn-ghost">Ghost</button>
+              <button type="button" class="btn btn-destructive">Destructive</button>
+              <button type="button" class="btn btn-primary" disabled>Disabled</button>
+            </div>
+            <div class="state-row" aria-label="Button interaction states">
+              <div class="state-item">
+                <span class="state-cap">Default</span>
+                <button type="button" class="btn btn-primary">Save</button>
+              </div>
+              <div class="state-item">
+                <span class="state-cap">Hover</span>
+                <button type="button" class="btn sim-hover">Save</button>
+              </div>
+              <div class="state-item">
+                <span class="state-cap">Active</span>
+                <button type="button" class="btn sim-active">Save</button>
+              </div>
+              <div class="state-item">
+                <span class="state-cap">Focus-Visible</span>
+                <button type="button" class="btn btn-primary sim-focus">Save</button>
+              </div>
+              <div class="state-item">
+                <span class="state-cap">Disabled</span>
+                <button type="button" class="btn btn-primary" disabled>Save</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="doc-h3">Links</h3>
+          <div class="component-stage">
+            <p class="doc-p" style="margin-bottom: 0;">
+              Inline prose links use <a href="#accessibility" class="inline-link">primary blue with an underline</a>
+              so link affordance never depends on color alone.
             </p>
           </div>
 
-          <div class="two-col">
-            <div class="card control-group">
-              <div class="section-eyebrow">Actions &amp; Links</div>
-              <div style="display: flex; flex-wrap: wrap; gap: 0.625rem;">
-                <button type="button" class="btn btn-primary">Primary Action</button>
-                <button type="button" class="btn btn-secondary">Secondary Highlight</button>
-                <button type="button" class="btn btn-outline">Outline</button>
-                <button type="button" class="btn btn-ghost">Ghost</button>
-                <button type="button" class="btn btn-destructive">Destructive</button>
-                <button type="button" class="btn btn-primary" disabled>Disabled</button>
-              </div>
-              <p class="callout-body">
-                Inline links use <a href="#accessibility" class="inline-link">primary blue with underline</a>
-                for unmistakable affordance without relying on color alone.
-              </p>
-            </div>
-
-            <div class="card control-group">
-              <div class="section-eyebrow">Form Controls</div>
+          <h3 class="doc-h3">Form Controls</h3>
+          <div class="component-stage">
+            <div class="form-grid">
               <div class="field">
-                <label class="field-label" for="demo-name">Project Name</label>
-                <input id="demo-name" class="input" type="text" value="amansanoj.com" />
-                <span class="field-hint">Uses <code>--input</code> border and <code>--ring</code> focus halo.</span>
+                <label class="field-label" for="comp-domain">Domain</label>
+                <input id="comp-domain" class="input" type="text" value="amansanoj.com" />
+                <span class="field-hint">Uses <code>--input</code> border and <code>--ring</code> focus outline.</span>
               </div>
               <div class="field">
-                <label class="field-label" for="demo-email">Invalid Input Example</label>
-                <input id="demo-email" class="input input-error" type="email" value="invalid-email" aria-invalid="true" aria-describedby="demo-email-err" />
-                <span id="demo-email-err" class="field-error">Error: Enter a valid email address.</span>
+                <label class="field-label" for="comp-email">Notification Email (Invalid)</label>
+                <input id="comp-email" class="input input-error" type="email" value="not-an-email" aria-invalid="true" aria-describedby="comp-email-err" />
+                <span id="comp-email-err" class="field-error">Enter a valid email address.</span>
               </div>
-              <div class="two-col" style="gap: 0.75rem;">
-                <div class="field">
-                  <label class="field-label" for="demo-select">Theme Mode</label>
-                  <select id="demo-select" class="select">
-                    <option>System Default</option>
-                    <option>Light</option>
-                    <option>Dark</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label class="field-label" for="demo-disabled">Read-only Token</label>
-                  <input id="demo-disabled" class="input" type="text" value="@amansanoj/brand@4.0.0" disabled />
-                </div>
+              <div class="field">
+                <label class="field-label" for="comp-theme">Default Theme</label>
+                <select id="comp-theme" class="select">
+                  <option>System Preference</option>
+                  <option>Light</option>
+                  <option>Dark</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="comp-readonly">Package</label>
+                <input id="comp-readonly" class="input" type="text" value="@amansanoj/brand@4.0.0" disabled />
               </div>
               <label class="check-row">
                 <input type="checkbox" checked />
-                <span>Enforce WCAG 2.2 AAA contrast in CI</span>
+                <span>Require AAA text contrast in CI</span>
               </label>
             </div>
           </div>
 
-          <div class="state-grid" aria-label="Interactive state matrix">
-            <div class="state-cell">
-              <span class="state-label">Default</span>
-              <button type="button" class="btn btn-primary">Button</button>
-            </div>
-            <div class="state-cell">
-              <span class="state-label">Hover</span>
-              <button type="button" class="btn state-btn-hover">Button</button>
-            </div>
-            <div class="state-cell">
-              <span class="state-label">Focus-Visible</span>
-              <button type="button" class="btn btn-primary state-btn-focus">Button</button>
-            </div>
-            <div class="state-cell">
-              <span class="state-label">Active</span>
-              <button type="button" class="btn state-btn-active">Button</button>
-            </div>
-            <div class="state-cell">
-              <span class="state-label">Selected</span>
-              <button type="button" class="btn state-btn-selected" aria-pressed="true">Selected</button>
-            </div>
-            <div class="state-cell">
-              <span class="state-label">Disabled</span>
-              <button type="button" class="btn btn-primary" disabled>Disabled</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. Surface Hierarchy & Semantic Status -->
-      <section id="surfaces" class="section">
-        <div class="container">
-          <div class="section-head">
-            <span class="section-eyebrow">05 · Surfaces &amp; Status</span>
-            <h2 class="section-title">Surface Hierarchy &amp; Semantic Status</h2>
-            <p class="section-desc">
-              Neutral surfaces establish depth without heavy shadows. Functional
-              status colors communicate system state alongside icons and explicit
-              text labels — never by color alone.
-            </p>
-          </div>
-
-          <div class="two-col">
-            <div class="card">
-              <div class="section-eyebrow" style="margin-bottom: 1rem;">Surface Stepping</div>
-              <div class="surface-stack">
-                <div class="surface-layer" style="background-color: var(--background);">
-                  <span><code>--background</code></span>
-                  <span class="scale-note">Base canvas</span>
-                </div>
-                <div class="surface-layer" style="background-color: var(--card);">
-                  <span><code>--card</code> / <code>--popover</code></span>
-                  <span class="scale-note">Elevated container</span>
-                </div>
-                <div class="surface-layer" style="background-color: var(--muted);">
-                  <span><code>--muted</code></span>
-                  <span class="scale-note">Subtle inset / table header</span>
-                </div>
-                <div class="surface-layer" style="background-color: var(--background); border-width: 2px;">
-                  <span><code>--border</code> / <code>--input</code></span>
-                  <span class="scale-note">Structural hairline</span>
+          <h3 class="doc-h3">Semantic Status Indicators</h3>
+          <div class="component-stage">
+            <div class="status-list">
+              <div class="status-row">
+                <svg class="status-svg" viewBox="0 0 20 20" fill="none" style="color: var(--success);" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M6.5 10.2L8.8 12.5L13.5 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div>
+                  <strong>Success</strong> · <code>--success</code>
+                  <div class="field-hint">All 360 tokens match the v4.0.0 specification.</div>
                 </div>
               </div>
-            </div>
-
-            <div class="card">
-              <div class="section-eyebrow" style="margin-bottom: 1rem;">Functional Status Colors</div>
-              <div class="status-grid">
-                <div class="status-banner">
-                  <i class="ph-duotone ph-check-circle status-icon" style="color: var(--success);" aria-hidden="true"></i>
-                  <div>
-                    <div style="display: flex; align-items: center; gap: 0.5rem;">
-                      <span class="status-badge" style="background: var(--success); color: var(--success-foreground);">Success</span>
-                      <code class="scale-note">--success</code>
-                    </div>
-                    <p class="callout-body" style="margin-top: 0.25rem;">All 360 brand tokens validated cleanly.</p>
-                  </div>
+              <div class="status-row">
+                <svg class="status-svg" viewBox="0 0 20 20" fill="none" style="color: var(--warning);" aria-hidden="true">
+                  <path d="M10 2.5L18 16.5H2L10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M10 8V11.5M10 14V14.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <div>
+                  <strong>Warning</strong> · <code>--warning</code>
+                  <div class="field-hint">Use <code>secondary-800</code> (#5f3a07) for gold text on light surfaces.</div>
                 </div>
-
-                <div class="status-banner">
-                  <i class="ph-duotone ph-warning status-icon" style="color: var(--warning);" aria-hidden="true"></i>
-                  <div>
-                    <div style="display: flex; align-items: center; gap: 0.5rem;">
-                      <span class="status-badge" style="background: var(--warning); color: var(--warning-foreground);">Warning</span>
-                      <code class="scale-note">--warning</code>
-                    </div>
-                    <p class="callout-body" style="margin-top: 0.25rem;">Use <code>secondary-800</code> for light-mode gold text.</p>
-                  </div>
+              </div>
+              <div class="status-row">
+                <svg class="status-svg" viewBox="0 0 20 20" fill="none" style="color: var(--destructive);" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M7.2 7.2L12.8 12.8M12.8 7.2L7.2 12.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <div>
+                  <strong>Error</strong> · <code>--destructive</code>
+                  <div class="field-hint">Invalid input or failed check; always paired with explicit text.</div>
                 </div>
-
-                <div class="status-banner">
-                  <i class="ph-duotone ph-x-circle status-icon" style="color: var(--destructive);" aria-hidden="true"></i>
-                  <div>
-                    <div style="display: flex; align-items: center; gap: 0.5rem;">
-                      <span class="status-badge" style="background: var(--destructive); color: var(--destructive-foreground);">Error</span>
-                      <code class="scale-note">--destructive</code>
-                    </div>
-                    <p class="callout-body" style="margin-top: 0.25rem;">Retired burgundy/rose token detected.</p>
-                  </div>
-                </div>
-
-                <div class="status-banner">
-                  <i class="ph-duotone ph-info status-icon" style="color: var(--info);" aria-hidden="true"></i>
-                  <div>
-                    <div style="display: flex; align-items: center; gap: 0.5rem;">
-                      <span class="status-badge" style="background: var(--info); color: var(--info-foreground);">Info</span>
-                      <code class="scale-note">--info</code>
-                    </div>
-                    <p class="callout-body" style="margin-top: 0.25rem;">Accent remains independent for v3 compatibility.</p>
-                  </div>
+              </div>
+              <div class="status-row">
+                <svg class="status-svg" viewBox="0 0 20 20" fill="none" style="color: var(--info);" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M10 9V14M10 6.5V6.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <div>
+                  <strong>Info</strong> · <code>--info</code>
+                  <div class="field-hint">Neutral informational notice with explicit label.</div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 7. Accessibility & Contrast -->
-      <section id="accessibility" class="section">
-        <div class="container">
-          <div class="section-head">
-            <span class="section-eyebrow">06 · Accessibility</span>
-            <h2 class="section-title">WCAG 2.2 AAA Contrast Verification</h2>
-            <p class="section-desc">
-              Approved foreground and background pairings target WCAG 2.2 AAA
-              (minimum 7.0:1 for normal text). Automated tests enforce these
-              ratios on every commit; passing color contrast tests does not by
-              itself constitute full WCAG 2.2 AAA conformance.
-            </p>
-          </div>
+        <!-- 7. Accessibility -->
+        <section id="accessibility" class="doc-section">
+          <h2 class="doc-h2">Accessibility</h2>
+          <p class="doc-lead">
+            Approved foreground and background pairings target WCAG 2.2 AAA
+            (<code>&gt;= 7.0:1</code> for normal text, <code>&gt;= 4.5:1</code>
+            for large text). Automated tests enforce these ratios; passing color
+            contrast tests alone does not constitute full WCAG 2.2 AAA
+            conformance.
+          </p>
 
-          <div class="gold-rule-card">
-            <div class="card">
-              <div class="section-eyebrow">Light Mode Gold Text</div>
-              <p class="callout-body" style="margin-top: 0.5rem;">
-                <strong style="color: var(--secondary-800);">Secondary-800 (#5f3a07)</strong>
-                replaces raw gold for text on <code>#fafafa</code>, achieving
-                <strong>9.60:1 (AAA)</strong> without altering <code>#f0a133</code>.
-              </p>
-            </div>
-            <div class="card">
-              <div class="section-eyebrow">Gold-Filled Surfaces</div>
-              <p class="callout-body" style="margin-top: 0.5rem;">
-                <span class="status-badge" style="background: #f0a133; color: #1a1a1a;">#1a1a1a on #f0a133</span>
-                delivers <strong>8.16:1 (AAA)</strong> contrast on vibrant gold
-                buttons and badges in both themes.
-              </p>
-            </div>
-            <div class="card">
-              <div class="section-eyebrow">Dark Mode Gold Text</div>
-              <p class="callout-body" style="margin-top: 0.5rem;">
-                On dark <code>#050505</code> and <code>#0d0d0d</code> surfaces,
-                vibrant <code>#f0a133</code> achieves <strong>9.56:1 (AAA)</strong>
-                directly as text.
-              </p>
-            </div>
-          </div>
+          <h3 class="doc-h3">Gold Usage &amp; Contrast Rules</h3>
+          <ul class="doc-p" style="padding-left: 1.25rem;">
+            <li><strong>Light-mode gold text:</strong> use <code>--secondary-800</code> (<code>#5f3a07</code>) on <code>#fafafa</code> (9.60:1 AAA). Do not use raw <code>#f0a133</code> as text on light backgrounds (2.04:1 Fail).</li>
+            <li><strong>Gold-filled surfaces:</strong> pair <code>#f0a133</code> with dark foreground <code>--secondary-foreground</code> (<code>#1a1a1a</code>, 8.17:1 AAA).</li>
+            <li><strong>Dark-mode gold text:</strong> <code>#f0a133</code> on <code>#050505</code> achieves 9.56:1 AAA directly.</li>
+            <li><strong>Non-color cues &amp; motion:</strong> status indicators pair color with icons and text labels; <code>:focus-visible</code> uses a 2px <code>--ring</code> outline; <code>prefers-reduced-motion: reduce</code> disables transitions.</li>
+          </ul>
 
+          <h3 class="doc-h3">Calculated Contrast Matrix</h3>
+          <p class="field-hint">
+            Thresholds for normal text: <code>AAA &gt;= 7.0:1</code> · <code>AA &gt;= 4.5:1</code> · <code>AA Large &gt;= 3.0:1</code> · <code>Fail &lt; 3.0:1</code>. Intentionally failing examples are marked explicitly.
+          </p>
           <div class="table-wrap">
-            <table>
+            <table class="doc-table">
               <thead>
                 <tr>
                   <th>Theme</th>
@@ -544,321 +585,228 @@
                   <th>Foreground</th>
                   <th>Background</th>
                   <th>Ratio</th>
-                  <th>Level</th>
+                  <th>Classification</th>
                 </tr>
               </thead>
               <tbody id="contrast-table-body"></tbody>
             </table>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 8. Do / Don't Color Usage -->
-      <section id="guidelines" class="section">
-        <div class="container">
-          <div class="section-head">
-            <span class="section-eyebrow">07 · Color Discipline</span>
-            <h2 class="section-title">Correct &amp; Incorrect Usage</h2>
-            <p class="section-desc">
-              Color establishes hierarchy and communicates meaning. Avoid
-              indiscriminately coloring headings, icons, and metadata.
-            </p>
-          </div>
+        <!-- 8. Installation -->
+        <section id="installation" class="doc-section">
+          <h2 class="doc-h2">Installation &amp; Usage</h2>
+          <p class="doc-lead">
+            Install <code>@amansanoj/brand</code> and import the CSS custom
+            properties, Tailwind preset, or JSON tokens.
+          </p>
 
-          <div class="two-col">
-            <div class="guideline-card">
-              <span class="guideline-tag guideline-do">
-                <i class="ph-duotone ph-check-circle" aria-hidden="true"></i>
-                Do · Restrained Hierarchy
-              </span>
-              <div class="card-muted" style="padding: 1rem;">
-                <div style="font-family: var(--font-display); font-weight: 600; color: var(--text);">Quarterly Release Summary</div>
-                <p class="callout-body" style="margin-top: 0.25rem;">
-                  Published Dec 18 · <span style="color: var(--secondary-800); font-weight: 600;">v4.0.0</span> in Light, or <span style="color: var(--secondary); font-weight: 600;">#f0a133</span> in Dark.
-                </p>
-                <div style="margin-top: 0.75rem;">
-                  <button type="button" class="btn btn-primary" style="padding: 0.4rem 0.85rem; font-size: 0.8125rem;">Read Changelog</button>
-                </div>
-              </div>
-              <p class="callout-body">
-                Keep titles and metadata neutral, use Primary blue for the main
-                action, and use Secondary gold sparingly for high-value emphasis.
-              </p>
+          <div class="code-wrap">
+            <div class="code-head">
+              <span>Shell</span>
+              <button type="button" class="copy-chip" data-copy="bun add @amansanoj/brand@4.0.0">Copy</button>
             </div>
+            <pre class="code-pre">bun add @amansanoj/brand@4.0.0
+<span class="tok-cmt"># or npm install @amansanoj/brand@4.0.0</span></pre>
+          </div>
 
-            <div class="guideline-card">
-              <span class="guideline-tag guideline-dont">
-                <i class="ph-duotone ph-x-circle" aria-hidden="true"></i>
-                Don't · Competing Accents &amp; Low Contrast
-              </span>
-              <div class="card-muted" style="padding: 1rem;">
-                <div style="font-family: var(--font-display); font-weight: 600; color: var(--primary);">Quarterly Release Summary</div>
-                <p style="margin: 0.25rem 0 0; font-size: 0.875rem; color: #f0a133;">
-                  Bright #f0a133 text on light #fafafa fails contrast (2.04:1).
-                </p>
-                <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem;">
-                  <button type="button" class="btn" style="background: #f0a133; color: #fafafa; padding: 0.4rem 0.85rem; font-size: 0.8125rem;">White on Gold</button>
-                </div>
-              </div>
-              <p class="callout-body">
-                Never place white text on <code>#f0a133</code> or use raw
-                <code>#f0a133</code> as body text on light surfaces.
-              </p>
+          <div class="code-wrap">
+            <div class="code-head">
+              <span>CSS Import (Bundler or CDN)</span>
+              <button type="button" class="copy-chip" data-copy="@import '@amansanoj/brand/globals.css';">Copy</button>
             </div>
-          </div>
-        </div>
-      </section>
+            <pre class="code-pre"><span class="tok-kw">@import</span> <span class="tok-str">'@amansanoj/brand/globals.css'</span>;
 
-      <!-- 9. Installation, Usage & v3 Migration -->
-      <section id="usage" class="section">
-        <div class="container">
-          <div class="section-head">
-            <span class="section-eyebrow">08 · Integration &amp; Migration</span>
-            <h2 class="section-title">Installation &amp; v3 → v4 Migration</h2>
-            <p class="section-desc">
-              Install the package, import <code>globals.css</code> and the
-              Tailwind preset, and review the breaking visual changes from v3.
-            </p>
+<span class="tok-cmt">&lt;!-- Plain HTML CDN --&gt;</span>
+&lt;link rel=<span class="tok-str">"stylesheet"</span> href=<span class="tok-str">"https://cdn.jsdelivr.net/npm/@amansanoj/brand@4.0.0/globals.css"</span> /&gt;</pre>
           </div>
 
-          <div class="two-col">
-            <div class="card control-group">
-              <div class="section-eyebrow">Install &amp; Import</div>
-              <div class="code-block"><pre>bun add @amansanoj/brand@4.0.0
-# or
-npm install @amansanoj/brand@4.0.0</pre></div>
-              <div class="code-block"><pre>/* globals.css */
-@import '@amansanoj/brand/globals.css';</pre></div>
-              <div class="code-block"><pre>// tailwind.config.ts
-import brand from '@amansanoj/brand/tailwind'
-export default {
+          <div class="code-wrap">
+            <div class="code-head">
+              <span>tailwind.config.ts</span>
+              <button type="button" class="copy-chip" data-copy="import brand from '@amansanoj/brand/tailwind'">Copy</button>
+            </div>
+            <pre class="code-pre"><span class="tok-kw">import type</span> { Config } <span class="tok-kw">from</span> <span class="tok-str">'tailwindcss'</span>
+<span class="tok-kw">import</span> brand <span class="tok-kw">from</span> <span class="tok-str">'@amansanoj/brand/tailwind'</span>
+
+<span class="tok-kw">export default</span> {
   ...brand,
-  content: ['./src/**/*.{ts,tsx}'],
-}</pre></div>
-            </div>
-
-            <div class="card control-group">
-              <div class="section-eyebrow">Migration from v3</div>
-              <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.625rem; font-size: 0.875rem; color: var(--muted-foreground);">
-                <li>
-                  <strong style="color: var(--text);">Retired burgundy/rose accent:</strong>
-                  <code>--accent</code> and <code>--accent-50..950</code> now
-                  resolve to the Primary blue values instead of burgundy/rose.
-                </li>
-                <li>
-                  <strong style="color: var(--text);">Light-mode Secondary restored to #f0a133:</strong>
-                  <code>--secondary</code> is <code>#f0a133</code> in both
-                  themes with dark <code>--secondary-foreground</code>
-                  (<code>#1a1a1a</code>, 8.16:1 AAA). Use
-                  <code>--secondary-800</code> (<code>#5f3a07</code>, 9.60:1
-                  AAA) for gold-tinted text on light backgrounds.
-                </li>
-                <li>
-                  <strong style="color: var(--text);">Semantic status tokens added:</strong>
-                  <code>--success</code>, <code>--warning</code>,
-                  <code>--destructive</code>, and <code>--info</code> (plus
-                  <code>-foreground</code> pairs) are available in CSS and
-                  Tailwind.
-                </li>
-                <li>
-                  <strong style="color: var(--text);">80/20 hierarchy:</strong>
-                  Update component surfaces and highlights from 60/30/10 to ~80%
-                  Primary blue / ~20% Secondary gold.
-                </li>
-              </ul>
-            </div>
+  content: [<span class="tok-str">'./src/**/*.{ts,tsx}'</span>],
+} <span class="tok-kw">satisfies</span> Config</pre>
           </div>
-        </div>
-      </section>
-    </main>
 
-    <footer class="site-footer container">
-      <div>
-        <strong style="font-family: var(--font-display);">© 2026 Aman Sanoj</strong>
-        <span class="scale-note" style="margin-left: 0.75rem;">@amansanoj/brand v4.0.0</span>
-      </div>
-      <div style="display: flex; gap: 1.25rem; font-size: 0.875rem;">
-        <a class="inline-link" href="https://www.npmjs.com/package/@amansanoj/brand" target="_blank" rel="noopener noreferrer">npm</a>
-        <a class="inline-link" href="https://github.com/amansanoj/brand" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="inline-link" href="./tokens.json" target="_blank" rel="noopener noreferrer">tokens.json</a>
-        <a class="inline-link" href="./globals.css" target="_blank" rel="noopener noreferrer">globals.css</a>
-      </div>
-    </footer>
+          <div class="code-wrap">
+            <div class="code-head">
+              <span>TypeScript / JSON Exports</span>
+              <button type="button" class="copy-chip" data-copy="import { tokens, tailwindConfig, globalsCss } from '@amansanoj/brand'">Copy</button>
+            </div>
+            <pre class="code-pre"><span class="tok-kw">import</span> { tokens, tailwindConfig, globalsCss } <span class="tok-kw">from</span> <span class="tok-str">'@amansanoj/brand'</span>
+<span class="tok-kw">import</span> logo <span class="tok-kw">from</span> <span class="tok-str">'@amansanoj/brand/assets/logo.svg'</span></pre>
+          </div>
+        </section>
+
+        <!-- 9. Migration -->
+        <section id="migration" class="doc-section">
+          <h2 class="doc-h2">Migration from v3</h2>
+          <p class="doc-lead">
+            Token names and package exports remain backwards-compatible. Review
+            these visual changes when upgrading from v3.x to 4.0.0.
+          </p>
+
+          <div class="table-wrap" style="margin-top: 1.5rem;">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>v3.x</th>
+                  <th>v4.0.0</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>--accent</code> &amp; <code>50–950</code></td>
+                  <td>Retired burgundy / rose palette</td>
+                  <td>Explicit Primary blue (<code>#263450</code> / <code>#afbdd9</code>)</td>
+                </tr>
+                <tr>
+                  <td>Light <code>--secondary</code></td>
+                  <td>Darkened amber</td>
+                  <td>Vibrant gold (<code>#f0a133</code>); use <code>--secondary-800</code> for light text</td>
+                </tr>
+                <tr>
+                  <td>Light <code>--secondary-foreground</code></td>
+                  <td>Light ink (<code>#fafafa</code>)</td>
+                  <td>Dark ink (<code>#1a1a1a</code>, 8.17:1 AAA on gold)</td>
+                </tr>
+                <tr>
+                  <td>Status Tokens</td>
+                  <td><code>--destructive</code> only</td>
+                  <td>Added <code>--success</code>, <code>--warning</code>, <code>--info</code> (+ <code>-foreground</code>)</td>
+                </tr>
+                <tr>
+                  <td>Color Balance</td>
+                  <td>60 / 30 / 10 (with rose accent)</td>
+                  <td>~80 / 20 Primary blue to Secondary gold</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
 
     <div id="copy-toast" class="toast" role="status" aria-live="polite"></div>
 
     <script>
       (() => {
-        const themeToggle = document.getElementById("theme-toggle");
-        const iconSun = document.getElementById("icon-sun");
-        const iconMoon = document.getElementById("icon-moon");
-        const themeLabel = document.getElementById("theme-label");
         const toast = document.getElementById("copy-toast");
+        const sidebar = document.getElementById("sidebar-nav-rail");
+        const backdrop = document.getElementById("sidebar-backdrop");
+        const drawerToggle = document.getElementById("drawer-toggle");
+        const mobileThemeBtn = document.querySelector(".js-mobile-theme");
+        const themeButtons = document.querySelectorAll("[data-set-theme]");
 
         let copyFormat = "hex";
         let tokensData = null;
         let toastTimer = null;
 
         function currentTheme() {
-          return document.documentElement.classList.contains("dark")
-            ? "dark"
-            : "light";
+          return document.documentElement.classList.contains("dark") ? "dark" : "light";
         }
 
-        function syncThemeUI() {
-          const isDark = currentTheme() === "dark";
-          iconSun.classList.toggle("hidden", !isDark);
-          iconMoon.classList.toggle("hidden", isDark);
-          themeLabel.textContent = isDark ? "Light" : "Dark";
-          themeToggle.setAttribute(
-            "aria-label",
-            isDark ? "Switch to light mode" : "Switch to dark mode",
-          );
-        }
-
-        function toggleTheme() {
-          const isDark = document.documentElement.classList.toggle("dark");
+        function setTheme(next) {
+          const isDark = next === "dark";
+          document.documentElement.classList.toggle("dark", isDark);
           document.documentElement.style.colorScheme = isDark ? "dark" : "light";
-          localStorage.setItem("theme", isDark ? "dark" : "light");
-          syncThemeUI();
-          if (tokensData) {
-            renderBaseCards(tokensData);
-            renderScales(tokensData);
+          localStorage.setItem("theme", next);
+          syncThemeControls();
+          if (tokensData) renderScaleMatrix(tokensData);
+        }
+
+        function syncThemeControls() {
+          const active = currentTheme();
+          themeButtons.forEach((btn) => {
+            btn.setAttribute("aria-pressed", String(btn.dataset.setTheme === active));
+          });
+          if (mobileThemeBtn) {
+            mobileThemeBtn.textContent = active === "dark" ? "Light" : "Dark";
           }
         }
 
-        syncThemeUI();
-        themeToggle.addEventListener("click", () => {
-          const reduceMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)",
-          ).matches;
-          if (!reduceMotion && document.startViewTransition) {
-            document.startViewTransition(toggleTheme);
-          } else {
-            toggleTheme();
-          }
+        syncThemeControls();
+
+        themeButtons.forEach((btn) => {
+          btn.addEventListener("click", () => setTheme(btn.dataset.setTheme));
         });
 
-        function showToast(message) {
-          toast.textContent = message;
-          toast.classList.add("is-visible");
-          clearTimeout(toastTimer);
-          toastTimer = setTimeout(() => {
-            toast.classList.remove("is-visible");
-          }, 1600);
-        }
-
-        function copyText(value, triggerEl) {
-          navigator.clipboard.writeText(value).then(() => {
-            showToast(`Copied ${value}`);
-            if (triggerEl) {
-              triggerEl.classList.add("is-copied");
-              setTimeout(() => triggerEl.classList.remove("is-copied"), 1200);
-            }
+        if (mobileThemeBtn) {
+          mobileThemeBtn.addEventListener("click", () => {
+            setTheme(currentTheme() === "dark" ? "light" : "dark");
           });
         }
 
-        function getVal(data, format, theme, family, shade) {
-          if (format === "css") {
-            return shade === "base" ? `var(--${family})` : `var(--${family}-${shade})`;
+        /* Mobile Drawer */
+        function setDrawer(open) {
+          sidebar.classList.toggle("is-open", open);
+          backdrop.classList.toggle("is-open", open);
+          drawerToggle.setAttribute("aria-expanded", String(open));
+        }
+
+        drawerToggle.addEventListener("click", () => {
+          setDrawer(!sidebar.classList.contains("is-open"));
+        });
+        backdrop.addEventListener("click", () => setDrawer(false));
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && sidebar.classList.contains("is-open")) {
+            setDrawer(false);
+            drawerToggle.focus();
           }
-          const root = format === "oklch" ? data.color[theme] : data.color[format][theme];
-          return shade === "base" ? root.base[family] : root[family][shade];
-        }
+        });
+        sidebar.querySelectorAll(".sidebar-link").forEach((link) => {
+          link.addEventListener("click", () => setDrawer(false));
+        });
 
-        function renderBaseCards(data) {
-          const theme = currentTheme();
-          const container = document.getElementById("base-cards-container");
-          const specs = [
-            {
-              family: "primary",
-              title: "Primary — Brand Blue",
-              fgVar: "var(--primary-foreground)",
-              role: "Identity, headings, primary actions, links, hover/focus/selected states, and technical diagrams (~80%).",
+        /* Scroll-Spy */
+        const navLinks = Array.from(document.querySelectorAll(".sidebar-link"));
+        const sections = navLinks
+          .map((l) => document.querySelector(l.getAttribute("href")))
+          .filter(Boolean);
+
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              const visible = entries
+                .filter((e) => e.isIntersecting)
+                .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+              if (!visible) return;
+              navLinks.forEach((link) => {
+                const match = link.getAttribute("href") === `#${visible.target.id}`;
+                if (match) link.setAttribute("aria-current", "location");
+                else link.removeAttribute("aria-current");
+              });
             },
-            {
-              family: "secondary",
-              title: "Secondary — Brand Gold",
-              fgVar: "var(--secondary-foreground)",
-              role: "Deliberate emphasis, highlights, complementary graphics, and secondary surfaces (~20%).",
-            },
-          ];
-
-          container.innerHTML = specs
-            .map((s) => {
-              const hex = getVal(data, "hex", theme, s.family, "base");
-              const rgb = getVal(data, "rgb", theme, s.family, "base");
-              const oklch = getVal(data, "oklch", theme, s.family, "base");
-              const cssVar = `var(--${s.family})`;
-              return `
-                <article class="base-card">
-                  <div class="base-swatch" style="background-color: var(--${s.family}); color: ${s.fgVar};">
-                    <span class="base-swatch-label">${s.title}</span>
-                    <span class="base-swatch-hex">${hex}</span>
-                  </div>
-                  <div class="base-body">
-                    <p class="callout-body">${s.role}</p>
-                    <div class="token-copy-row">
-                      <button type="button" class="copy-chip" data-copy="${hex}">${hex}</button>
-                      <button type="button" class="copy-chip" data-copy="${rgb}">${rgb}</button>
-                      <button type="button" class="copy-chip" data-copy="${oklch}">${oklch}</button>
-                      <button type="button" class="copy-chip" data-copy="${cssVar}">${cssVar}</button>
-                    </div>
-                  </div>
-                </article>
-              `;
-            })
-            .join("");
+            { rootMargin: "-15% 0px -70% 0px", threshold: 0 },
+          );
+          sections.forEach((s) => observer.observe(s));
         }
 
-        function renderScales(data) {
-          const theme = currentTheme();
-          const container = document.getElementById("scales-container");
-          const families = [
-            { key: "primary", note: "Main brand scale (blue)" },
-            { key: "secondary", note: "Supporting emphasis scale (gold)" },
-            { key: "accent", note: "Explicit blue compatibility scale (no aliasing)" },
-            { key: "text", note: "Neutral ink & typography scale" },
-            { key: "background", note: "Neutral surface & border scale" },
-          ];
-          const steps = ["base", "50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
-
-          container.innerHTML = families
-            .map((fam) => {
-              const items = steps
-                .map((step) => {
-                  const val = getVal(data, copyFormat, theme, fam.key, step);
-                  const cssVar = step === "base" ? `var(--${fam.key})` : `var(--${fam.key}-${step})`;
-                  return `
-                    <button
-                      type="button"
-                      class="swatch-btn"
-                      data-copy="${val}"
-                      aria-label="Copy ${fam.key} ${step}: ${val}"
-                    >
-                      <span class="swatch-color" style="background-color: ${cssVar};"></span>
-                      <span class="swatch-meta">
-                        <span class="swatch-step">${step === "base" ? "Base" : step}</span>
-                        <span class="swatch-val">${val}</span>
-                      </span>
-                    </button>
-                  `;
-                })
-                .join("");
-
-              return `
-                <div>
-                  <div class="scale-header">
-                    <h3 class="scale-name">${fam.key}</h3>
-                    <span class="scale-note">${fam.note}</span>
-                  </div>
-                  <div class="scale-grid">${items}</div>
-                </div>
-              `;
-            })
-            .join("");
+        /* Clipboard */
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add("is-visible");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 1500);
         }
 
+        function copyText(value) {
+          if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(value).then(() => showToast(`Copied ${value}`));
+          } else {
+            showToast(`Copied ${value}`);
+          }
+        }
+
+        /* Color Math */
         function luminance(hex) {
           const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
           const rgb = [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16) / 255));
@@ -871,31 +819,243 @@ export default {
           return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
         }
 
-        function renderContrastTable(data) {
-          const light = data.color.hex.light;
-          const dark = data.color.hex.dark;
-          const rows = [
-            ["Light", "text on background", light.base.text, light.base.background],
-            ["Light", "primary on background", light.base.primary, light.base.background],
-            ["Light", "accent on background", light.base.accent, light.base.background],
-            ["Light", "primary-foreground on primary", light.base.background, light.base.primary],
-            ["Light", "secondary-foreground on secondary", light.base.text, light.base.secondary],
-            ["Light", "secondary-800 on background", light.secondary["800"], light.base.background],
-            ["Light", "secondary-800 on secondary-50", light.secondary["800"], light.secondary["50"]],
-            ["Light", "text-700 (muted-fg) on background", light.text["700"], light.base.background],
-            ["Dark", "text on background", dark.base.text, dark.base.background],
-            ["Dark", "primary on background", dark.base.primary, dark.base.background],
-            ["Dark", "accent on background", dark.base.accent, dark.base.background],
-            ["Dark", "primary-foreground on primary", dark.base.background, dark.base.primary],
-            ["Dark", "secondary on background", dark.base.secondary, dark.base.background],
-            ["Dark", "secondary-foreground on secondary", dark.base.background, dark.base.secondary],
-            ["Dark", "text-300 (muted-fg) on background", dark.text["300"], dark.base.background],
+        function classifyNormalText(ratio) {
+          if (ratio >= 7.0) return { label: "AAA", cls: "level-aaa" };
+          if (ratio >= 4.5) return { label: "AA", cls: "level-aa" };
+          if (ratio >= 3.0) return { label: "AA Large", cls: "level-aa" };
+          return { label: "Fail", cls: "level-fail" };
+        }
+
+        function getVal(data, format, theme, family, step) {
+          if (format === "css") {
+            return step === "base" ? `var(--${family})` : `var(--${family}-${step})`;
+          }
+          const root = format === "oklch" ? data.color[theme] : data.color[format][theme];
+          return step === "base" ? root.base[family] : root[family][step];
+        }
+
+        function renderCoreCompare(data) {
+          const specs = [
+            {
+              family: "primary",
+              title: "Primary Blue",
+              lightFg: "#fafafa",
+              darkFg: "#050505",
+              note: "Identity, primary actions, links, hover/focus/selected states.",
+            },
+            {
+              family: "secondary",
+              title: "Secondary Gold",
+              lightFg: "#1a1a1a",
+              darkFg: "#050505",
+              note: "Supporting emphasis, highlights, complementary graphics.",
+            },
           ];
 
-          document.getElementById("contrast-table-body").innerHTML = rows
+          document.getElementById("core-compare-container").innerHTML = specs
+            .map((s) => {
+              const lHex = data.color.hex.light.base[s.family];
+              const dHex = data.color.hex.dark.base[s.family];
+              const lOklch = data.color.light.base[s.family];
+              const dOklch = data.color.dark.base[s.family];
+              return `
+                <div class="core-block">
+                  <div class="core-split">
+                    <div class="core-theme-pane" style="background: ${lHex}; color: ${s.lightFg};">
+                      <span class="mono" style="font-size: 0.75rem;">Light</span>
+                      <strong class="mono" style="font-size: 0.875rem;">${lHex}</strong>
+                    </div>
+                    <div class="core-theme-pane" style="background: ${dHex}; color: ${s.darkFg};">
+                      <span class="mono" style="font-size: 0.75rem;">Dark</span>
+                      <strong class="mono" style="font-size: 0.875rem;">${dHex}</strong>
+                    </div>
+                  </div>
+                  <div class="core-meta">
+                    <div class="core-title-row">
+                      <span class="core-name">${s.title}</span>
+                      <code class="field-hint">--${s.family}</code>
+                    </div>
+                    <span class="field-hint">${s.note}</span>
+                    <div class="copy-chips">
+                      <button type="button" class="copy-chip" data-copy="${lHex}">${lHex}</button>
+                      ${dHex !== lHex ? `<button type="button" class="copy-chip" data-copy="${dHex}">${dHex}</button>` : ""}
+                      <button type="button" class="copy-chip" data-copy="${lOklch}">${lOklch}</button>
+                      ${dOklch !== lOklch ? `<button type="button" class="copy-chip" data-copy="${dOklch}">${dOklch}</button>` : ""}
+                    </div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+        }
+
+        function updateInspector(data, theme, family, step) {
+          const hex = getVal(data, "hex", theme, family, step);
+          const rgb = getVal(data, "rgb", theme, family, step);
+          const oklch = getVal(data, "oklch", theme, family, step);
+          const cssVar = step === "base" ? `--${family}` : `--${family}-${step}`;
+          const crLight = contrastRatio(hex, "#fafafa").toFixed(2);
+          const crDark = contrastRatio(hex, "#050505").toFixed(2);
+
+          document.getElementById("insp-chip").style.backgroundColor = hex;
+          document.getElementById("insp-name").textContent = cssVar;
+          document.getElementById("insp-hex").textContent = hex;
+          document.getElementById("insp-rgb").textContent = rgb;
+          document.getElementById("insp-oklch").textContent = oklch;
+          document.getElementById("insp-cr").textContent =
+            `on #fafafa: ${crLight}:1 · on #050505: ${crDark}:1`;
+        }
+
+        function renderScaleMatrix(data) {
+          const theme = currentTheme();
+          const steps = ["base", "50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
+          const families = ["primary", "secondary", "accent", "text", "background"];
+
+          const thead = `
+            <thead>
+              <tr>
+                <th>Family</th>
+                ${steps
+                  .map(
+                    (s) =>
+                      `<th class="${s === "base" ? "scale-base-col" : ""}">${s === "base" ? "Base" : s}</th>`,
+                  )
+                  .join("")}
+              </tr>
+            </thead>
+          `;
+
+          const tbody = `
+            <tbody>
+              ${families
+                .map((fam) => {
+                  const cells = steps
+                    .map((step) => {
+                      const hex = getVal(data, "hex", theme, fam, step);
+                      const copyVal = getVal(data, copyFormat, theme, fam, step);
+                      const ink = luminance(hex) > 0.35 ? "#1a1a1a" : "#fafafa";
+                      const label = step === "base" ? fam : `${fam}-${step}`;
+                      return `
+                        <td class="${step === "base" ? "scale-base-col" : ""}">
+                          <button
+                            type="button"
+                            class="swatch-cell-btn"
+                            style="background-color: ${hex}; color: ${ink};"
+                            data-copy="${copyVal}"
+                            data-fam="${fam}"
+                            data-step="${step}"
+                            aria-label="Copy ${label}: ${copyVal}"
+                          >
+                            <span class="swatch-code">${hex}</span>
+                          </button>
+                        </td>
+                      `;
+                    })
+                    .join("");
+                  return `<tr><td class="scale-family-cell">${fam}</td>${cells}</tr>`;
+                })
+                .join("")}
+            </tbody>
+          `;
+
+          document.getElementById("scale-matrix").innerHTML = thead + tbody;
+        }
+
+        function renderTypographyScale(data) {
+          const sizes = data.typography.size;
+          const order = ["6xl", "5xl", "4xl", "3xl", "2xl", "xl", "lg", "md", "sm", "xs"];
+          const tracking = { "6xl": "-0.03em", "5xl": "-0.03em", "4xl": "-0.02em", "3xl": "-0.02em" };
+          const lh = { "6xl": "1.1", "5xl": "1.15", "4xl": "2.5rem", "3xl": "2.25rem", "2xl": "2rem", xl: "1.75rem", lg: "1.75rem", md: "1.5rem", sm: "1.25rem", xs: "1rem" };
+
+          document.getElementById("type-scale-body").innerHTML = order
+            .map((k) => {
+              const rem = sizes[k];
+              const px = parseFloat(rem) * 16;
+              return `
+                <tr>
+                  <td><code>${k}</code></td>
+                  <td><code>${rem}</code> (${px}px)</td>
+                  <td><code>${lh[k]}</code></td>
+                  <td><code>${tracking[k] || "0em"}</code></td>
+                  <td style="font-family: ${k === "4xl" || k === "5xl" || k === "6xl" || k === "3xl" ? "var(--font-display)" : "var(--font-body)"}; font-size: ${Math.min(px, 28)}px; font-weight: ${px >= 24 ? 600 : 400}; line-height: 1.25;">Aa</td>
+                </tr>
+              `;
+            })
+            .join("");
+        }
+
+        function renderFoundations(data) {
+          document.getElementById("spacing-list").innerHTML = Object.entries(data.spacing)
+            .map(([k, v]) => {
+              const px = parseFloat(v) * 16;
+              return `
+                <div class="spacing-row">
+                  <span>spacing-${k}</span>
+                  <span style="color: var(--muted-foreground);">${v} (${px}px)</span>
+                  <div class="spacing-bar" style="width: ${Math.min(px * 2, 260)}px;"></div>
+                </div>
+              `;
+            })
+            .join("");
+
+          document.getElementById("radius-grid").innerHTML = Object.entries(data.radius)
+            .map(
+              ([k, v]) => `
+                <div class="radius-sample">
+                  <div class="radius-box" style="border-radius: ${v};"></div>
+                  <code style="font-size: 0.75rem;">${k} (${v})</code>
+                </div>
+              `,
+            )
+            .join("");
+
+          const rows = [
+            ...Object.entries(data.shadow).map(([k, v]) => ["Shadow", `shadow.${k}`, v]),
+            ...Object.entries(data.transition).map(([k, v]) => ["Transition", `transition.${k}`, v]),
+            ...Object.entries(data.zIndex).map(([k, v]) => ["Z-Index", `zIndex.${k}`, String(v)]),
+          ];
+
+          document.getElementById("foundations-table-body").innerHTML = rows
+            .map(
+              ([cat, tok, val]) => `
+                <tr>
+                  <td>${cat}</td>
+                  <td><code>${tok}</code></td>
+                  <td><code>${val}</code></td>
+                </tr>
+              `,
+            )
+            .join("");
+        }
+
+        function renderContrastTable(data) {
+          const l = data.color.hex.light;
+          const d = data.color.hex.dark;
+          const pairings = [
+            ["Light", "text on background", l.base.text, l.base.background],
+            ["Light", "primary on background", l.base.primary, l.base.background],
+            ["Light", "accent on background", l.base.accent, l.base.background],
+            ["Light", "primary-foreground on primary", l.base.background, l.base.primary],
+            ["Light", "secondary-foreground on secondary", l.base.text, l.base.secondary],
+            ["Light", "secondary-800 on background", l.secondary["800"], l.base.background],
+            ["Light", "secondary-800 on secondary-50", l.secondary["800"], l.secondary["50"]],
+            ["Light", "text-700 (muted-fg) on background", l.text["700"], l.base.background],
+            ["Light", "text-700 on background-100 (muted)", l.text["700"], l.background["100"]],
+            ["Light (Avoid)", "raw secondary on background", l.base.secondary, l.base.background],
+            ["Light (Avoid)", "white on raw secondary", l.base.background, l.base.secondary],
+            ["Dark", "text on background", d.base.text, d.base.background],
+            ["Dark", "text on card (#0d0d0d)", d.base.text, d.background["950"]],
+            ["Dark", "primary on background", d.base.primary, d.base.background],
+            ["Dark", "primary-foreground on primary", d.base.background, d.base.primary],
+            ["Dark", "secondary on background", d.base.secondary, d.base.background],
+            ["Dark", "secondary-foreground on secondary", d.base.background, d.base.secondary],
+            ["Dark", "text-300 (muted-fg) on background", d.text["300"], d.base.background],
+          ];
+
+          document.getElementById("contrast-table-body").innerHTML = pairings
             .map(([theme, label, fg, bg]) => {
               const r = contrastRatio(fg, bg);
-              const badge = r >= 7 ? '<span class="badge-aaa">AAA</span>' : '<span class="badge-warn">AA</span>';
+              const { label: lvl, cls } = classifyNormalText(r);
               return `
                 <tr>
                   <td>${theme}</td>
@@ -903,7 +1063,7 @@ export default {
                   <td><code>${fg}</code></td>
                   <td><code>${bg}</code></td>
                   <td><strong>${r.toFixed(2)}:1</strong></td>
-                  <td>${badge}</td>
+                  <td><span class="level-tag ${cls}">${lvl}</span></td>
                 </tr>
               `;
             })
@@ -911,20 +1071,29 @@ export default {
         }
 
         document.addEventListener("click", (e) => {
-          const copyTarget = e.target.closest("[data-copy]");
-          if (copyTarget) {
-            copyText(copyTarget.dataset.copy, copyTarget);
+          const copyBtn = e.target.closest("[data-copy]");
+          if (copyBtn) {
+            copyText(copyBtn.dataset.copy);
             return;
           }
           const fmtBtn = e.target.closest("[data-copy-format]");
           if (fmtBtn) {
             copyFormat = fmtBtn.dataset.copyFormat;
-            document.querySelectorAll("[data-copy-format]").forEach((btn) => {
-              btn.setAttribute("aria-pressed", String(btn === fmtBtn));
+            document.querySelectorAll("[data-copy-format]").forEach((b) => {
+              b.setAttribute("aria-pressed", String(b === fmtBtn));
             });
-            if (tokensData) renderScales(tokensData);
+            if (tokensData) renderScaleMatrix(tokensData);
           }
         });
+
+        function handleInspect(e) {
+          const swatch = e.target.closest(".swatch-cell-btn");
+          if (swatch && tokensData) {
+            updateInspector(tokensData, currentTheme(), swatch.dataset.fam, swatch.dataset.step);
+          }
+        }
+        document.addEventListener("mouseover", handleInspect);
+        document.addEventListener("focusin", handleInspect);
 
         fetch("./tokens.json")
           .then((res) => {
@@ -933,8 +1102,10 @@ export default {
           })
           .then((data) => {
             tokensData = data;
-            renderBaseCards(data);
-            renderScales(data);
+            renderCoreCompare(data);
+            renderScaleMatrix(data);
+            renderTypographyScale(data);
+            renderFoundations(data);
             renderContrastTable(data);
           })
           .catch((err) => {
