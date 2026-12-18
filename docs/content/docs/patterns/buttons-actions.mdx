@@ -1,0 +1,26 @@
+---
+title: "Buttons & Actions"
+description: "Illustrative primary, secondary gold, outline, and disabled button patterns using canonical tokens."
+icon: "MousePointerClick"
+---
+
+<Callout type="info" title="Illustrative usage pattern">
+  `@amansanoj/brand` exports tokens and stylesheets rather than React components. The examples below demonstrate how to compose buttons using canonical CSS variables.
+</Callout>
+
+<ComponentSpecimens section="buttons" />
+
+## Anatomy & Token Mapping
+
+| Variant | Background | Foreground | Contrast (Light / Dark) |
+| --- | --- | --- | --- |
+| Primary | `--primary` | `--primary-foreground` | `11.91:1` AAA / `10.78:1` AAA |
+| Secondary Gold | `--secondary` (`#f0a133`) | `#1a1a1a` (light) / `--secondary-foreground` (dark) | `8.16:1` AAA / `9.56:1` AAA |
+| Outline | `--background` | `--text` + `1px` `--border` | `16.67:1` AAA / `16.33:1` AAA |
+| Disabled | `--muted` | `--muted-foreground` (`opacity: 0.6`) | Exempt under WCAG 2.2 |
+
+## Accessibility & States
+
+- **Focus:** Always apply `outline: 2px solid var(--ring)` with `outline-offset: 2px` on `:focus-visible`.
+- **Gold buttons:** Never place white `#fafafa` text on `#f0a133`; always pair gold-filled buttons with dark foreground ink (`#1a1a1a` / `#050505`).
+- **Touch target:** Keep clickable button height at `36px–44px` (`24×24px` minimum).

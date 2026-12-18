@@ -1,12 +1,14 @@
 ---
-title: "Installation & Integration"
-description: "Verified setup guides for Plain CSS, Vanilla HTML, React/Vite, Tailwind CSS v4 and v3, TypeScript, dark mode, and static assets."
+title: "Installation"
+description: "Install @amansanoj/brand, inspect the distributed files, and verify toolchain prerequisites."
 icon: "Download"
 ---
 
-## Install the Package
+<Steps>
+<Step>
+### Install the Package
 
-<Tabs items={["npm", "Bun", "pnpm", "Yarn"]}>
+<Tabs items={["npm", "Bun", "pnpm", "Yarn"]} groupId="pkg" persist>
   <Tab value="npm">
     ```bash
     npm install @amansanoj/brand
@@ -29,175 +31,37 @@ icon: "Download"
   </Tab>
 </Tabs>
 
-`@amansanoj/brand` declares `typescript@^5` as a peer dependency. JavaScript-only consumers can install it without TypeScript.
+`@amansanoj/brand` declares `typescript@^5` as a peer dependency and has zero runtime dependencies.
 
-## Framework & Toolchain Setup
+</Step>
+<Step>
+### Inspect Distributed Package Files
 
-<Tabs items={["Plain CSS / HTML", "React + Vite", "Tailwind CSS v4", "Tailwind CSS v3", "TypeScript / JSON"]}>
-  <Tab value="Plain CSS / HTML">
-    Import `globals.css` at the top of your stylesheet, or link it from `node_modules` / a static copy. All core tokens live on `:root` (light) and `.dark` (dark):
+The published npm tarball (`47.6 kB` unpacked) contains seven files:
 
-    ```css
-    /* styles.css — must precede non-@import rules */
-    @import "@amansanoj/brand/globals.css";
+<Files>
+  <Folder name="@amansanoj/brand" defaultOpen>
+    <File name="package.json" />
+    <File name="index.ts" />
+    <File name="globals.css" />
+    <File name="tailwind.config.ts" />
+    <File name="tokens.json" />
+    <File name="README.md" />
+    <Folder name="assets" defaultOpen>
+      <File name="logo.svg" />
+    </Folder>
+  </Folder>
+</Files>
 
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--text);
-      font-family: var(--font-body);
-    }
+</Step>
+<Step>
+### Import the Stylesheet
 
-    h1, h2, h3 {
-      font-family: var(--font-display);
-    }
-    ```
-
-    ```html
-    <!doctype html>
-    <html lang="en">
-      <head>
-        <meta charset="utf-8" />
-        <link rel="stylesheet" href="./styles.css" />
-      </head>
-      <body>
-        <button onclick="document.documentElement.classList.toggle('dark')">
-          Toggle theme
-        </button>
-      </body>
-    </html>
-    ```
-  </Tab>
-  <Tab value="React + Vite">
-    Import the stylesheet once in your entry module (`src/main.tsx`), and import tokens or the monogram SVG directly via Vite asset handling:
-
-    ```tsx
-    // src/main.tsx
-    import "@amansanoj/brand/globals.css";
-    import { StrictMode } from "react";
-    import { createRoot } from "react-dom/client";
-    import App from "./App";
-
-    createRoot(document.getElementById("root")!).render(
-      <StrictMode>
-        <App />
-      </StrictMode>,
-    );
-    ```
-
-    ```tsx
-    // src/Header.tsx
-    import { tokens } from "@amansanoj/brand";
-    import logoUrl from "@amansanoj/brand/assets/logo.svg";
-
-    export function Header() {
-      return (
-        <header style={{ borderBottom: "1px solid var(--border)" }}>
-          <img src={logoUrl} alt="Aman Sanoj" height={24} />
-          <span>{tokens.brand.name}</span>
-        </header>
-      );
-    }
-    ```
-  </Tab>
-  <Tab value="Tailwind CSS v4">
-    Tailwind CSS v4 uses CSS-first configuration via `@tailwindcss/vite` or `@tailwindcss/postcss`. Import `globals.css` first, then map the CSS variables you need inside `@theme inline` (or load the legacy JS config via `@config`):
-
-    ```css
-    /* app.css */
-    @import "@amansanoj/brand/globals.css";
-    @import "tailwindcss";
-
-    @theme inline {
-      --color-background: var(--background);
-      --color-foreground: var(--foreground);
-      --color-primary: var(--primary);
-      --color-primary-foreground: var(--primary-foreground);
-      --color-secondary: var(--secondary);
-      --color-secondary-foreground: var(--secondary-foreground);
-      --color-muted: var(--muted);
-      --color-muted-foreground: var(--muted-foreground);
-      --color-border: var(--border);
-      --color-ring: var(--ring);
-      --font-sans: var(--font-body);
-      --font-display: var(--font-display);
-      --font-mono: var(--font-mono);
-    }
-    ```
-
-    If you prefer the full shade scales (`bg-primary-100`, `text-secondary-800`, etc.) from `tailwind.config.ts` in Tailwind v4, reference it explicitly with `@config`:
-
-    ```css
-    @import "@amansanoj/brand/globals.css";
-    @import "tailwindcss";
-    @config "@amansanoj/brand/tailwind";
-    ```
-  </Tab>
-  <Tab value="Tailwind CSS v3">
-    `tailwind.config.ts` exports a Tailwind v3 `Config` object with `darkMode: "class"`, `content: []`, and `theme.extend` populated for all five color families, semantic status colors, fonts, spacing, radii, and shadows.
-
-    ```ts
-    // tailwind.config.ts
-    import type { Config } from "tailwindcss";
-    import brand from "@amansanoj/brand/tailwind";
-
-    export default {
-      ...brand,
-      content: ["./src/**/*.{ts,tsx,astro,mdx}"],
-    } satisfies Config;
-    ```
-
-    Remember to also import `@amansanoj/brand/globals.css` in your root CSS file so the referenced `var(--*)` custom properties exist at runtime.
-  </Tab>
-  <Tab value="TypeScript / JSON">
-    Use the root entrypoint or the `/tokens` subpath when you need static HEX, RGB, OKLCH, or numeric values in build scripts, charts, or OG image generators:
-
-    ```ts
-    import { tokens, tailwindConfig, globalsCss } from "@amansanoj/brand";
-    import rawTokens from "@amansanoj/brand/tokens";
-
-    const lightPrimary = tokens.color.hex.light.base.primary; // "#263450"
-    const darkPrimary = rawTokens.color.hex.dark.base.primary; // "#afbdd9"
-    const fastTransition = tokens.transition.fast; // "150ms ease"
-    ```
-  </Tab>
-</Tabs>
-
-## Light and Dark Mode
-
-`globals.css` defines light tokens on `:root` and dark tokens on `.dark`. Add or remove the `dark` class on `document.documentElement` (`<html>`).
-
-To prevent a flash of unstyled light theme before JavaScript hydrates, place a small inline script in `<head>`:
-
-```html
-<script>
-  (() => {
-    const stored = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const isDark = stored === "dark" || (!stored && prefersDark);
-    document.documentElement.classList.toggle("dark", isDark);
-    document.documentElement.style.colorScheme = isDark ? "dark" : "light";
-  })();
-</script>
-```
-
-## Font Loading
-
-`globals.css` includes a top-level Google Fonts `@import` for **Instrument Sans**, **Geist**, and **Geist Mono**:
+Import `@amansanoj/brand/globals.css` once at the top of your application's root CSS file (before `@import "tailwindcss";` or any CSS declarations, because `globals.css` starts with a Google Fonts `@import url(...)`).
 
 ```css
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap');
+@import "@amansanoj/brand/globals.css";
 ```
 
-In production apps where you want `<link rel="preconnect">` hints or self-hosted font files (`@fontsource/geist`, `@fontsource/instrument-sans`), load those fonts in `<head>`—the browser will match the `'Instrument Sans'`, `'Geist'`, and `'Geist Mono'` family names defined by `--font-display`, `--font-body`, and `--font-mono`.
-
-## Static Asset Imports
-
-Only `assets/logo.svg` is currently distributed inside the package (`@amansanoj/brand/assets/logo.svg`). The `./images/*` subpath in `package.json` is reserved for future media assets and contains no files in `4.0.0`.
-
-## Troubleshooting
-
-- **CSS bundler error or warning (`@import rules must precede all rules`):** Because `globals.css` contains a `@import url(...)` for Google Fonts, `@import "@amansanoj/brand/globals.css";` must appear **before** `@import "tailwindcss";` or any CSS declarations. Alternatively, load `globals.css` via a `<link rel="stylesheet" />` tag in HTML `<head>`.
-- **Dark mode does not switch:** Verify that the `dark` class is applied to `<html>` (not `<body>` alone if `:root` / `.dark` variables are expected on `<html>`), and check that your app does not override `--background` or `--text` after `globals.css`.
-- **Tailwind classes render transparent:** `tailwind.config.ts` maps color names to `var(--*)` variables. If `globals.css` is not imported, classes like `bg-primary` or `text-secondary-800` resolve to empty custom properties.
-- **Missing TypeScript types for `*.css` or `*.svg`:** Ensure your `tsconfig.json` includes `"vite/client"` or `astro/client` types (or a `declare module "*.svg"` / `declare module "*.css"` declaration) if importing CSS or SVG paths directly in `.ts`/`.tsx`.
+</Step>
+</Steps>

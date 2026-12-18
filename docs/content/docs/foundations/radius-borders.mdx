@@ -1,0 +1,15 @@
+---
+title: "Border Radius & Borders"
+description: "Canonical corner radius tokens, CSS --radius, and 1px hairline border discipline."
+icon: "Square"
+---
+
+Corner geometry and hairline borders establish structure without heavy shadows. `globals.css` exposes `--radius: 0.5rem` (`radius.md`) as the default interactive control radius.
+
+<LayoutSpecimens section="radius" />
+
+## Border Discipline (Recommendations)
+
+- **Default border color:** Use `1px solid var(--border)` (`#cccccc` light / `#333333` dark) for cards, inputs, tables, and dividers.
+- **Avoid double borders:** Do not nest bordered cards inside bordered cards unless separated by intentional outer tray framing (as in interactive specimens).
+- **Control vs. container pairing:** Use `radius.md` (`0.5rem`) for buttons, inputs, and selects; use `radius.lg` (`0.75rem`) or `radius.xl` (`1rem`) for outer panels so inner corners sit concentrically inside outer corners.

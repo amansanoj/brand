@@ -1,51 +1,61 @@
-import { Download } from "lucide-react";
+import { DownloadSimple } from "@phosphor-icons/react";
 import { BrandLogo } from "@/components/BrandLogo";
-import { SpecimenFigure } from "@/components/specimens/ui";
+import {
+  DoDontComparison,
+  SpecimenCanvas,
+  SpecimenFigure,
+} from "@/components/specimens/ui";
 
 export function LogoSpecimens() {
   return (
     <div className="not-prose my-6 space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <SpecimenFigure themeOverride="light" className="my-0" stageClassName="flex flex-col justify-between p-5">
-          <div className="flex h-24 items-center justify-center text-[#263450]">
-            <BrandLogo className="h-12 w-auto" />
+        <div className="flex flex-col overflow-hidden rounded-xl border border-fd-border bg-fd-card/40">
+          <div className="p-3.5">
+            <SpecimenCanvas theme="light" className="flex h-28 items-center justify-center">
+              <BrandLogo className="h-12 w-auto text-[#263450]" />
+            </SpecimenCanvas>
           </div>
-          <div className="mt-4 flex items-baseline justify-between border-t border-[#cccccc]/60 pt-2.5 text-xs">
-            <span className="font-medium text-[#1a1a1a]">Light Surface</span>
-            <span className="font-mono text-[#4d4d4d]">#263450</span>
+          <div className="mt-auto flex items-baseline justify-between border-t border-fd-border px-4 py-2.5 text-xs">
+            <span className="font-medium text-fd-foreground">Light Surface</span>
+            <span className="font-mono text-fd-muted-foreground">#263450</span>
           </div>
-        </SpecimenFigure>
+        </div>
 
-        <SpecimenFigure themeOverride="dark" className="my-0" stageClassName="flex flex-col justify-between p-5">
-          <div className="flex h-24 items-center justify-center text-[#afbdd9]">
-            <BrandLogo className="h-12 w-auto" />
+        <div className="flex flex-col overflow-hidden rounded-xl border border-fd-border bg-fd-card/40">
+          <div className="p-3.5">
+            <SpecimenCanvas theme="dark" className="flex h-28 items-center justify-center">
+              <BrandLogo className="h-12 w-auto text-[#afbdd9]" />
+            </SpecimenCanvas>
           </div>
-          <div className="mt-4 flex items-baseline justify-between border-t border-[#333333] pt-2.5 text-xs">
-            <span className="font-medium text-[#e6e6e6]">Dark Surface</span>
-            <span className="font-mono text-[#b3b3b3]">#afbdd9</span>
+          <div className="mt-auto flex items-baseline justify-between border-t border-fd-border px-4 py-2.5 text-xs">
+            <span className="font-medium text-fd-foreground">Dark Surface</span>
+            <span className="font-mono text-fd-muted-foreground">#afbdd9</span>
           </div>
-        </SpecimenFigure>
+        </div>
 
-        <SpecimenFigure className="my-0 sm:col-span-2 lg:col-span-1" stageClassName="flex flex-col justify-between p-5">
-          <div className="flex h-24 items-center justify-center gap-6 text-fd-foreground">
-            <div className="flex flex-col items-center gap-1.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-md border border-fd-border bg-fd-background">
-                <BrandLogo className="h-4 w-auto" />
+        <div className="flex flex-col overflow-hidden rounded-xl border border-fd-border bg-fd-card/40 sm:col-span-2 lg:col-span-1">
+          <div className="p-3.5">
+            <div className="flex h-28 items-center justify-center gap-6 rounded-lg border border-fd-border bg-fd-background text-fd-foreground">
+              <div className="flex flex-col items-center gap-1.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-md border border-fd-border bg-fd-background">
+                  <BrandLogo className="h-4 w-auto" />
+                </div>
+                <span className="font-mono text-[10px] text-fd-muted-foreground">32px</span>
               </div>
-              <span className="font-mono text-[10px] text-fd-muted-foreground">32px</span>
-            </div>
-            <div className="flex flex-col items-center gap-1.5">
-              <div className="flex h-7 w-7 items-center justify-center rounded border border-fd-border bg-fd-background">
-                <BrandLogo className="h-2.5 w-auto" />
+              <div className="flex flex-col items-center gap-1.5">
+                <div className="flex h-7 w-7 items-center justify-center rounded border border-fd-border bg-fd-background">
+                  <BrandLogo className="h-2.5 w-auto" />
+                </div>
+                <span className="font-mono text-[10px] text-fd-muted-foreground">16px</span>
               </div>
-              <span className="font-mono text-[10px] text-fd-muted-foreground">16px</span>
             </div>
           </div>
-          <div className="mt-4 flex items-baseline justify-between border-t border-fd-border pt-2.5 text-xs">
+          <div className="mt-auto flex items-baseline justify-between border-t border-fd-border px-4 py-2.5 text-xs">
             <span className="font-medium text-fd-foreground">Favicon &amp; Small Scale</span>
             <span className="font-mono text-fd-muted-foreground">currentColor</span>
           </div>
-        </SpecimenFigure>
+        </div>
       </div>
 
       {/* Clear Space with Tailwind-style hatched margin */}
@@ -68,27 +78,24 @@ export function LogoSpecimens() {
       </SpecimenFigure>
 
       {/* Do / Don't Visual Comparison */}
-      <div className="grid gap-4 sm:grid-cols-2">
-        <SpecimenFigure themeOverride="light" className="my-0" stageClassName="space-y-3 p-4">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-[#1b5e3a]">Do — Primary blue on light</span>
-            <span className="font-mono text-[11px] text-[#4d4d4d]">11.91:1</span>
-          </div>
-          <div className="flex h-20 items-center justify-center rounded-md border border-[#cccccc]/60 text-[#263450]">
-            <BrandLogo className="h-9 w-auto" />
-          </div>
-        </SpecimenFigure>
-
-        <SpecimenFigure themeOverride="light" className="my-0" stageClassName="space-y-3 p-4">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-[#9f1d28]">Don&apos;t — Low-contrast gold on light</span>
-            <span className="font-mono text-[11px] text-[#4d4d4d]">2.04:1</span>
-          </div>
-          <div className="flex h-20 items-center justify-center rounded-md border border-[#cccccc]/60 text-[#f0a133]">
-            <BrandLogo className="h-9 w-auto" />
-          </div>
-        </SpecimenFigure>
-      </div>
+      <DoDontComparison
+        doItem={{
+          title: "Primary blue on light canvas",
+          description:
+            "Use --primary (#263450) on #fafafa light surfaces for 11.91:1 AAA contrast and crisp monogram legibility.",
+          metric: "11.91:1 AAA",
+          canvasTheme: "light",
+          preview: <BrandLogo className="h-9 w-auto text-[#263450]" />,
+        }}
+        dontItem={{
+          title: "Low-contrast gold on light canvas",
+          description:
+            "Never render the AS monogram in raw --secondary (#f0a133) on #fafafa; 2.04:1 contrast fails non-text UI boundaries.",
+          metric: "2.04:1 Fail",
+          canvasTheme: "light",
+          preview: <BrandLogo className="h-9 w-auto text-[#f0a133]" />,
+        }}
+      />
 
       {/* Downloads */}
       <div className="flex flex-wrap gap-2.5">
@@ -101,9 +108,9 @@ export function LogoSpecimens() {
             key={item.href}
             href={item.href}
             download={item.download}
-            className="inline-flex items-center gap-2 rounded-md border border-fd-border bg-fd-background px-3 py-2 text-xs font-medium text-fd-foreground transition-colors duration-150 hover:border-fd-primary"
+            className="inline-flex items-center gap-2 rounded-md border border-fd-border bg-fd-background px-3 py-2 text-xs font-medium text-fd-foreground transition-colors duration-150 hover:border-fd-primary focus-visible:outline-2 focus-visible:outline-fd-ring"
           >
-            <Download className="h-3.5 w-3.5 text-fd-primary" />
+            <DownloadSimple size={14} weight="regular" className="text-fd-primary" aria-hidden="true" />
             <span>{item.label}</span>
           </a>
         ))}

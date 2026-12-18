@@ -3,31 +3,88 @@ import { getCollection } from "astro:content";
 import { loader, llms } from "fumadocs-core/source";
 import { toFumadocsSource } from "@fumadocs/astro/source";
 import {
-  ArrowRightLeft,
+  ArrowsLeftRight,
+  Bell,
   BookOpen,
-  Component,
-  Contrast,
-  Download,
+  BracketsCurly,
+  CheckSquare,
+  CircleHalf,
+  Code,
+  Compass,
+  CursorClick,
+  DownloadSimple,
+  FileCode,
+  FileText,
+  FlowArrow,
+  GitBranch,
   Hexagon,
-  LayoutGrid,
+  Layout,
+  MagnifyingGlass,
+  Package,
   Palette,
-  Sparkles,
-  TableProperties,
-  Type,
-} from "lucide-react";
+  Robot,
+  Scales,
+  ShieldCheck,
+  Sparkle,
+  Square,
+  SquaresFour,
+  Stack,
+  SunHorizon,
+  Table,
+  TerminalWindow,
+  TextT,
+  Warning,
+} from "@phosphor-icons/react";
+import {
+  AstroIcon,
+  HtmlIcon,
+  ReactIcon,
+  TailwindIcon,
+  TypeScriptIcon,
+} from "@/components/icons/BrandIcons";
+import { expandSpecimensToMarkdown } from "@/lib/markdown";
 
-const ICONS = {
+const PHOSPHOR_ICONS = {
+  AlertTriangle: Warning,
+  ArrowRightLeft: ArrowsLeftRight,
+  Bell,
   BookOpen,
-  Download,
-  ArrowRightLeft,
-  Palette,
-  Type,
-  LayoutGrid,
-  Sparkles,
+  Bot: Robot,
+  Boxes: Stack,
+  CheckSquare,
+  Code2: Code,
+  Compass,
+  Contrast: CircleHalf,
+  Download: DownloadSimple,
+  FileCode2: FileCode,
+  FileText,
+  FolderGit2: GitBranch,
   Hexagon,
-  Component,
-  Contrast,
-  TableProperties,
+  Layers: Stack,
+  LayoutGrid: SquaresFour,
+  MousePointerClick: CursorClick,
+  Package,
+  Palette,
+  PanelTop: Layout,
+  Scale: Scales,
+  Search: MagnifyingGlass,
+  ShieldCheck,
+  Sparkles: Sparkle,
+  Square,
+  SunMoon: SunHorizon,
+  TableProperties: Table,
+  Terminal: TerminalWindow,
+  Type: TextT,
+  Workflow: FlowArrow,
+  BracketsCurly,
+} as const;
+
+const BRAND_ICONS = {
+  Astro: AstroIcon,
+  Html: HtmlIcon,
+  React: ReactIcon,
+  Tailwind: TailwindIcon,
+  TypeScript: TypeScriptIcon,
 } as const;
 
 export const source = loader(
@@ -35,15 +92,55 @@ export const source = loader(
   {
     baseUrl: "/brand",
     icon(icon) {
-      if (!icon || !(icon in ICONS)) return undefined;
-      return createElement(ICONS[icon as keyof typeof ICONS], {
-        strokeWidth: 1.75,
-      });
+      if (!icon) return undefined;
+      if (icon in BRAND_ICONS) {
+        return createElement(BRAND_ICONS[icon as keyof typeof BRAND_ICONS], {
+          size: 16,
+        });
+      }
+      if (icon in PHOSPHOR_ICONS) {
+        return createElement(PHOSPHOR_ICONS[icon as keyof typeof PHOSPHOR_ICONS], {
+          size: 16,
+          weight: "regular",
+        });
+      }
+      return undefined;
     },
   },
 );
 
+export const DOC_SECTIONS = [
+  { slug: "getting-started", title: "Getting Started" },
+  { slug: "integrations", title: "Integrations" },
+  { slug: "foundations", title: "Foundations" },
+  { slug: "identity", title: "Brand Identity" },
+  { slug: "patterns", title: "Interface Patterns" },
+  { slug: "guidelines", title: "Design Guidelines" },
+  { slug: "engineering", title: "Engineering" },
+  { slug: "agents", title: "AI Agents" },
+  { slug: "reference", title: "Reference" },
+] as const;
+
+export async function renderPageMarkdown(
+  page: ReturnType<typeof source.getPages>[number],
+): Promise<string> {
+  const processed = await page.data.getText("processed");
+  const expanded = expandSpecimensToMarkdown(processed);
+  const desc = page.data.description ? `\n\n${page.data.description}` : "";
+  return `# ${page.data.title} (https://amansanoj.github.io${page.url}/)${desc}\n\n${expanded}`;
+}
+
+export async function getSectionMarkdown(sectionSlug: string): Promise<string> {
+  const pages = source.getPages().filter((page) => {
+    if (sectionSlug === "getting-started") {
+      return page.slugs.length === 0 || page.slugs[0] === "getting-started";
+    }
+    return page.slugs[0] === sectionSlug;
+  });
+  const parts = await Promise.all(pages.map((p) => renderPageMarkdown(p)));
+  return parts.join("\n\n---\n\n");
+}
+
 export const docsLlms = llms(source, {
-  renderPage: async (page) =>
-    `# ${page.data.title} (${page.url})\n\n${page.data.description ? `${page.data.description}\n\n` : ""}${await page.data.getText("processed")}`,
+  renderPage: renderPageMarkdown,
 });

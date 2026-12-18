@@ -1,26 +1,67 @@
-import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { MagnifyingGlass } from "@phosphor-icons/react";
 import { copyToClipboard } from "@/lib/clipboard";
-import { getAllExplorerTokens, type ColorFormat } from "@/lib/tokens";
-import { SegmentedControl } from "@/components/specimens/ui";
+import { getAllExplorerTokens, type ColorFormat, type ExplorerToken } from "@/lib/tokens";
+import { EmptyState, SegmentedControl } from "@/components/specimens/ui";
 
 const CATEGORIES = [
-  { id: "all", label: "All" },
-  { id: "color", label: "Color" },
-  { id: "typography", label: "Typography" },
-  { id: "spacing", label: "Spacing" },
-  { id: "radius", label: "Radius" },
-  { id: "shadow", label: "Shadow" },
-  { id: "breakpoint", label: "Breakpoint" },
-  { id: "transition", label: "Transition" },
-  { id: "zIndex", label: "zIndex" },
+  { value: "all", label: "All" },
+  { value: "color", label: "Color" },
+  { value: "typography", label: "Typography" },
+  { value: "spacing", label: "Spacing" },
+  { value: "radius", label: "Radius" },
+  { value: "shadow", label: "Shadow" },
+  { value: "breakpoint", label: "Breakpoint" },
+  { value: "transition", label: "Transition" },
+  { value: "zIndex", label: "zIndex" },
 ] as const;
+
+function TokenPreview({ token }: { token: ExplorerToken }) {
+  if (token.category === "spacing") {
+    return (
+      <span
+        className="inline-block h-2 rounded-xs bg-[var(--primary)]"
+        style={{ width: `min(${token.lightValue}, 3rem)` }}
+      />
+    );
+  }
+  if (token.category === "radius") {
+    return (
+      <span
+        className="inline-block h-4 w-4 border border-[var(--primary)] bg-[var(--primary-50)] dark:bg-[var(--primary-950)]"
+        style={{ borderRadius: token.lightValue }}
+      />
+    );
+  }
+  if (token.category === "shadow") {
+    return (
+      <span
+        className="inline-block h-4 w-4 rounded-xs bg-fd-background ring-1 ring-fd-border"
+        style={{ boxShadow: token.lightValue }}
+      />
+    );
+  }
+  if (token.category === "typography" && token.name.startsWith("typography.family")) {
+    return (
+      <span className="text-xs font-semibold text-fd-foreground" style={{ fontFamily: token.lightValue }}>
+        Aa
+      </span>
+    );
+  }
+  return null;
+}
 
 export function TokenExplorer() {
   const allTokens = useMemo(() => getAllExplorerTokens(), []);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>("all");
   const [format, setFormat] = useState<ColorFormat>("hex");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    if (q) setQuery(q);
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -36,7 +77,7 @@ export function TokenExplorer() {
     });
   }, [allTokens, query, category]);
 
-  function displayValue(t: (typeof allTokens)[number], mode: "light" | "dark"): string {
+  function displayValue(t: ExplorerToken, mode: "light" | "dark"): string {
     if (t.category !== "color") {
       return mode === "light" ? t.lightValue : t.darkValue;
     }
@@ -47,10 +88,10 @@ export function TokenExplorer() {
   }
 
   return (
-    <div className="not-prose my-6 space-y-4">
+    <div className="not-prose my-4 space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-fd-muted-foreground" />
+          <MagnifyingGlass size={14} weight="regular" aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-fd-muted-foreground" />
           <input
             type="search"
             value={query}
@@ -74,95 +115,107 @@ export function TokenExplorer() {
         />
       </div>
 
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Token category">
-        {CATEGORIES.map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            onClick={() => setCategory(c.id)}
-            className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-              category === c.id
-                ? "bg-fd-secondary text-fd-foreground ring-1 ring-fd-border"
-                : "text-fd-muted-foreground hover:text-fd-foreground"
-            }`}
-          >
-            {c.label}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl
+        ariaLabel="Token category"
+        options={CATEGORIES}
+        value={category as (typeof CATEGORIES)[number]["value"]}
+        onChange={setCategory}
+      />
 
-      <div className="text-xs font-mono text-fd-muted-foreground">
+      <div className="font-mono text-xs tabular-nums text-fd-muted-foreground">
         Showing {filtered.length} of {allTokens.length} canonical tokens (click any value to copy)
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-fd-border">
-        <table className="w-full border-collapse text-left text-xs">
-          <thead>
-            <tr className="border-b border-fd-border bg-fd-muted font-mono text-fd-muted-foreground">
-              <th className="px-3 py-2 font-medium">Token</th>
-              <th className="px-3 py-2 font-medium">CSS Variable</th>
-              <th className="px-3 py-2 font-medium">Light</th>
-              <th className="px-3 py-2 font-medium">Dark</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-fd-border bg-fd-background">
-            {filtered.map((t) => {
-              const lVal = displayValue(t, "light");
-              const dVal = displayValue(t, "dark");
-              return (
-                <tr key={t.id} className="hover:bg-fd-muted/40">
-                  <td className="whitespace-nowrap px-3 py-2 font-mono text-fd-foreground">
-                    {t.name}
-                  </td>
-                  <td className="whitespace-nowrap px-3 py-2 font-mono text-fd-muted-foreground">
-                    {t.cssVar ? (
+      {filtered.length === 0 ? (
+        <EmptyState
+          title="No matching tokens"
+          description={`No tokens matched "${query}" in ${category === "all" ? "any category" : category}.`}
+          action={
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setCategory("all");
+              }}
+              className="rounded-md border border-fd-border bg-fd-background px-3 py-1.5 text-xs font-medium text-fd-foreground hover:border-fd-primary/50"
+            >
+              Reset filters
+            </button>
+          }
+        />
+      ) : (
+        <div className="overflow-x-auto rounded-xl border border-fd-border">
+          <table className="w-full border-collapse text-left text-xs">
+            <thead>
+              <tr className="border-b border-fd-border bg-fd-muted/60 font-mono text-fd-muted-foreground">
+                <th className="px-3 py-2.5 font-medium">Token</th>
+                <th className="px-3 py-2.5 font-medium">CSS Variable</th>
+                <th className="px-3 py-2.5 font-medium">Light</th>
+                <th className="px-3 py-2.5 font-medium">Dark</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-fd-border bg-fd-background">
+              {filtered.map((t) => {
+                const lVal = displayValue(t, "light");
+                const dVal = displayValue(t, "dark");
+                return (
+                  <tr key={t.id} className="hover:bg-fd-muted/35">
+                    <td className="whitespace-nowrap px-3 py-2 font-mono text-fd-foreground">
+                      <span className="inline-flex items-center gap-2">
+                        <TokenPreview token={t} />
+                        <span>{t.name}</span>
+                      </span>
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-2 font-mono text-fd-muted-foreground">
+                      {t.cssVar ? (
+                        <button
+                          type="button"
+                          onClick={(e) => copyToClipboard(t.cssVar!, e.currentTarget)}
+                          className="hover:text-fd-foreground hover:underline"
+                        >
+                          {t.cssVar}
+                        </button>
+                      ) : (
+                        "—"
+                      )}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-2 font-mono">
                       <button
                         type="button"
-                        onClick={(e) => copyToClipboard(t.cssVar!, e.currentTarget)}
-                        className="hover:text-fd-foreground hover:underline"
+                        onClick={(e) => copyToClipboard(lVal, e.currentTarget)}
+                        className="inline-flex items-center gap-1.5 text-fd-foreground hover:underline"
                       >
-                        {t.cssVar}
+                        {t.previewHexLight && (
+                          <span
+                            className="inline-block h-3.5 w-3.5 shrink-0 rounded-xs ring-1 ring-inset ring-black/15 dark:ring-white/20"
+                            style={{ backgroundColor: t.previewHexLight }}
+                          />
+                        )}
+                        <span>{lVal}</span>
                       </button>
-                    ) : (
-                      "—"
-                    )}
-                  </td>
-                  <td className="whitespace-nowrap px-3 py-2 font-mono">
-                    <button
-                      type="button"
-                      onClick={(e) => copyToClipboard(lVal, e.currentTarget)}
-                      className="inline-flex items-center gap-1.5 text-fd-foreground hover:underline"
-                    >
-                      {t.previewHexLight && (
-                        <span
-                          className="inline-block h-3 w-3 shrink-0 rounded-xs border border-fd-border"
-                          style={{ backgroundColor: t.previewHexLight }}
-                        />
-                      )}
-                      <span>{lVal}</span>
-                    </button>
-                  </td>
-                  <td className="whitespace-nowrap px-3 py-2 font-mono">
-                    <button
-                      type="button"
-                      onClick={(e) => copyToClipboard(dVal, e.currentTarget)}
-                      className="inline-flex items-center gap-1.5 text-fd-foreground hover:underline"
-                    >
-                      {t.previewHexDark && (
-                        <span
-                          className="inline-block h-3 w-3 shrink-0 rounded-xs border border-fd-border"
-                          style={{ backgroundColor: t.previewHexDark }}
-                        />
-                      )}
-                      <span>{dVal}</span>
-                    </button>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-2 font-mono">
+                      <button
+                        type="button"
+                        onClick={(e) => copyToClipboard(dVal, e.currentTarget)}
+                        className="inline-flex items-center gap-1.5 text-fd-foreground hover:underline"
+                      >
+                        {t.previewHexDark && (
+                          <span
+                            className="inline-block h-3.5 w-3.5 shrink-0 rounded-xs ring-1 ring-inset ring-black/15 dark:ring-white/20"
+                            style={{ backgroundColor: t.previewHexDark }}
+                          />
+                        )}
+                        <span>{dVal}</span>
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }

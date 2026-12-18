@@ -1,0 +1,20 @@
+---
+title: "Feedback & Status"
+description: "Illustrative semantic status indicators, loading states, and non-color communication patterns."
+icon: "Bell"
+---
+
+<ComponentSpecimens section="feedback" />
+
+## Functional Status Tokens
+
+`globals.css` defines four high-contrast status pairs:
+
+| Role | Background | Foreground | Contrast (Light / Dark) |
+| --- | --- | --- | --- |
+| Success | `--success` | `--success-foreground` | `7.50:1` AAA / `12.22:1` AAA |
+| Warning | `--warning` | `--warning-foreground` | `9.60:1` AAA / `9.56:1` AAA |
+| Destructive | `--destructive` | `--destructive-foreground` | `7.96:1` AAA / `9.62:1` AAA |
+| Info | `--info` | `--info-foreground` | `8.04:1` AAA / `11.24:1` AAA |
+
+Always pair status colors with explicit text labels or icons, and reserve `--warning` / `--destructive` strictly for functional feedback rather than decorative brand accents.

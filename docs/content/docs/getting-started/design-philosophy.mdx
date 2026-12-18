@@ -1,0 +1,39 @@
+---
+title: "Design Philosophy & Governance"
+description: "Core brand principles, specification tiers, project autonomy boundaries, and release governance."
+icon: "Scale"
+---
+
+This page defines the design principles and governance rules for `@amansanoj/brand` across all Aman Sanoj websites and applications.
+
+## Normative Specification Tiers
+
+Every statement in this documentation falls into one of five tiers:
+
+- **Requirement:** Mandatory brand standard (canonical colors, typography families, non-aliasing, WCAG contrast minimums).
+- **Recommendation:** Preferred layout, spacing, or interaction pattern.
+- **Example:** Illustrative UI pattern built with canonical tokens.
+- **Reference:** Canonical technical data derived from `tokens.json`, `globals.css`, and `package.json`.
+- **Proposal:** Potential standard or correction documented for future review (never enforced until approved).
+
+## Core Principles
+
+1. **One visual, component, and motion language:** Every product shares the same palette, typography, hairline border discipline, and `150ms–400ms` easing behavior.
+2. **~80/20 primary-to-secondary chromatic balance:** Primary blue anchors actions, links, focus outlines, and active states; secondary gold is reserved for deliberate supporting highlights. Neutrals (`text`, `background`) and functional status colors (`success`, `warning`, `destructive`, `info`) are excluded from this ratio.
+3. **Restrained surfaces over heavy containers:** Prefer subtle tonal background shifts (`--background` vs `--background-50` / `--background-950`) and hairline `1px` borders over stacked cards and decorative shadows.
+4. **Accessibility by design:** Normal text targets `7.0:1` WCAG 2.2 AAA via calibrated `50–950` shade selection rather than darkening `#f0a133`.
+5. **Functional motion only:** Motion communicates state transitions (`150ms`, `250ms`, `400ms`) and collapses under `prefers-reduced-motion: reduce`.
+
+## Governance Model
+
+| Scope | Authority | Examples |
+| --- | --- | --- |
+| **Canonical brand tokens** | Central system only (explicit approval required) | All 360 color values, 5 family names, Instrument Sans / Geist / Geist Mono, `assets/logo.svg` |
+| **Project-level composition** | Project maintainer / agent | Page grids, section layouts, domain-specific components built from canonical tokens |
+| **Proposed changes** | Documented as **Proposal** before implementation | SVG static fill alignment, new media assets under `images/` |
+
+### Release & Compatibility Policy
+
+- Documentation-only updates deploy to GitHub Pages without bumping the npm version.
+- Major semver (`X.0.0`) is required for visual identity shifts or breaking token changes.
+- Existing export paths (`@amansanoj/brand`, `/globals.css`, `/tailwind`, `/tokens`, `/assets/*`) must remain backwards-compatible across minor/patch releases.

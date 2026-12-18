@@ -1,0 +1,18 @@
+---
+title: "Consistency & Common Mistakes"
+description: "Visual consistency standards and recurring implementation mistakes to avoid across products."
+icon: "AlertTriangle"
+---
+
+## Common Mistakes to Avoid
+
+| Mistake | Why It Fails | Correct Standard |
+| --- | --- | --- |
+| Using `#f0a133` as text on `#fafafa` | `2.04:1` fails WCAG AA and AAA | Use `--secondary-800` (`#5f3a07`, `9.60:1` AAA) in light mode |
+| White `#fafafa` text on `#f0a133` gold button | `2.04:1` fails contrast | Pair `#f0a133` surfaces with `#1a1a1a` (`8.16:1`) or `#050505` (`9.56:1`) |
+| Aliasing `--accent` to `var(--primary)` | Violates independent 5-family token contract | Store explicit `--accent` values matching primary blue |
+| Inverting `50–950` shades in dark mode | Breaks shade-scale predictability across themes | Keep `50` lightest and `950` darkest in both themes |
+| Overusing secondary gold (~50/50 split) | Competes with primary blue hierarchy | Maintain ~80/20 primary-to-secondary chromatic emphasis |
+| Nesting bordered cards with heavy shadows | Creates visual clutter and double borders | Use flat tonal surface steps and single hairline `1px` `--border` |
+| Circular Tailwind v4 font variable `--font-display: var(--font-display)` | Self-reference evaluates to empty | Map Tailwind `--font-sans: var(--font-body)` cleanly |
+| Bare `@import "@amansanoj/brand/globals.css"` in static HTML | Browsers cannot resolve bare npm specifiers | Copy `globals.css` to `public/` or use a bundler (Vite/Astro) |

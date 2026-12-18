@@ -1,0 +1,21 @@
+---
+title: "Spacing"
+description: "Canonical spacing scale, padding, margin, and gap applications across layouts and components."
+icon: "LayoutGrid"
+---
+
+`tokens.json` defines a 14-step spacing scale from `spacing.1` (`0.25rem` / `4px`) to `spacing.32` (`8rem` / `128px`).
+
+<LayoutSpecimens section="spacing" />
+
+## Recommended Applications
+
+These patterns are **Recommendations** built from canonical spacing tokens (not separate exported tokens):
+
+| Context | Recommended Tokens | Rationale |
+| --- | --- | --- |
+| Page horizontal padding | `spacing.4` (`1rem`) mobile, `spacing.6`–`spacing.8` (`1.5rem`–`2rem`) desktop | Prevents edge crowding on `320px–430px` viewports |
+| Section vertical rhythm | `spacing.10`–`spacing.16` (`2.5rem`–`4rem`) | Separates major content blocks cleanly without extra divider lines |
+| Card / panel padding | `spacing.4`–`spacing.6` (`1rem`–`1.5rem`) | Matches `radius.lg` (`0.75rem`) or `radius.xl` (`1rem`) outer corners |
+| Form field vertical gap | `spacing.4` (`1rem`) | Groups labels, inputs, and validation messages clearly |
+| Inline button / icon gap | `spacing.2` (`0.5rem`) | Keeps icons visually bound to action labels |

@@ -42,15 +42,15 @@ Each family includes an 11-step numeric scale from `50` (lightest) to `950` (dar
 | Hairline border / divider | `--background-200` (`#cccccc`) | `--background-800` (`#333333`) |
 | Primary body text | `--text` (`#1a1a1a`) | `--text` (`#e6e6e6`) |
 | Muted / metadata text | `--text-700` (`#4d4d4d`) | `--text-300` (`#b3b3b3`) |
-| Primary button | `--primary` (`#263450`) + `--primary-foreground` | `--primary` (`#afbdd9`) + `--primary-foreground` |
-| Link & focus ring | `--primary` (`#263450`) | `--primary` (`#afbdd9`) |
+| Primary button | `--primary` (`#263450`) + `--primary-foreground` (`#fafafa`, `11.91:1` AAA) | `--primary` (`#afbdd9`) + `--primary-foreground` (`#050505`, `10.78:1` AAA) |
+| Link & focus ring | `--primary` / `--ring` (`#263450`) | `--primary` / `--ring` (`#afbdd9`) |
 | Tinted primary surface | `--primary-50` (`#eef1f7`) | `--primary-950` (`#080b11`) |
 | Gold text on canvas | `--secondary-800` (`#5f3a07`, `9.60:1` AAA) | `--secondary` (`#f0a133`, `9.56:1` AAA) |
-| Gold-filled surface | `--secondary` + `#1a1a1a` (`8.16:1` AAA) | `--secondary` + `#050505` (`9.56:1` AAA) |
+| Gold-filled surface | `--secondary` + `--secondary-foreground` (`#1a1a1a`, `8.16:1` AAA) | `--secondary` + `--secondary-foreground` (`#050505`, `9.56:1` AAA) |
 
 ## Functional Status Colors
 
-`globals.css` and `tailwind.config.ts` also define four semantic status pairs (`--success`, `--warning`, `--destructive`, `--info` and their `*-foreground` counterparts) for validation, alerts, and system feedback. These are functional indicators—never treat them as decorative brand palettes, and always pair them with text or icons.
+`globals.css` and `tailwind.config.ts` also define four semantic status pairs (`--success`, `--warning`, `--destructive`, `--info` and their `*-foreground` counterparts) for validation, alerts, and system feedback. All four pairs meet WCAG 2.2 AAA (`7.50:1`–`9.60:1` in light mode; `9.56:1`–`12.22:1` in dark mode). These are functional indicators—never treat them as decorative brand palettes, and always pair them with text or icons.
 
 ## Color Formats
 

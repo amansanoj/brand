@@ -1,0 +1,44 @@
+---
+title: "Package Exports & Changelog"
+description: "Public package.json exports, TypeScript API surface, and release changelog."
+icon: "Package"
+---
+
+## Public Package Exports (`package.json`)
+
+<TypeTable
+  type={{
+    ".": {
+      description: "TypeScript entry exporting tokens, tailwindConfig, and globalsCss.",
+      type: "./index.ts",
+    },
+    "./globals.css": {
+      description: "Light (:root) and Dark (.dark) OKLCH custom properties, fonts, radius, and status colors.",
+      type: "./globals.css",
+    },
+    "./tailwind": {
+      description: "Tailwind CSS v3 Config object (darkMode: 'class') referencing CSS variables.",
+      type: "./tailwind.config.ts",
+    },
+    "./tokens": {
+      description: "Canonical JSON token specification (360 color values + typography, spacing, radius, shadow, motion).",
+      type: "./tokens.json",
+    },
+    "./assets/*": {
+      description: "Static SVG assets (currently assets/logo.svg).",
+      type: "./assets/*",
+    },
+    "./images/*": {
+      description: "Reserved subpath for shared media assets (empty in v4.0.0).",
+      type: "./images/*",
+    },
+  }}
+/>
+
+## Changelog
+
+### `4.0.0` (Major Identity Release)
+- Simplified visual identity to two chromatic brand colors: **Primary (blue)** (`#263450` light / `#afbdd9` dark) and **Secondary (gold)** (`#f0a133`).
+- Retired the v3 burgundy/rose accent palette across all tokens, CSS variables, shadows, and documentation.
+- Preserved all five independent token families (`text`, `background`, `primary`, `secondary`, `accent`) without `var()` aliasing or dark-mode shade inversion.
+- Preserved all public `package.json` export paths.

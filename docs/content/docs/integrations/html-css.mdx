@@ -1,0 +1,65 @@
+---
+title: "HTML & CSS"
+description: "Consume @amansanoj/brand in plain CSS and static HTML without a JavaScript bundler."
+icon: "Html"
+---
+
+Browsers cannot resolve bare npm specifiers like `@amansanoj/brand/globals.css` directly. In static HTML without a bundler, serve a copied `globals.css` (or load it via CSS bundler) and reference it with a standard relative URL.
+
+## Static HTML Setup
+
+Copy `node_modules/@amansanoj/brand/globals.css` and `node_modules/@amansanoj/brand/assets/logo.svg` into your static `public/` directory during build, then link them in `<head>`:
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+    <link rel="stylesheet" href="./globals.css" />
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Design System</h1>
+      <p>Body text in Geist on canonical background.</p>
+      <button type="button" class="btn-primary">Primary Action</button>
+    </main>
+  </body>
+</html>
+```
+
+```css
+/* app.css */
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border: 0;
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+```

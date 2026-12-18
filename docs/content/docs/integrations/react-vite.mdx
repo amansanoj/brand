@@ -1,0 +1,59 @@
+---
+title: "React & Vite"
+description: "Integrate @amansanoj/brand CSS variables, typed tokens, and SVG assets in React and Vite."
+icon: "React"
+---
+
+Vite resolves `@amansanoj/brand/globals.css`, `@amansanoj/brand`, and `@amansanoj/brand/assets/logo.svg` natively through `package.json` `exports`.
+
+## Entrypoint Setup
+
+```tsx
+// src/main.tsx
+import "@amansanoj/brand/globals.css";
+import "./index.css";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
+```
+
+## Importing Tokens & Monogram
+
+```tsx
+// src/components/Header.tsx
+import { tokens } from "@amansanoj/brand";
+import logoUrl from "@amansanoj/brand/assets/logo.svg";
+
+export function Header() {
+  return (
+    <header
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        padding: tokens.spacing[4],
+        borderBottom: "1px solid var(--border)",
+        backgroundColor: "var(--background)",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: tokens.spacing[2] }}>
+        <img src={logoUrl} alt="Aman Sanoj" height={20} />
+        <span style={{ fontFamily: "var(--font-display)", fontWeight: 600 }}>
+          {tokens.brand.name}
+        </span>
+      </div>
+    </header>
+  );
+}
+```
+
+## Troubleshooting
+
+- **`@import` order warning in Vite:** Ensure `@import "@amansanoj/brand/globals.css";` is imported in `main.tsx` before local CSS, or placed at line 1 of your root stylesheet before any non-`@import` CSS rules.
+- **TypeScript SVG module errors:** Ensure `"types": ["vite/client"]` is in `tsconfig.json`.

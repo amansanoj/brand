@@ -27,7 +27,20 @@ const ogImage =
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/svg+xml" href="/brand/assets/logo.svg" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/brand/assets/favicon-light.svg"
+      media="(prefers-color-scheme: light)"
+      data-brand-favicon="light"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/brand/assets/favicon-dark.svg"
+      media="(prefers-color-scheme: dark)"
+      data-brand-favicon="dark"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -57,6 +70,32 @@ const ogImage =
         };
         applyTheme();
         document.addEventListener("astro:after-swap", applyTheme);
+
+        const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
+        const syncFavicon = () => {
+          try {
+            const href = darkMedia.matches
+              ? "/brand/assets/favicon-dark.svg"
+              : "/brand/assets/favicon-light.svg";
+            document
+              .querySelectorAll('link[data-brand-favicon]')
+              .forEach((el) => el.remove());
+            let live = document.querySelector('link[data-brand-favicon-live]');
+            if (!live) {
+              live = document.createElement("link");
+              live.setAttribute("rel", "icon");
+              live.setAttribute("type", "image/svg+xml");
+              live.setAttribute("data-brand-favicon-live", "true");
+              document.head.appendChild(live);
+            }
+            if (live.getAttribute("href") !== href) {
+              live.setAttribute("href", href);
+            }
+          } catch {}
+        };
+        syncFavicon();
+        darkMedia.addEventListener("change", syncFavicon);
+        document.addEventListener("astro:after-swap", syncFavicon);
       })();
     </script>
     <ClientRouter />

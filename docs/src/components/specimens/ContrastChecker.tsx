@@ -1,13 +1,8 @@
 import { useMemo, useState } from "react";
-import { ArrowLeftRight } from "lucide-react";
-import {
-  SegmentedControl,
-  SpecimenFigure,
-} from "@/components/specimens/ui";
+import { ArrowsLeftRight } from "@phosphor-icons/react";
 import {
   COLOR_FAMILIES,
   COLOR_STEPS,
-  classifyContrast,
   contrastRatio,
   getColorValue,
   getDocumentedPairings,
@@ -15,6 +10,11 @@ import {
   type ColorStep,
   type Theme,
 } from "@/lib/tokens";
+import {
+  ContrastBadge,
+  SegmentedControl,
+  SpecimenFigure,
+} from "@/components/specimens/ui";
 
 interface TokenOption {
   id: string;
@@ -54,7 +54,6 @@ export function ContrastChecker() {
   const fg = options.find((o) => o.id === fgId) ?? options[0]!;
   const bg = options.find((o) => o.id === bgId) ?? options[0]!;
   const ratio = contrastRatio(fg.hex, bg.hex);
-  const result = classifyContrast(ratio);
 
   function swap() {
     setFgId(bgId);
@@ -101,7 +100,7 @@ export function ContrastChecker() {
             aria-label="Swap foreground and background"
             className="inline-flex h-9 items-center justify-center rounded-md border border-fd-border bg-fd-background px-2.5 text-fd-foreground hover:border-fd-primary"
           >
-            <ArrowLeftRight className="h-3.5 w-3.5" />
+            <ArrowsLeftRight size={14} weight="regular" aria-hidden="true" />
           </button>
 
           <label className="space-y-1 text-xs text-fd-muted-foreground">
@@ -129,10 +128,7 @@ export function ContrastChecker() {
               {fg.label} on {bg.label}
             </div>
             <div className="flex items-center gap-2 font-mono text-sm">
-              <span className="tabular-nums font-semibold">{ratio.toFixed(2)}:1</span>
-              <span className={`rounded px-2 py-0.5 text-xs font-semibold ${BADGE_CLASSES[result.tone]}`}>
-                {result.label}
-              </span>
+              <ContrastBadge ratio={ratio} showRatio />
             </div>
           </div>
           <p className="mt-2 text-sm">
@@ -184,13 +180,7 @@ export function ContrastChecker() {
                     {p.ratio.toFixed(2)}:1
                   </td>
                   <td className="whitespace-nowrap px-3 py-2">
-                    <span
-                      className={`inline-block rounded px-2 py-0.5 font-mono text-[11px] font-semibold ${
-                        BADGE_CLASSES[p.classification.tone]
-                      }`}
-                    >
-                      {p.classification.label}
-                    </span>
+                    <ContrastBadge ratio={p.ratio} />
                   </td>
                 </tr>
               ))}

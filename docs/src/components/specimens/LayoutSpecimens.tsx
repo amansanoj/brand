@@ -16,8 +16,13 @@ const PADDING_STEPS = [
 
 type PaddingStep = (typeof PADDING_STEPS)[number]["value"];
 
-export function LayoutSpecimens() {
+export function LayoutSpecimens({
+  section = "all",
+}: {
+  section?: "all" | "spacing" | "radius" | "layering";
+} = {}) {
   const [padKey, setPadKey] = useState<PaddingStep>("4");
+  const [marginKey, setMarginKey] = useState<PaddingStep>("4");
   const [gapKey, setGapKey] = useState<PaddingStep>("4");
 
   if (!tokens?.spacing || !tokens?.radius || !tokens?.zIndex) {
@@ -25,32 +30,70 @@ export function LayoutSpecimens() {
   }
 
   const padVal = tokens.spacing[padKey];
+  const marginVal = tokens.spacing[marginKey];
   const gapVal = tokens.spacing[gapKey];
+
+  const showSpacing = section === "all" || section === "spacing";
+  const showRadius = section === "all" || section === "radius";
+  const showLayering = section === "all" || section === "layering";
 
   return (
     <div className="not-prose my-6 space-y-8">
-      {/* Padding & Gap Visual Diagrams (Tailwind-style hatched measurement regions) */}
-      <div className="grid gap-6 lg:grid-cols-2">
+      {/* Padding, Margin & Gap Visual Diagrams */}
+      {showSpacing && (
+      <div className="grid gap-6 lg:grid-cols-3">
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-display text-sm font-semibold text-fd-foreground">
-              Internal Padding
+              Padding
             </h3>
             <SegmentedControl
               ariaLabel="Padding token"
-              options={PADDING_STEPS.map((s) => ({ value: s.value, label: `spacing.${s.value}` }))}
+              options={PADDING_STEPS.map((s) => ({ value: s.value, label: `${s.value}` }))}
               value={padKey}
               onChange={setPadKey}
             />
           </div>
           <SpecimenFigure code={`padding: ${padVal}; /* spacing.${padKey} */`}>
-            <div className="flex items-center justify-center py-2">
+            <div className="flex h-28 items-center justify-center">
               <div
                 className="ds-hatch rounded-lg ring-1 ring-inset ring-[var(--primary)]/35 transition-[padding] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{ padding: padVal }}
               >
-                <div className="rounded-md bg-[var(--primary)] px-4 py-2 font-mono text-xs font-medium text-[var(--primary-foreground)] shadow-xs">
+                <div className="rounded-md bg-[var(--primary)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--primary-foreground)]">
                   p: {padVal}
+                </div>
+              </div>
+            </div>
+          </SpecimenFigure>
+        </section>
+
+        <section className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-display text-sm font-semibold text-fd-foreground">
+              Margin
+            </h3>
+            <SegmentedControl
+              ariaLabel="Margin token"
+              options={PADDING_STEPS.map((s) => ({ value: s.value, label: `${s.value}` }))}
+              value={marginKey}
+              onChange={setMarginKey}
+            />
+          </div>
+          <SpecimenFigure code={`margin-inline: ${marginVal}; /* spacing.${marginKey} */`}>
+            <div className="flex h-28 items-center justify-center">
+              <div className="ds-hatch flex items-center rounded-lg p-1 ring-1 ring-inset ring-[var(--primary)]/35">
+                <div className="rounded-md bg-fd-muted px-2 py-1.5 font-mono text-[11px] text-fd-muted-foreground">
+                  A
+                </div>
+                <div
+                  className="rounded-md bg-[var(--primary)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--primary-foreground)] transition-[margin] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{ marginInline: marginVal }}
+                >
+                  mx: {marginVal}
+                </div>
+                <div className="rounded-md bg-fd-muted px-2 py-1.5 font-mono text-[11px] text-fd-muted-foreground">
+                  B
                 </div>
               </div>
             </div>
@@ -64,13 +107,13 @@ export function LayoutSpecimens() {
             </h3>
             <SegmentedControl
               ariaLabel="Gap token"
-              options={PADDING_STEPS.map((s) => ({ value: s.value, label: `spacing.${s.value}` }))}
+              options={PADDING_STEPS.map((s) => ({ value: s.value, label: `${s.value}` }))}
               value={gapKey}
               onChange={setGapKey}
             />
           </div>
           <SpecimenFigure code={`gap: ${gapVal}; /* spacing.${gapKey} */`}>
-            <div className="flex items-center justify-center py-2">
+            <div className="flex h-28 items-center justify-center">
               <div
                 className="ds-hatch grid grid-cols-3 rounded-lg p-2 ring-1 ring-inset ring-[var(--primary)]/35 transition-[gap] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{ gap: gapVal }}
@@ -78,7 +121,7 @@ export function LayoutSpecimens() {
                 {["01", "02", "03"].map((n) => (
                   <div
                     key={n}
-                    className="flex h-10 w-12 items-center justify-center rounded-md bg-[var(--primary)] font-mono text-xs font-medium text-[var(--primary-foreground)] shadow-xs"
+                    className="flex h-9 w-10 items-center justify-center rounded-md bg-[var(--primary)] font-mono text-xs font-medium text-[var(--primary-foreground)]"
                   >
                     {n}
                   </div>
@@ -88,8 +131,10 @@ export function LayoutSpecimens() {
           </SpecimenFigure>
         </section>
       </div>
+      )}
 
       {/* Border Radius Visual Showcase */}
+      {showRadius && (
       <section className="space-y-3">
         <h3 className="font-display text-sm font-semibold text-fd-foreground">
           Border Radius (radius.*)
@@ -105,7 +150,7 @@ export function LayoutSpecimens() {
                 title={`Copy ${value}`}
               >
                 <div
-                  className="h-14 w-14 bg-[var(--primary)] shadow-xs transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                  className="h-14 w-14 bg-[var(--primary)]"
                   style={{ borderRadius: value }}
                 />
                 <div>
@@ -121,8 +166,10 @@ export function LayoutSpecimens() {
           </div>
         </SpecimenFigure>
       </section>
+      )}
 
       {/* Z-Index Layering Visual Stack & Breakpoints */}
+      {showLayering && (
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-3">
           <h3 className="font-display text-sm font-semibold text-fd-foreground">
@@ -184,8 +231,10 @@ export function LayoutSpecimens() {
           </div>
         </section>
       </div>
+      )}
 
       {/* Complete Spacing Scale */}
+      {showSpacing && (
       <section className="space-y-3">
         <h3 className="font-display text-sm font-semibold text-fd-foreground">
           Canonical Spacing Scale (spacing.*)
@@ -211,7 +260,7 @@ export function LayoutSpecimens() {
                   <td className="w-full px-3.5 py-2">
                     <div
                       className="h-2.5 rounded-xs bg-[var(--primary)]"
-                      style={{ width: `min(${value}, 100%)` }}
+                      style={{ width: value }}
                     />
                   </td>
                 </tr>
@@ -220,6 +269,7 @@ export function LayoutSpecimens() {
           </table>
         </div>
       </section>
+      )}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
-import { Braces, Package } from "lucide-react";
+import { BracketsCurly } from "@phosphor-icons/react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { GitHubIcon, NpmIcon } from "@/components/icons/BrandIcons";
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -16,13 +17,20 @@ export function baseOptions(): BaseLayoutProps {
       ),
       url: "/brand/",
     },
-    githubUrl: "https://github.com/amansanoj/brand",
     links: [
+      {
+        type: "icon",
+        label: "GitHub",
+        text: "GitHub",
+        icon: <GitHubIcon size={16} />,
+        url: "https://github.com/amansanoj/brand",
+        external: true,
+      },
       {
         type: "icon",
         label: "npm package",
         text: "npm",
-        icon: <Package className="size-4" strokeWidth={1.75} />,
+        icon: <NpmIcon size={16} />,
         url: "https://www.npmjs.com/package/@amansanoj/brand",
         external: true,
       },
@@ -30,7 +38,7 @@ export function baseOptions(): BaseLayoutProps {
         type: "icon",
         label: "tokens.json",
         text: "tokens.json",
-        icon: <Braces className="size-4" strokeWidth={1.75} />,
+        icon: <BracketsCurly size={16} weight="regular" />,
         url: "/brand/tokens.json",
         external: true,
       },

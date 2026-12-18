@@ -1,0 +1,41 @@
+---
+title: "Theming"
+description: "Light and dark mode mechanics, pre-paint FOUC prevention, and system appearance synchronization."
+icon: "SunMoon"
+---
+
+## Requirement: `.dark` Class on `<html>`
+
+`globals.css` defines light tokens on `:root` and dark tokens on `.dark`. Toggling the `dark` class on `document.documentElement` (`<html>`) switches every color, surface, border, status, and sidebar variable simultaneously.
+
+## Pre-Paint Initialization (Prevent FOUC)
+
+Place this inline `<script>` inside `<head>` before stylesheets paint so returning visitors never see a light-mode flash:
+
+```html
+<script>
+  (() => {
+    try {
+      const stored = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const isDark = stored === "dark" || ((!stored || stored === "system") && prefersDark);
+      document.documentElement.classList.toggle("dark", isDark);
+      document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+    } catch {}
+  })();
+</script>
+```
+
+## Theme Persistence Helper
+
+```ts
+export type ThemePreference = "light" | "dark" | "system";
+
+export function setThemePreference(pref: ThemePreference): void {
+  localStorage.setItem("theme", pref);
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const isDark = pref === "dark" || (pref === "system" && prefersDark);
+  document.documentElement.classList.toggle("dark", isDark);
+  document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+}
+```

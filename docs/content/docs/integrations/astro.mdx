@@ -1,0 +1,47 @@
+---
+title: "Astro"
+description: "Configure @amansanoj/brand in Astro static or SSR projects with pre-paint theme sync."
+icon: "Astro"
+---
+
+Astro projects can import `@amansanoj/brand/globals.css` in a root layout or link a synced copy in `public/` when pairing with `@tailwindcss/vite`.
+
+## Layout Integration
+
+```astro
+---
+// src/layouts/BaseLayout.astro
+import "@amansanoj/brand/globals.css";
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const isDark = stored === "dark" || ((!stored || stored === "system") && prefersDark);
+          document.documentElement.classList.toggle("dark", isDark);
+          document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+```
+
+## Static Assets Note
+
+If using Astro's `base` path (such as GitHub Pages `/brand/`), copy `assets/logo.svg` into `public/assets/` during `prebuild` or import it via ESM (`import logoUrl from "@amansanoj/brand/assets/logo.svg"`).

@@ -1,0 +1,38 @@
+---
+title: "Implementation Workflow"
+description: "Structured step-by-step workflow for agents integrating @amansanoj/brand into a product."
+icon: "Workflow"
+---
+
+<Steps>
+<Step>
+### Read Machine-Readable Documentation
+
+Fetch `https://amansanoj.github.io/brand/llms.txt`, then pull section bundles (`foundations/llms-full.txt`, `agents/llms-full.txt`) and `tokens.json` as needed.
+
+</Step>
+<Step>
+### Inspect Target Project Architecture
+
+Check the project's framework (Astro, React/Vite, Next.js, Tailwind CSS v4/v3, or static HTML) and existing theme mechanism (`html.dark` vs `data-theme`).
+
+</Step>
+<Step>
+### Integrate Canonical Package
+
+Install `@amansanoj/brand` and wire `@amansanoj/brand/globals.css` (plus `@amansanoj/brand/tailwind` or Tailwind v4 `@theme inline` mappings) without duplicating or modifying canonical token values.
+
+</Step>
+<Step>
+### Implement Using Canonical Tokens & ~80/20 Balance
+
+Apply primary blue (`--primary`) to primary actions, links, focus rings, and active states; reserve secondary gold (`--secondary` / `--secondary-800`) for selective emphasis.
+
+</Step>
+<Step>
+### Verify Contrast, Responsiveness & Reduced Motion
+
+Check light and dark modes across `320px–1920px`, verify `:focus-visible` outlines, confirm gold text on light surfaces uses `--secondary-800` (`9.60:1` AAA), and confirm `prefers-reduced-motion: reduce` is honored.
+
+</Step>
+</Steps>

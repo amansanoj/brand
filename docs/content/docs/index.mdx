@@ -1,38 +1,42 @@
 ---
 title: "Overview"
-description: "Design tokens, stylesheets, Tailwind presets, and monogram assets for Aman Sanoj's digital products."
+description: "`@amansanoj/brand` (`4.0.0`) distributes the canonical color tokens, OKLCH stylesheet, Tailwind preset, typography definitions, and AS monogram assets used across all Aman Sanoj websites and applications."
 icon: "BookOpen"
 ---
 
-`@amansanoj/brand` is the canonical foundation for Aman Sanoj's websites, documentation, and web applications. It distributes color, typography, spacing, radius, elevation, motion, and logo assets as a lightweight, framework-independent npm package.
+`@amansanoj/brand` (`4.0.0`) distributes the canonical color tokens, OKLCH stylesheet, Tailwind preset, typography definitions, and AS monogram assets used across all Aman Sanoj websites and applications.
 
-## Who Should Use This
-
-- **Application developers** integrating CSS custom properties, Tailwind CSS themes, or typed JSON/TypeScript tokens into React, Astro, Next.js, or plain HTML projects.
-- **Designers and reviewers** verifying color pairings, WCAG 2.2 contrast ratios, type hierarchy, and AS monogram usage across light and dark interfaces.
-
-## What the Package Ships
-
-The published npm package contains seven files with zero runtime dependencies:
-
-| Artifact | Export Path | Purpose |
-| --- | --- | --- |
-| Stylesheet | `@amansanoj/brand/globals.css` | `:root` and `.dark` OKLCH variables, font families, radius, and status colors |
-| Tailwind preset | `@amansanoj/brand/tailwind` | Tailwind CSS `Config` object referencing the CSS variables |
-| Canonical JSON | `@amansanoj/brand/tokens` | Authoritative HEX, RGB, OKLCH, typography, spacing, radius, shadow, and motion values |
-| TypeScript entry | `@amansanoj/brand` | Named exports for `tokens`, `tailwindConfig`, and `globalsCss` |
-| Monogram SVG | `@amansanoj/brand/assets/logo.svg` | Official AS monogram artwork (`300:167` viewBox) |
-
-<Callout type="info" title="Tokens and assets vs. UI components">
-  `@amansanoj/brand` exports **design tokens, CSS variables, Tailwind configuration, and static assets**—not a React component library. Interactive examples in [Component Specimens](/brand/resources/components) demonstrate how to style standard HTML controls using the exported tokens.
-</Callout>
+<BrandSnapshot />
 
 ## Quick Start
 
-Install the package, import the global stylesheet once, and toggle `.dark` on `<html>` for dark mode:
+Install `@amansanoj/brand` and import `globals.css` once at the root of your application:
+
+<Tabs items={["npm", "Bun", "pnpm", "Yarn"]} groupId="pkg" persist>
+  <Tab value="npm">
+    ```bash
+    npm install @amansanoj/brand
+    ```
+  </Tab>
+  <Tab value="Bun">
+    ```bash
+    bun add @amansanoj/brand
+    ```
+  </Tab>
+  <Tab value="pnpm">
+    ```bash
+    pnpm add @amansanoj/brand
+    ```
+  </Tab>
+  <Tab value="Yarn">
+    ```bash
+    yarn add @amansanoj/brand
+    ```
+  </Tab>
+</Tabs>
 
 ```css
-/* app.css — place @import before any non-@import CSS rules */
+/* Place @import before any non-@import CSS rules */
 @import "@amansanoj/brand/globals.css";
 
 body {
@@ -40,39 +44,45 @@ body {
   color: var(--text);
   font-family: var(--font-body);
 }
-
-a {
-  color: var(--primary);
-}
 ```
 
-## How the System Is Organized
+## Core Architecture
 
-- **Brand color model:** Primary blue (`#263450` light / `#afbdd9` dark) carries primary actions, links, and active states (~80% visual emphasis), paired with secondary gold (`#f0a133`, ~20% emphasis). All five token families (`text`, `background`, `primary`, `secondary`, `accent`) are defined independently.
-- **Typography:** Instrument Sans (`--font-display`) for headings, Geist (`--font-body`) for interface copy, and Geist Mono (`--font-mono`) for code and tabular data.
-- **Accessibility:** Text pairings target WCAG 2.2 AAA (7.0:1 normal text) through calibrated `50–950` shade selection rather than darkening the gold base.
+- **Package scope:** `@amansanoj/brand` (`4.0.0`) exports only design tokens (`tokens.json`), CSS custom properties (`globals.css`), a Tailwind preset (`tailwind.config.ts`), TypeScript entrypoints (`index.ts`), and the AS monogram (`assets/logo.svg`). It does **not** distribute a React component library.
+- **Two-color brand identity:** Primary blue (`#263450` light / `#afbdd9` dark) and secondary gold (`#f0a133`), balanced at roughly `80/20` chromatic emphasis across five independent token families (`text`, `background`, `primary`, `secondary`, `accent`).
+- **Typography:** Instrument Sans (`--font-display`), Geist (`--font-body`), and Geist Mono (`--font-mono`).
 
-## Where to Go Next
+## Direct Entrypoints
 
 <Cards>
   <Card
-    title="Installation & Integration"
+    title="Installation & Theming"
     href="/brand/getting-started/installation"
-    description="Set up Plain CSS, React + Vite, Tailwind CSS v4/v3, TypeScript, dark mode, and SVG assets."
+    description="Step-by-step setup, package file layout, and light/dark theme initialization."
   />
   <Card
-    title="Colors"
+    title="Foundations"
     href="/brand/foundations/colors"
-    description="Semantic roles, 80/20 hierarchy, UI usage examples, and the interactive 360-value palette."
+    description="Colors, typography, spacing, border radius, elevation, motion, and layering."
   />
   <Card
-    title="Accessibility & Contrast"
-    href="/brand/resources/accessibility"
-    description="WCAG 2.2 contrast ratios, keyboard focus, touch targets, semantic HTML, and reduced motion."
+    title="Design Guidelines"
+    href="/brand/guidelines/accessibility"
+    description="WCAG 2.2 AAA/AA contrast, keyboard navigation, and consistency standards."
   />
   <Card
-    title="Migration (v3 to v4)"
-    href="/brand/getting-started/migration"
-    description="Before/after examples and verification steps for upgrading from v3."
+    title="Token Explorer"
+    href="/brand/reference/tokens"
+    description="Searchable reference of all 123 canonical tokens with deep links."
+  />
+  <Card
+    title="AI Agent Instructions"
+    href="/brand/agents/instructions"
+    description="Copyable instructions, implementation workflow, and design review checklist."
+  />
+  <Card
+    title="Machine-Readable Docs"
+    href="/brand/agents/machine-readable"
+    description="llms.txt, section-level llms-full.txt bundles, and canonical tokens.json."
   />
 </Cards>

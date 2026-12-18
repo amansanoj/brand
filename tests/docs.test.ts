@@ -3,34 +3,66 @@ import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { tokens, tailwindConfig, globalsCss } from "../index";
 import { getAllExplorerTokens } from "../docs/src/lib/tokens";
+import { AGENT_INSTRUCTIONS } from "../docs/src/lib/agent-instructions";
 
 const rootDir = resolve(import.meta.dir, "..");
 const distDir = join(rootDir, "docs", "dist");
 
-describe("Fumadocs documentation build", () => {
-  test("built docs/dist exists and contains expected routes and canonical assets", () => {
+describe("Fumadocs enterprise documentation build", () => {
+  test("built docs/dist exists and contains all 35 pages, 6 redirects, 9 section llms-full.txt, and canonical assets", () => {
     expect(existsSync(distDir)).toBe(true);
     for (const rel of [
       "index.html",
+      "getting-started/design-philosophy/index.html",
+      "integrations/tailwind/index.html",
+      "foundations/colors/index.html",
+      "patterns/buttons-actions/index.html",
+      "guidelines/accessibility/index.html",
+      "engineering/token-architecture/index.html",
+      "agents/instructions/index.html",
+      "reference/tokens/index.html",
+      "foundations/layout/index.html",
+      "resources/tokens/index.html",
       "api/search.json",
       "llms.txt",
       "llms-full.txt",
       "llms.mdx/index.md",
       "llms.mdx/foundations/colors.md",
+      "foundations/llms-full.txt",
+      "agents/llms-full.txt",
       "sitemap-index.xml",
       "robots.txt",
       "tokens.json",
       "globals.css",
       "assets/logo.svg",
+      "assets/favicon-light.svg",
+      "assets/favicon-dark.svg",
     ]) {
       expect(existsSync(join(distDir, rel))).toBe(true);
     }
   });
 
-  test("static search index contains /brand/ prefixed URLs", () => {
+  test("system-theme-aware favicons use canonical colors and /brand/ base path without conflicts", () => {
+    const lightFav = readFileSync(join(distDir, "assets/favicon-light.svg"), "utf8");
+    const darkFav = readFileSync(join(distDir, "assets/favicon-dark.svg"), "utf8");
+    expect(lightFav).toContain('fill="#263450"');
+    expect(darkFav).toContain('fill="#afbdd9"');
+    expect(lightFav).toContain('viewBox="0 0 300 167"');
+    expect(darkFav).toContain('viewBox="0 0 300 167"');
+
+    for (const rel of ["index.html", "foundations/colors/index.html", "reference/tokens/index.html"]) {
+      const html = readFileSync(join(distDir, rel), "utf8");
+      expect(html).toContain('href="/brand/assets/favicon-light.svg"');
+      expect(html).toContain('href="/brand/assets/favicon-dark.svg"');
+      expect(html).not.toContain('rel="icon" type="image/svg+xml" href="/brand/assets/logo.svg"');
+    }
+  });
+
+  test("static search index contains /brand/ prefixed URLs across sections", () => {
     const raw = readFileSync(join(distDir, "api/search.json"), "utf8");
     expect(() => JSON.parse(raw)).not.toThrow();
     expect(raw).toContain("/brand/foundations/colors");
+    expect(raw).toContain("/brand/agents/instructions");
   });
 
   test("canonical tokens.json in docs/dist matches root tokens.json byte-for-byte", () => {
@@ -39,24 +71,26 @@ describe("Fumadocs documentation build", () => {
     expect(distTokens).toBe(rootTokens);
   });
 
-  test("all internal /brand/ links in llms.txt resolve to built HTML files", () => {
+  test("llms.txt uses absolute GitHub Pages URLs and llms-full.txt has zero unexpanded specimen tags", () => {
     const llmsTxt = readFileSync(join(distDir, "llms.txt"), "utf8");
-    const matches = [...llmsTxt.matchAll(/\(\/brand([^)]*)\)/g)];
-    expect(matches.length).toBeGreaterThanOrEqual(11);
-    for (const [, sub] of matches) {
-      const clean = (sub ?? "").replace(/^\//, "");
-      const htmlPath = clean ? join(distDir, clean, "index.html") : join(distDir, "index.html");
-      expect(existsSync(htmlPath)).toBe(true);
-    }
-  });
+    expect(llmsTxt).toContain("https://amansanoj.github.io/brand/foundations/llms-full.txt");
+    expect(llmsTxt).toContain("https://amansanoj.github.io/brand/llms.mdx/foundations/colors.md");
 
-  test("built documentation has no stale contradictory gold contrast ratios", () => {
     const full = readFileSync(join(distDir, "llms-full.txt"), "utf8");
+    expect(full).not.toContain("<ColorPalette");
+    expect(full).not.toContain("<TokenExplorer");
+    expect(full).not.toContain("<TypographyPlayground");
+    expect(full).not.toContain("<ContrastChecker");
     expect(full).not.toContain("8.72:1");
     expect(full).not.toContain("9.27:1");
     expect(full).toContain("9.60:1");
     expect(full).toContain("9.56:1");
     expect(full).toContain("8.16:1");
+  });
+
+  test("root AGENTS.md matches canonical agent-instructions.ts byte-for-byte", () => {
+    const agentsMd = readFileSync(join(rootDir, "AGENTS.md"), "utf8");
+    expect(agentsMd).toBe(AGENT_INSTRUCTIONS);
   });
 
   test("documented package exports and explorer count match canonical source", () => {

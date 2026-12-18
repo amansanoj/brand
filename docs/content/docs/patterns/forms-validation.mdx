@@ -1,0 +1,13 @@
+---
+title: "Forms & Validation"
+description: "Illustrative form inputs, disabled states, live validation feedback, and accessible error messaging."
+icon: "CheckSquare"
+---
+
+<ComponentSpecimens section="forms" />
+
+## Accessibility & Validation Rules
+
+- **Programmatic labels:** Wrap or associate every `<input>` and `<select>` with an explicit `<label>`.
+- **Validation state:** Mark invalid inputs with `aria-invalid="true"`, a `--destructive` border, and an error message linked via `aria-describedby`—never rely on red border color alone.
+- **Focus ring:** Preserve `:focus-visible` outlines using `--ring`.

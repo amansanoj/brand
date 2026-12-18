@@ -1,0 +1,34 @@
+---
+title: "Motion"
+description: "Canonical transition tokens, functional interaction timing, and reduced-motion requirements."
+icon: "Workflow"
+---
+
+Motion in `@amansanoj/brand` is strictly functional—communicating hover, press, disclosure, and overlay state transitions without decorative animation.
+
+<ElevationMotionSpecimens section="motion" />
+
+## Canonical Transition Tokens
+
+| Token | Value | Intended Interaction |
+| --- | --- | --- |
+| `transition.fast` | `150ms ease` | Hover color shifts, button press feedback, clipboard confirmation |
+| `transition.normal` | `250ms ease` | Sidebar disclosures, accordions, popover entrances |
+| `transition.slow` | `400ms ease` | Drawer slides and larger layout state transitions |
+
+## Requirement: `prefers-reduced-motion`
+
+All projects must honor `prefers-reduced-motion: reduce` so motion collapses cleanly for sensitive users:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+```

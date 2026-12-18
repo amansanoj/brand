@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { ArrowCounterClockwise } from "@phosphor-icons/react";
 import { tokens } from "@/lib/tokens";
 import {
   CopyActionButton,
   SegmentedControl,
   SpecimenFigure,
+  SpecimenSlider,
 } from "@/components/specimens/ui";
 
 type FontKey = "display" | "body" | "mono";
@@ -15,18 +16,33 @@ const FONT_OPTIONS = [
   { value: "mono", label: "Geist Mono" },
 ] as const;
 
-const FONT_META: Record<FontKey, { stack: string; cssVar: string; defaults: { size: number; weight: number; lineHeight: number; tracking: number } }> = {
+const FONT_META: Record<
+  FontKey,
+  {
+    name: string;
+    role: string;
+    stack: string;
+    cssVar: string;
+    defaults: { size: number; weight: number; lineHeight: number; tracking: number };
+  }
+> = {
   display: {
+    name: "Instrument Sans",
+    role: "Headings & display",
     stack: tokens.typography.family.display,
     cssVar: "var(--font-display)",
     defaults: { size: 30, weight: 600, lineHeight: 1.2, tracking: -0.03 },
   },
   body: {
+    name: "Geist",
+    role: "Body & UI controls",
     stack: tokens.typography.family.body,
     cssVar: "var(--font-body)",
     defaults: { size: 16, weight: 400, lineHeight: 1.5, tracking: 0 },
   },
   mono: {
+    name: "Geist Mono",
+    role: "Code & tabular values",
     stack: tokens.typography.family.mono,
     cssVar: "var(--font-mono)",
     defaults: { size: 14, weight: 400, lineHeight: 1.5, tracking: 0 },
@@ -40,7 +56,7 @@ export function TypographyPlayground() {
   const [lineHeight, setLineHeight] = useState(1.2);
   const [tracking, setTracking] = useState(-0.03);
   const [sample, setSample] = useState(
-    "The quick brown fox jumps over the lazy dog.",
+    "Sphinx of black quartz, judge my vow — 0123456789.",
   );
 
   if (!tokens?.typography) {
@@ -96,9 +112,9 @@ export function TypographyPlayground() {
               <button
                 type="button"
                 onClick={resetToCanonical}
-                className="inline-flex items-center gap-1 rounded-md border border-fd-border bg-fd-background px-2 py-1 text-xs font-medium text-fd-foreground transition-colors hover:border-fd-primary/50"
+                className="inline-flex items-center gap-1 rounded-md border border-fd-border bg-fd-background px-2 py-1 text-xs font-medium text-fd-foreground transition-colors duration-150 hover:border-fd-primary/50"
               >
-                <RotateCcw className="h-3 w-3" />
+                <ArrowCounterClockwise size={12} weight="regular" aria-hidden="true" />
                 Reset
               </button>
             )}
@@ -107,68 +123,41 @@ export function TypographyPlayground() {
 
         <SpecimenFigure code={cssSnippet} stageClassName="space-y-5">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <label className="space-y-1.5 text-xs text-fd-muted-foreground">
-              <span className="flex justify-between font-mono">
-                <span>Size</span>
-                <span className="tabular-nums text-fd-foreground">{sizePx}px</span>
-              </span>
-              <input
-                type="range"
-                min={12}
-                max={60}
-                value={sizePx}
-                onChange={(e) => setSizePx(Number(e.target.value))}
-                className="w-full accent-[var(--primary)]"
-              />
-            </label>
-
-            <label className="space-y-1.5 text-xs text-fd-muted-foreground">
-              <span className="flex justify-between font-mono">
-                <span>Weight</span>
-                <span className="tabular-nums text-fd-foreground">{weight}</span>
-              </span>
-              <input
-                type="range"
-                min={400}
-                max={700}
-                step={100}
-                value={weight}
-                onChange={(e) => setWeight(Number(e.target.value))}
-                className="w-full accent-[var(--primary)]"
-              />
-            </label>
-
-            <label className="space-y-1.5 text-xs text-fd-muted-foreground">
-              <span className="flex justify-between font-mono">
-                <span>Line height</span>
-                <span className="tabular-nums text-fd-foreground">{lineHeight.toFixed(2)}</span>
-              </span>
-              <input
-                type="range"
-                min={1.0}
-                max={2.0}
-                step={0.05}
-                value={lineHeight}
-                onChange={(e) => setLineHeight(Number(e.target.value))}
-                className="w-full accent-[var(--primary)]"
-              />
-            </label>
-
-            <label className="space-y-1.5 text-xs text-fd-muted-foreground">
-              <span className="flex justify-between font-mono">
-                <span>Tracking</span>
-                <span className="tabular-nums text-fd-foreground">{tracking.toFixed(2)}em</span>
-              </span>
-              <input
-                type="range"
-                min={-0.05}
-                max={0.12}
-                step={0.01}
-                value={tracking}
-                onChange={(e) => setTracking(Number(e.target.value))}
-                className="w-full accent-[var(--primary)]"
-              />
-            </label>
+            <SpecimenSlider
+              label="Size"
+              valueDisplay={`${sizePx}px`}
+              min={12}
+              max={60}
+              value={sizePx}
+              onChange={setSizePx}
+            />
+            <SpecimenSlider
+              label="Weight"
+              valueDisplay={String(weight)}
+              min={400}
+              max={700}
+              step={100}
+              value={weight}
+              onChange={setWeight}
+            />
+            <SpecimenSlider
+              label="Line height"
+              valueDisplay={lineHeight.toFixed(2)}
+              min={1.0}
+              max={2.0}
+              step={0.05}
+              value={lineHeight}
+              onChange={setLineHeight}
+            />
+            <SpecimenSlider
+              label="Tracking"
+              valueDisplay={`${tracking.toFixed(2)}em`}
+              min={-0.05}
+              max={0.12}
+              step={0.01}
+              value={tracking}
+              onChange={setTracking}
+            />
           </div>
 
           <input
@@ -194,7 +183,79 @@ export function TypographyPlayground() {
         </SpecimenFigure>
       </div>
 
-      {/* Font Weight & Letter Spacing Comparisons */}
+      {/* Typeface Comparison */}
+      <section className="space-y-2">
+        <h3 className="font-display text-sm font-semibold text-fd-foreground">
+          Typeface Comparison
+        </h3>
+        <SpecimenFigure stageClassName="divide-y divide-fd-border/60 p-0 sm:p-0">
+          {(Object.keys(FONT_META) as FontKey[]).map((key) => {
+            const item = FONT_META[key];
+            return (
+              <div key={key} className="space-y-1.5 px-4 py-4 sm:px-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 font-mono text-[11px] text-fd-muted-foreground">
+                  <span>{item.cssVar} — {item.name}</span>
+                  <span>{item.role}</span>
+                </div>
+                <p
+                  className="text-lg text-fd-foreground"
+                  style={{ fontFamily: item.stack }}
+                >
+                  Design tokens align typography across 123 canonical definitions — 0123456789.
+                </p>
+              </div>
+            );
+          })}
+        </SpecimenFigure>
+      </section>
+
+      {/* Realistic Editorial & Interface Hierarchy */}
+      <section className="space-y-2">
+        <h3 className="font-display text-sm font-semibold text-fd-foreground">
+          Editorial &amp; Interface Hierarchy
+        </h3>
+        <SpecimenFigure stageClassName="space-y-4">
+          <div className="space-y-1.5">
+            <div
+              className="text-xs font-medium uppercase text-fd-muted-foreground"
+              style={{
+                fontFamily: tokens.typography.family.body,
+                letterSpacing: tokens.typography.letterSpacing.wider,
+              }}
+            >
+              Release Note · v4.0.0
+            </div>
+            <h4
+              className="text-2xl font-semibold text-fd-foreground"
+              style={{
+                fontFamily: tokens.typography.family.display,
+                lineHeight: tokens.typography.lineHeight.tight,
+                letterSpacing: tokens.typography.letterSpacing.tight,
+              }}
+            >
+              Two brand colors, zero token aliasing
+            </h4>
+            <p
+              className="max-w-prose text-base text-fd-muted-foreground"
+              style={{
+                fontFamily: tokens.typography.family.body,
+                lineHeight: tokens.typography.lineHeight.normal,
+              }}
+            >
+              Instrument Sans anchors the headline with tight tracking, while Geist carries body copy at 1rem and 1.5 line height for comfortable reading.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4 border-t border-fd-border/60 pt-3 font-mono text-xs tabular-nums text-fd-muted-foreground">
+            <span>Contrast: 16.67:1 AAA</span>
+            <span>·</span>
+            <span>Scale: 10 steps</span>
+            <span>·</span>
+            <span>--font-mono</span>
+          </div>
+        </SpecimenFigure>
+      </section>
+
+      {/* Font Weight & Letter Spacing Comparisons (zero truncation) */}
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-2">
           <h3 className="font-display text-sm font-semibold text-fd-foreground">
@@ -208,10 +269,10 @@ export function TypographyPlayground() {
                   <span className="tabular-nums">{val}</span>
                 </div>
                 <p
-                  className="truncate text-base text-fd-foreground"
+                  className="text-base text-fd-foreground"
                   style={{ fontFamily: tokens.typography.family.body, fontWeight: val }}
                 >
-                  The quick brown fox jumps over the lazy dog.
+                  Restrained interfaces rely on weight contrast rather than decorative borders.
                 </p>
               </div>
             ))}
@@ -230,13 +291,13 @@ export function TypographyPlayground() {
                   <span className="tabular-nums">{val}</span>
                 </div>
                 <p
-                  className="truncate text-sm font-medium text-fd-foreground"
+                  className="text-sm font-medium text-fd-foreground"
                   style={{
                     fontFamily: tokens.typography.family.display,
                     letterSpacing: val,
                   }}
                 >
-                  DESIGN TOKENS &amp; SYSTEM HIERARCHY
+                  DESIGN SYSTEM TOKENS &amp; SCALE
                 </p>
               </div>
             ))}
@@ -267,29 +328,28 @@ export function TypographyPlayground() {
         </SpecimenFigure>
       </section>
 
-      {/* Canonical Type Scale */}
+      {/* Canonical Type Scale — rendered at ACTUAL intended sizes, zero ellipses */}
       <section className="space-y-2">
         <h3 className="font-display text-sm font-semibold text-fd-foreground">
           Canonical Type Scale (typography.size)
         </h3>
         <SpecimenFigure stageClassName="divide-y divide-fd-border/60 p-0 sm:p-0">
           {Object.entries(tokens.typography.size).map(([name, val]) => (
-            <div
-              key={name}
-              className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6"
-            >
-              <div className="flex items-center gap-3 font-mono text-xs">
-                <span className="w-24 font-medium text-fd-foreground">size.{name}</span>
-                <span className="tabular-nums text-fd-muted-foreground">{val}</span>
+            <div key={name} className="space-y-2 px-4 py-3.5 sm:px-6">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 font-mono text-xs">
+                  <span className="w-20 font-medium text-fd-foreground">size.{name}</span>
+                  <span className="tabular-nums text-fd-muted-foreground">{val}</span>
+                </div>
+                <CopyActionButton value={val} label="Copy" />
               </div>
-              <div className="flex min-w-0 flex-1 items-center justify-between gap-3 sm:justify-end">
+              <div className="overflow-x-auto pb-1">
                 <span
-                  className="truncate font-display font-semibold text-fd-foreground"
-                  style={{ fontSize: `min(${val}, 2.25rem)`, lineHeight: 1.2 }}
+                  className="inline-block whitespace-nowrap font-display font-semibold text-fd-foreground"
+                  style={{ fontSize: val, lineHeight: 1.15 }}
                 >
                   @amansanoj/brand
                 </span>
-                <CopyActionButton value={val} label="Copy" />
               </div>
             </div>
           ))}

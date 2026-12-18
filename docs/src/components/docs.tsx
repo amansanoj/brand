@@ -1,6 +1,7 @@
 import { type SerializedPageTree, useFumadocsLoader } from "fumadocs-core/source/client";
 import type { TOCItemType } from "fumadocs-core/toc";
-import { DocsLayout } from "fumadocs-ui/layouts/spacious";
+import { DocsLayout, useSpaciousLayout } from "fumadocs-ui/layouts/spacious";
+import { ThemeSwitch } from "fumadocs-ui/layouts/shared/slots/theme-switch";
 import {
   DocsDescription,
   DocsPage,
@@ -23,6 +24,31 @@ export interface DocsProps extends ProviderProps {
   lastModified?: string;
 }
 
+function DirectHeaderActions() {
+  const { menuItems } = useSpaciousLayout();
+  const iconItems = menuItems.filter((item) => item.type === "icon");
+
+  return (
+    <div className="flex items-center gap-1 rounded-lg bg-fd-background">
+      <div className="flex items-center gap-0.5 text-fd-muted-foreground max-sm:hidden">
+        {iconItems.map((item, i) => (
+          <a
+            key={i}
+            href={item.url}
+            target={item.external ? "_blank" : undefined}
+            rel={item.external ? "noreferrer noopener" : undefined}
+            aria-label={item.label}
+            className="inline-flex size-7.5 items-center justify-center rounded-md transition-colors duration-150 hover:bg-fd-accent hover:text-fd-accent-foreground focus-visible:outline-2 focus-visible:outline-fd-ring"
+          >
+            {item.icon}
+          </a>
+        ))}
+      </div>
+      <ThemeSwitch mode="light-dark-system" />
+    </div>
+  );
+}
+
 export function Docs({
   tree,
   title,
@@ -38,7 +64,11 @@ export function Docs({
 
   return (
     <Provider {...props}>
-      <DocsLayout {...baseOptions()} tree={data.tree}>
+      <DocsLayout
+        {...baseOptions()}
+        tree={data.tree}
+        slots={{ actions: DirectHeaderActions }}
+      >
         <DocsPage toc={toc} tableOfContent={{ style: "clerk" }}>
           <DocsTitle>{title}</DocsTitle>
           {description && <DocsDescription>{description}</DocsDescription>}

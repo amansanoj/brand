@@ -1,40 +1,23 @@
 ---
-title: "Logo & Brand Assets"
-description: "Canonical AS monogram specifications, surface treatments, clear space, small-scale usage, and asset imports."
+title: "Monogram & Logo Usage"
+description: "Canonical AS monogram specifications, surface treatments, clear space, minimum sizes, and incorrect usage."
 icon: "Hexagon"
 ---
 
-The **AS** monogram (`assets/logo.svg`) is the primary mark for Aman Sanoj's digital products. It is distributed in the npm package at `@amansanoj/brand/assets/logo.svg` and has a fixed `300:167` viewBox aspect ratio (`~1.8:1`).
+The **AS** monogram (`assets/logo.svg`) is the primary mark for Aman Sanoj's digital products. It has a fixed `300:167` viewBox aspect ratio (`~1.8:1`).
 
 ## Specimens & Approved Treatments
 
 <LogoSpecimens />
 
-## Specification & Placement
+## Mandatory Specifications (Requirements)
 
-- **Color treatments:** Use primary blue (`#263450`) on light canvases (`#fafafa`) and `#afbdd9` on dark canvases (`#050505`). Monochrome `#1a1a1a` (light) or `#e6e6e6` (dark) is approved when UI context calls for neutral ink.
-- **Clear space:** Maintain a minimum clear margin of `0.5x` the rendered mark height on all four sides.
-- **Small sizes and favicons:** Keep inline monogram heights at `14px` or larger (`32px` recommended for square favicon containers with padding). Below `12px`, hairline counters lose definition.
-- **Aspect ratio:** Never stretch, skew, rotate, outline, or apply drop shadows or gradients to the monogram.
+- **Color treatments:** Use primary blue (`#263450`) on light surfaces (`#fafafa`) and `#afbdd9` on dark surfaces (`#050505`). Monochrome `#1a1a1a` (light) or `#e6e6e6` (dark) is approved when neutral ink is required.
+- **Clear space:** Maintain a minimum margin of `0.5x` the rendered mark height on all four sides.
+- **Minimum size:** Render inline monograms at `14px` height or larger (`32px` recommended inside favicon/app-icon containers with padding).
+- **Prohibited treatments:** Never stretch, skew, rotate, outline, apply drop shadows/gradients, or place the monogram on low-contrast surfaces (`< 3.0:1`).
 
-## Importing the Asset
+## Distributed SVG Behavior & Proposal
 
-<Tabs items={["ESM / Bundler", "HTML / Static"]}>
-  <Tab value="ESM / Bundler">
-    ```tsx
-    import logoUrl from "@amansanoj/brand/assets/logo.svg";
-
-    export function BrandMark() {
-      return <img src={logoUrl} alt="Aman Sanoj" width={36} height={20} />;
-    }
-    ```
-  </Tab>
-  <Tab value="HTML / Static">
-    ```html
-    <!-- Served from static copy or documentation public path -->
-    <link rel="icon" type="image/svg+xml" href="/brand/assets/logo.svg" />
-    ```
-  </Tab>
-</Tabs>
-
-Note: `assets/logo.svg` currently ships with its original static fill (`#156BB3`) for `<img>` and `<link rel="icon">` contexts; when embedding inline SVG in theme-aware React or HTML headers, replace the fill with `currentColor` so it adapts cleanly between `#263450` (light) and `#afbdd9` (dark). No files are currently distributed under `./images/*` in `4.0.0`.
+- **Reference (Current v4.0.0 Behavior):** The published `assets/logo.svg` file in `@amansanoj/brand@4.0.0` contains a static `fill="#156BB3"` attribute from an earlier release. For theme-aware inline headers, embed the SVG paths with `fill="currentColor"` so the mark adapts automatically between `#263450` and `#afbdd9`.
+- **Proposal (Pending Approval):** Update `assets/logo.svg` in a future package release to either `#263450` or `currentColor` so `<img>` consumers receive the exact v4 primary blue by default without affecting existing viewBox geometry.

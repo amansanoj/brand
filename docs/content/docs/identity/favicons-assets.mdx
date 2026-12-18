@@ -1,0 +1,29 @@
+---
+title: "Favicons & Brand Assets"
+description: "System-theme-aware favicons, downloadable brand files, and canonical package asset imports."
+icon: "FolderGit2"
+---
+
+## System-Theme-Aware Documentation Favicons
+
+This documentation site serves two derived favicon SVGs generated at build time from the canonical `assets/logo.svg` geometry and `tokens.json` primary colors:
+
+- **Light OS appearance (`prefers-color-scheme: light`):** `/brand/assets/favicon-light.svg` (`#263450` dark AS monogram)
+- **Dark OS appearance (`prefers-color-scheme: dark`):** `/brand/assets/favicon-dark.svg` (`#afbdd9` light AS monogram)
+
+Favicons follow the operating system's `prefers-color-scheme` independently of the documentation's manual theme switcher and update live without requiring a page reload.
+
+## Distributed Assets & Import Paths
+
+| Asset / Subpath | Status in v4.0.0 | Access Path |
+| --- | --- | --- |
+| `assets/logo.svg` | Distributed | `@amansanoj/brand/assets/logo.svg` |
+| `tokens.json` | Distributed | `@amansanoj/brand/tokens` |
+| `globals.css` | Distributed | `@amansanoj/brand/globals.css` |
+| `./images/*` | Reserved in `package.json` (no files shipped in `4.0.0`) | `@amansanoj/brand/images/*` |
+
+## Direct Downloads
+
+- [AS Monogram SVG](/brand/assets/logo.svg)
+- [Canonical Tokens JSON](/brand/tokens.json)
+- [CSS Custom Properties](/brand/globals.css)

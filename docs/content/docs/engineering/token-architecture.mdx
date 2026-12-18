@@ -1,0 +1,55 @@
+---
+title: "Token Architecture"
+description: "Canonical tokens.json schema, independent family storage, and CSS custom property mapping."
+icon: "FileText"
+---
+
+`tokens.json` is the single canonical source of truth for all brand values across OKLCH, HEX, and RGB representations.
+
+## Root `tokens.json` Schema
+
+<TypeTable
+  type={{
+    brand: {
+      description: "Brand metadata (name, tagline, version).",
+      type: "{ name: string; tagline: string; version: string }",
+    },
+    color: {
+      description: "360 explicit color values across OKLCH (light/dark), HEX (color.hex.*), and RGB (color.rgb.*).",
+      type: "{ light: ThemePalette; dark: ThemePalette; hex: ThemePair; rgb: ThemePair }",
+    },
+    typography: {
+      description: "Font families (display, body, mono), 10-step size scale, weights, line heights, and tracking.",
+      type: "{ family: Record; size: Record; weight: Record; lineHeight: Record; letterSpacing: Record }",
+    },
+    spacing: {
+      description: "14-step spacing scale from 1 (0.25rem) to 32 (8rem).",
+      type: "Record<'1'..'32', string>",
+    },
+    radius: {
+      description: "7 corner radius tokens from none (0) to full (9999px).",
+      type: "Record<'none'|'sm'|'md'|'lg'|'xl'|'2xl'|'full', string>",
+    },
+    shadow: {
+      description: "6 elevation shadow tokens (sm, md, lg, xl, primary, accent).",
+      type: "Record<'sm'|'md'|'lg'|'xl'|'primary'|'accent', string>",
+    },
+    breakpoint: {
+      description: "5 responsive min-width breakpoints (sm through 2xl).",
+      type: "Record<'sm'|'md'|'lg'|'xl'|'2xl', string>",
+    },
+    transition: {
+      description: "3 functional transition tokens (fast, normal, slow).",
+      type: "Record<'fast'|'normal'|'slow', string>",
+    },
+    zIndex: {
+      description: "5 layering tiers (base: 0 through toast: 300).",
+      type: "Record<'base'|'raised'|'overlay'|'modal'|'toast', number>",
+    },
+  }}
+/>
+
+## Non-Aliasing & Non-Inversion Guarantees
+
+- **Zero `var()` aliasing:** Every family (`text`, `background`, `primary`, `secondary`, `accent`) in `globals.css` declares literal `oklch(...)` values independently—even where `accent` matches `primary` or `text`/`background` share `50–950` neutral values.
+- **Identical `50–950` scales:** Shade scales are never inverted between `:root` and `.dark`.

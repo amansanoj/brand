@@ -1,0 +1,25 @@
+---
+title: "Surfaces & Elevation"
+description: "Tonal surface hierarchy, when to use borders vs. shadows, and canonical shadow tokens."
+icon: "Layers"
+---
+
+Interfaces in `@amansanoj/brand` establish depth primarily through subtle tonal steps (`--background`, `--card`, `--muted`) and `1px` borders, reserving box shadows for floating layers.
+
+<ElevationMotionSpecimens section="elevation" />
+
+## Surface Hierarchy
+
+| Surface | Light Token | Dark Token | Intended Role |
+| --- | --- | --- | --- |
+| Primary canvas | `--background` (`#fafafa`) | `--background` (`#050505`) | Main page background |
+| Elevated / inset card | `--card` (`#fafafa`) | `--card` / `--background-950` (`#0d0d0d`) | Distinct panels and dialog surfaces |
+| Secondary / muted | `--muted` / `--background-50` (`#f2f2f2`) | `--muted` / `--background-900` (`#1a1a1a`) | Table headers, secondary pills, and disabled inputs |
+
+## Shadow Guidelines
+
+- **Inline cards and tables:** Use `1px` borders (`--border`) rather than shadows.
+- **`shadow.sm` (`0 1px 3px rgba(0,0,0,0.08)`):** Subtle lift for sticky toolbars or compact controls.
+- **`shadow.md` / `shadow.lg`:** Popovers, dropdown menus, and command palettes (`zIndex.overlay`).
+- **`shadow.xl`:** Modal dialogs (`zIndex.modal`).
+- **`shadow.primary` / `shadow.accent`:** Primary-blue tinted glow reserved for deliberate brand emphasis on light surfaces.

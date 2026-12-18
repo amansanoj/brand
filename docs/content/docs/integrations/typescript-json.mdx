@@ -1,0 +1,31 @@
+---
+title: "TypeScript & JSON"
+description: "Import canonical tokens, Tailwind configuration, and stylesheet path constants in TypeScript and Node/Bun."
+icon: "TypeScript"
+---
+
+Use TypeScript and JSON imports for build scripts, chart palettes, OG image generators, and automated contrast verification.
+
+## Available Exports
+
+```ts
+import { tokens, tailwindConfig, globalsCss } from "@amansanoj/brand";
+import rawTokens from "@amansanoj/brand/tokens";
+
+// Exact literal colors
+const lightPrimary = tokens.color.hex.light.base.primary; // "#263450"
+const darkPrimary = rawTokens.color.hex.dark.base.primary; // "#afbdd9"
+const oklchSecondary = tokens.color.light.base.secondary; // "oklch(76.97% 0.150 70.06)"
+
+// Layout & motion
+const fast = tokens.transition.fast; // "150ms ease"
+const radiusMd = tokens.radius.md; // "0.5rem"
+
+// Stylesheet & Tailwind config
+console.log(globalsCss); // "@amansanoj/brand/globals.css"
+console.log(tailwindConfig.darkMode); // "class"
+```
+
+## TypeScript Configuration
+
+`tsconfig.json` consumers should use `"moduleResolution": "bundler"` or `"nodenext"` with `"resolveJsonModule": true` so `@amansanoj/brand/tokens` resolves with full inferred types.

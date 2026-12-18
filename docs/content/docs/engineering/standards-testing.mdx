@@ -1,0 +1,35 @@
+---
+title: "Standards, Testing & Performance"
+description: "Automated test suite, token verification, package isolation, and documentation performance benchmarks."
+icon: "ShieldCheck"
+---
+
+## Automated Verification Suite
+
+The repository enforces canonical token integrity, WCAG 2.2 AAA contrast, and documentation build integrity through `bun test`:
+
+| Test Suite | Coverage |
+| --- | --- |
+| `tests/tokens.test.ts` | Verifies all 360 HEX/RGB/OKLCH values in `tokens.json` and `globals.css`, non-aliasing, non-inversion, retired v3 palette absence, and `index.ts`/`tailwind.config.ts` exports |
+| `tests/contrast.test.ts` | Verifies all 21 light-mode and 28 dark-mode approved foreground/background pairings meet `>= 7.0:1` WCAG 2.2 AAA |
+| `tests/docs.test.ts` | Verifies built `docs/dist` routes, `/brand/` search index URLs, `tokens.json` byte parity, `llms.txt` internal links, contrast claim accuracy, and `AGENTS.md` parity |
+
+## Package Isolation
+
+`package.json` uses a strict `"files"` allowlist (`index.ts`, `tailwind.config.ts`, `tokens.json`, `globals.css`, `assets/`, `images/`) so `docs/` dependencies (`astro`, `fumadocs-ui`, `react`, `tailwindcss`) never enter the published `@amansanoj/brand` npm tarball (`9.3 kB` packed / `47.6 kB` unpacked).
+
+## Local Commands
+
+```bash
+# Run full root + docs regression suite
+bun test
+
+# Type-check root package
+bun x tsc --noEmit
+
+# Build static documentation & verify output
+cd docs && bun run build && node scripts/verify-dist.mjs
+
+# Verify npm tarball isolation
+npm pack --dry-run
+```
