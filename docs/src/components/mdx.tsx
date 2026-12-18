@@ -5,7 +5,12 @@ import { Callout } from "fumadocs-ui/components/callout";
 import { Card, Cards } from "fumadocs-ui/components/card";
 import { File, Files, Folder } from "fumadocs-ui/components/files";
 import { Step, Steps } from "fumadocs-ui/components/steps";
-import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+import type { ComponentProps } from "react";
+import { Tab as FumadocsTab, Tabs } from "fumadocs-ui/components/tabs";
+
+function Tab(props: ComponentProps<typeof FumadocsTab>) {
+  return <FumadocsTab keepMounted {...props} />;
+}
 import { TypeTable } from "fumadocs-ui/components/type-table";
 import type { MDXComponents } from "mdx/types";
 import { BrandSnapshot } from "@/components/specimens/BrandSnapshot";
