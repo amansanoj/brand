@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 5894)
-Total output lines: 537
-
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
@@ -213,7 +210,89 @@ function ButtonsShowcase() {
           metric: "2.04:1 Fail",
           canvasTheme: "light",
           preview: (
-            <span className="inline-flex h-9 items-center rounded-md bg-[#f0a133] px-4 text-xs font-sem…894 tokens truncated…[var(--ring)] ${
+            <span className="inline-flex h-9 items-center rounded-md bg-[#f0a133] px-4 text-xs font-semibold text-[#fafafa]">
+              Publish release
+            </span>
+          ),
+        }}
+      />
+    </div>
+  );
+}
+
+function NavigationShowcase() {
+  const [navTab, setNavTab] = useState<"tokens" | "assets" | "docs">("tokens");
+
+  return (
+    <SpecimenFigure code={NAV_SNIPPET} stageClassName="p-0 sm:p-0">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-fd-border px-4 py-3">
+        <div className="flex items-center gap-5">
+          <span className="inline-flex items-center gap-2 font-display text-sm font-semibold text-fd-foreground">
+            <BrandLogo className="h-3.5 w-auto text-[var(--primary)]" />
+            <span>Workspace</span>
+          </span>
+          <nav aria-label="Sample navigation" className="flex items-center gap-1">
+            {(["tokens", "assets", "docs"] as const).map((tab) => {
+              const active = navTab === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setNavTab(tab)}
+                  aria-current={active ? "page" : undefined}
+                  className={`rounded-md px-2.5 py-1 text-xs font-medium capitalize transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[var(--ring)] ${
+                    active
+                      ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+                      : "text-fd-muted-foreground hover:bg-fd-secondary hover:text-fd-foreground"
+                  }`}
+                >
+                  {tab}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        <button
+          type="button"
+          className="inline-flex items-center gap-2 rounded-md border border-fd-border bg-fd-card px-2.5 py-1.5 text-xs text-fd-muted-foreground transition-colors hover:border-fd-primary/50 hover:text-fd-foreground focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+        >
+          <MagnifyingGlass size={13} weight="regular" aria-hidden="true" />
+          <span>Search</span>
+          <kbd className="rounded border border-fd-border px-1 font-mono text-[10px]">⌘K</kbd>
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-1.5 px-4 py-3 text-xs text-fd-muted-foreground">
+        <span>Foundations</span>
+        <CaretRight size={11} weight="bold" aria-hidden="true" />
+        <span className="font-medium text-fd-foreground capitalize">{navTab}</span>
+      </div>
+    </SpecimenFigure>
+  );
+}
+
+function FormsShowcase() {
+  const [scope, setScope] = useState("amansanoj/brand");
+  const [format, setFormat] = useState("oklch");
+  const [strict, setStrict] = useState(true);
+  const [theme, setTheme] = useState("system");
+  const scopeInvalid = !scope.startsWith("@");
+
+  return (
+    <SpecimenFigure code={FORM_SNIPPET}>
+      <form className="grid gap-4 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
+        <label className="block space-y-1.5 text-xs">
+          <span className="font-medium text-fd-foreground">
+            Package scope <span className="text-[var(--destructive)]">*</span>
+          </span>
+          <input
+            type="text"
+            value={scope}
+            onChange={(e) => setScope(e.target.value)}
+            aria-invalid={scopeInvalid}
+            aria-describedby="specimen-scope-err"
+            className={`w-full rounded-md border bg-fd-background px-3 py-2 text-xs text-fd-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)] ${
               scopeInvalid ? "border-[var(--destructive)]" : "border-fd-border"
             }`}
           />
