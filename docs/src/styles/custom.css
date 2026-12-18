@@ -1,0 +1,290 @@
+/*
+ * @amansanoj/brand — Starlight Theme Override
+ * Maps Starlight UI surfaces, typography, borders, and accents directly onto
+ * the canonical v4.0.0 CSS custom properties from globals.css.
+ */
+
+:root {
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 140ms;
+  --sl-font: var(--font-body);
+  --sl-font-mono: var(--font-mono);
+  --sl-content-width: 54rem;
+  --sl-sidebar-width: 16.5rem;
+  --sl-nav-height: 3.5rem;
+
+  /* Light Theme Surface & Accent Mapping */
+  --sl-color-bg: var(--background);
+  --sl-color-bg-nav: var(--background);
+  --sl-color-bg-sidebar: var(--background);
+  --sl-color-bg-inline-code: var(--muted);
+  --sl-color-text: var(--text);
+  --sl-color-text-accent: var(--primary);
+  --sl-color-accent-low: var(--primary-50);
+  --sl-color-accent: var(--primary);
+  --sl-color-accent-high: var(--primary-800);
+  --sl-color-white: var(--text);
+  --sl-color-gray-1: var(--text-800);
+  --sl-color-gray-2: var(--text-700);
+  --sl-color-gray-3: var(--text-600);
+  --sl-color-gray-4: var(--text-400);
+  --sl-color-gray-5: var(--border);
+  --sl-color-gray-6: var(--muted);
+  --sl-color-black: var(--background);
+  --sl-color-hairline: var(--border);
+  --sl-color-hairline-light: var(--border);
+  --sl-color-hairline-shade: var(--border);
+}
+
+:root[data-theme="dark"] {
+  --sl-color-bg: var(--background);
+  --sl-color-bg-nav: var(--background);
+  --sl-color-bg-sidebar: var(--background);
+  --sl-color-bg-inline-code: var(--muted);
+  --sl-color-text: var(--text);
+  --sl-color-text-accent: var(--primary);
+  --sl-color-accent-low: var(--primary-900);
+  --sl-color-accent: var(--primary);
+  --sl-color-accent-high: var(--primary-200);
+  --sl-color-white: var(--text);
+  --sl-color-gray-1: var(--text-200);
+  --sl-color-gray-2: var(--text-300);
+  --sl-color-gray-3: var(--text-400);
+  --sl-color-gray-4: var(--text-600);
+  --sl-color-gray-5: var(--border);
+  --sl-color-gray-6: var(--muted);
+  --sl-color-black: var(--background);
+  --sl-color-hairline: var(--border);
+  --sl-color-hairline-light: var(--border);
+  --sl-color-hairline-shade: var(--border);
+}
+
+/* Display Typography & Editorial Hierarchy */
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content h4,
+.content-panel h1 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.sl-markdown-content a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+}
+
+.sl-markdown-content a:hover {
+  color: var(--secondary-800);
+}
+
+:root[data-theme="dark"] .sl-markdown-content a:hover {
+  color: var(--secondary);
+}
+
+/* Restraint: keep header & sidebar crisp, no heavy shadows */
+header.header {
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-pane {
+  border-right: 1px solid var(--border);
+}
+
+/* Unified Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ── Shared Documentation Component Primitives ─────────────── */
+.ds-spec-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-block: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .ds-spec-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ds-spec-cell {
+  padding: 0.875rem 0.75rem 0.875rem 0;
+  border-bottom: 1px solid var(--border);
+  margin-top: 0 !important;
+}
+
+.ds-spec-cell:nth-last-child(-n + 2) {
+  border-bottom: none;
+}
+
+@media (min-width: 48rem) {
+  .ds-spec-cell {
+    border-bottom: none;
+    border-right: 1px solid var(--border);
+    padding: 1rem 1.125rem;
+  }
+  .ds-spec-cell:first-child {
+    padding-left: 0;
+  }
+  .ds-spec-cell:last-child {
+    border-right: none;
+  }
+}
+
+.ds-spec-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.ds-spec-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 0.25rem;
+}
+
+.ds-segmented {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--muted);
+  padding: 2px;
+  gap: 2px;
+}
+
+.ds-segmented-btn {
+  margin-top: 0 !important;
+  padding: 0.3125rem 0.6875rem;
+  border: none;
+  border-radius: calc(var(--radius) - 2px);
+  background: transparent;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.ds-segmented-btn[aria-pressed="true"] {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.ds-chip {
+  margin-top: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--muted);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
+}
+
+.ds-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.ds-chip.is-copied {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.ds-chip.is-error {
+  background-color: var(--destructive);
+  border-color: var(--destructive);
+  color: var(--destructive-foreground);
+}
+
+.ds-level {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.125rem 0.5rem;
+  border-radius: 3px;
+}
+
+.ds-level-aaa {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.ds-level-aa {
+  background-color: var(--muted);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.ds-level-fail {
+  background-color: var(--destructive);
+  color: var(--destructive-foreground);
+}
+
+/* Global Clipboard Status Toast */
+.ds-toast {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  z-index: 300;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(0.375rem);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard);
+}
+
+.ds-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ds-toast.is-error {
+  background-color: var(--destructive);
+  color: var(--destructive-foreground);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

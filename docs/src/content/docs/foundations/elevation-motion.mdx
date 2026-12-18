@@ -1,0 +1,65 @@
+---
+title: Elevation & Motion
+description: Shadow tokens, transition durations, easing curves, reduced motion, and z-index layering.
+---
+
+import { tokens } from "../../../lib/tokens";
+
+## Shadows
+
+<table>
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    {Object.entries(tokens.shadow).map(([k, v]) => (
+      <tr>
+        <td><code>shadow.{k}</code></td>
+        <td><code>{v}</code></td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Transitions & reduced motion
+
+Keep motion restrained and functional. Honor `@media (prefers-reduced-motion: reduce)` by collapsing transition and animation durations.
+
+<table>
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    {Object.entries(tokens.transition).map(([k, v]) => (
+      <tr>
+        <td><code>transition.{k}</code></td>
+        <td><code>{v}</code></td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Z-index layering
+
+<table>
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    {Object.entries(tokens.zIndex).map(([k, v]) => (
+      <tr>
+        <td><code>zIndex.{k}</code></td>
+        <td><code>{v}</code></td>
+      </tr>
+    ))}
+  </tbody>
+</table>

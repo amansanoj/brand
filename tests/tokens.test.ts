@@ -188,7 +188,7 @@ describe('Retired burgundy/rose palette removal', () => {
       ['tokens.json', tokensRaw],
       ['globals.css', globalsCss],
       ['tailwind.config.ts', tailwindTs],
-      ['index.html', readFileSync(join(rootDir, 'index.html'), 'utf8')],
+      ['docs/src/styles/custom.css', readFileSync(join(rootDir, 'docs/src/styles/custom.css'), 'utf8')],
     ] as const;
 
     for (const [name, content] of filesToCheck) {

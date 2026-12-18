@@ -1,0 +1,23 @@
+---
+title: Migration (v3 to v4)
+description: Visual and semantic token changes when upgrading from @amansanoj/brand v3.x to v4.0.0.
+---
+
+Token family names (`text`, `background`, `primary`, `secondary`, `accent`) and all public package exports remain backwards-compatible in `4.0.0`. Review the visual changes below when upgrading from `v3.x`.
+
+## Summary of changes
+
+| Area | v3.x | v4.0.0 |
+|---|---|---|
+| `--accent` & `50–950` | Retired burgundy / rose palette | Explicit Primary blue (`#263450` light / `#afbdd9` dark) |
+| Light `--secondary` | Darkened amber | Vibrant gold (`#f0a133`); use `--secondary-800` for light text |
+| Light `--secondary-foreground` | Light ink (`#fafafa`) | Dark ink (`#1a1a1a`, `8.17:1` AAA on gold) |
+| Status tokens | `--destructive` only | Added `--success`, `--warning`, `--info` and `-foreground` pairs |
+| Visual balance | 60 / 30 / 10 (with rose accent) | ~80 / 20 Primary blue to Secondary gold (neutrals excluded) |
+
+## Action checklist
+
+1. **Update the package:** install `@amansanoj/brand@4.0.0`.
+2. **Audit light-mode `text-secondary`:** replace any light-mode `text-secondary` usage on `#fafafa` with `text-secondary-800` (`#5f3a07`, `9.60:1` AAA) because `--secondary` is now `#f0a133`.
+3. **Audit `--accent` assumptions:** `--accent` now resolves to Primary blue (`#263450` / `#afbdd9`). Replace any error or destructive styling that relied on `--accent` being red/burgundy with `--destructive`.
+4. **Adopt semantic status tokens:** use `--success`, `--warning`, `--destructive`, and `--info` for functional state feedback.

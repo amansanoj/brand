@@ -1,0 +1,565 @@
+---
+import {
+  COLOR_FAMILIES,
+  COLOR_STEPS,
+  contrastRatio,
+  getColorValue,
+  hexLuminance,
+  tokens,
+} from "../lib/tokens";
+
+const coreSpecs = [
+  {
+    family: "primary" as const,
+    title: "Primary Blue",
+    lightFg: "#fafafa",
+    darkFg: "#050505",
+    note: "Identity, primary actions, links, focus, and selected states.",
+  },
+  {
+    family: "secondary" as const,
+    title: "Secondary Gold",
+    lightFg: "#1a1a1a",
+    darkFg: "#050505",
+    note: "Supporting emphasis, highlights, and complementary graphics.",
+  },
+];
+
+const steps = COLOR_STEPS;
+const families = COLOR_FAMILIES;
+---
+
+<div class="palette-tool" data-palette-tool>
+  <h3>Core Brand Colors (Light &amp; Dark)</h3>
+  <div class="core-compare">
+    {coreSpecs.map((spec) => {
+      const lHex = tokens.color.hex.light.base[spec.family];
+      const dHex = tokens.color.hex.dark.base[spec.family];
+      const lOklch = tokens.color.light.base[spec.family];
+      const dOklch = tokens.color.dark.base[spec.family];
+      return (
+        <div class="core-block">
+          <div class="core-split">
+            <div class="core-pane" style={`background:${lHex};color:${spec.lightFg};`}>
+              <span class="mono">Light</span>
+              <strong class="mono">{lHex}</strong>
+            </div>
+            <div class="core-pane" style={`background:${dHex};color:${spec.darkFg};`}>
+              <span class="mono">Dark</span>
+              <strong class="mono">{dHex}</strong>
+            </div>
+          </div>
+          <div class="core-meta">
+            <div class="core-title-row">
+              <strong>{spec.title}</strong>
+              <code>--{spec.family}</code>
+            </div>
+            <span class="core-note">{spec.note}</span>
+            <div class="core-chips">
+              <button type="button" class="ds-chip" data-copy-val={lHex}>{lHex}</button>
+              {dHex !== lHex && (
+                <button type="button" class="ds-chip" data-copy-val={dHex}>{dHex}</button>
+              )}
+              <button type="button" class="ds-chip" data-copy-val={lOklch}>{lOklch}</button>
+              {dOklch !== lOklch && (
+                <button type="button" class="ds-chip" data-copy-val={dOklch}>{dOklch}</button>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+
+  <div class="ratio-wrap">
+    <div class="ratio-labels">
+      <span>~80% Primary Blue (actions, links, states)</span>
+      <span>~20% Secondary Gold (emphasis, highlights)</span>
+    </div>
+    <div class="ratio-track" role="img" aria-label="Approximate 80 to 20 primary to secondary visual balance">
+      <div class="ratio-blue"></div>
+      <div class="ratio-gold"></div>
+    </div>
+    <span class="ratio-note">Neutral surfaces, backgrounds, borders, and body text are excluded from this distribution.</span>
+  </div>
+
+  <h3>Complete 50–950 Shade Matrix</h3>
+  <p>
+    <code>accent</code> uses explicit blue values for backwards compatibility without introducing a third chromatic palette. Select an output format and click any swatch to copy.
+  </p>
+
+  <div class="matrix-toolbar">
+    <div class="ds-segmented" role="group" aria-label="Color output format">
+      <button type="button" class="ds-segmented-btn" data-fmt="hex" aria-pressed="true">HEX</button>
+      <button type="button" class="ds-segmented-btn" data-fmt="rgb" aria-pressed="false">RGB</button>
+      <button type="button" class="ds-segmented-btn" data-fmt="oklch" aria-pressed="false">OKLCH</button>
+      <button type="button" class="ds-segmented-btn" data-fmt="css" aria-pressed="false">CSS</button>
+    </div>
+
+    <div class="ds-segmented" role="group" aria-label="Preview theme values">
+      <button type="button" class="ds-segmented-btn" data-pal-theme="light" aria-pressed="true">Light</button>
+      <button type="button" class="ds-segmented-btn" data-pal-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+
+  <div class="token-inspector" aria-live="polite">
+    <span class="insp-chip" id="pal-insp-chip" style="background:#263450;"></span>
+    <strong id="pal-insp-name">--primary</strong>
+    <span id="pal-insp-hex">#263450</span>
+    <span id="pal-insp-rgb">rgb(38, 52, 80)</span>
+    <span id="pal-insp-oklch">oklch(32.65% 0.053 263.43)</span>
+    <span id="pal-insp-cr">on #fafafa: 11.91:1 · on #050505: 1.77:1</span>
+  </div>
+
+  <!-- Unified Responsive Contiguous Matrix (no duplicated mobile/desktop DOM) -->
+  <div class="unified-matrix" data-matrix-grid>
+    <div class="matrix-header-row" aria-hidden="true">
+      <span class="mh-fam">Family</span>
+      {steps.map((s) => (
+        <span class={`mh-step ${s === "base" ? "is-base-col" : ""}`}>
+          {s === "base" ? "Base" : s}
+        </span>
+      ))}
+    </div>
+
+    {families.map((fam) => (
+      <div class="matrix-family-row">
+        <div class="mf-label">
+          <span class="mf-name">{fam}</span>
+          <code class="mf-var">--{fam}</code>
+        </div>
+        <div class="mf-swatches">
+          {steps.map((step) => {
+            const hexL = getColorValue("hex", "light", fam, step);
+            const hexD = getColorValue("hex", "dark", fam, step);
+            const rgbL = getColorValue("rgb", "light", fam, step);
+            const rgbD = getColorValue("rgb", "dark", fam, step);
+            const oklchL = getColorValue("oklch", "light", fam, step);
+            const oklchD = getColorValue("oklch", "dark", fam, step);
+            const cssVar = step === "base" ? `var(--${fam})` : `var(--${fam}-${step})`;
+            const inkL = hexLuminance(hexL) > 0.35 ? "#1a1a1a" : "#fafafa";
+            const inkD = hexLuminance(hexD) > 0.35 ? "#1a1a1a" : "#fafafa";
+            const crL = contrastRatio(hexL, "#fafafa").toFixed(2);
+            const crD = contrastRatio(hexL, "#050505").toFixed(2);
+            const name = step === "base" ? `--${fam}` : `--${fam}-${step}`;
+
+            return (
+              <button
+                type="button"
+                class={`swatch-btn ${step === "base" ? "is-base" : ""}`}
+                style={`background:${hexL};color:${inkL};`}
+                data-fam={fam}
+                data-step={step}
+                data-name={name}
+                data-hex-light={hexL}
+                data-hex-dark={hexD}
+                data-rgb-light={rgbL}
+                data-rgb-dark={rgbD}
+                data-oklch-light={oklchL}
+                data-oklch-dark={oklchD}
+                data-css={cssVar}
+                data-ink-light={inkL}
+                data-ink-dark={inkD}
+                data-cr-light={crL}
+                data-cr-dark={crD}
+                aria-label={`Copy ${name}: ${hexL}`}
+              >
+                <span class="swatch-step-tag">{step === "base" ? "Base" : step}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .core-compare {
+    display: grid;
+    grid-template-columns: 1fr;
+    border: 1px solid var(--border);
+    margin-block: 1rem;
+  }
+
+  @media (min-width: 44rem) {
+    .core-compare {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .core-block {
+    border-bottom: 1px solid var(--border);
+    margin-top: 0 !important;
+  }
+
+  .core-block:last-child {
+    border-bottom: none;
+  }
+
+  @media (min-width: 44rem) {
+    .core-block {
+      border-bottom: none;
+      border-right: 1px solid var(--border);
+    }
+    .core-block:last-child {
+      border-right: none;
+    }
+  }
+
+  .core-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .core-pane {
+    padding: 1rem;
+    min-height: 6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-top: 0 !important;
+    font-size: 0.8125rem;
+  }
+
+  .core-meta {
+    padding: 0.875rem 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0 !important;
+  }
+
+  .core-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .core-note {
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+  }
+
+  .core-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .ratio-wrap {
+    padding-block: 1rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-block: 1.25rem;
+  }
+
+  .ratio-labels {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+
+  .ratio-track {
+    display: flex;
+    height: 6px;
+    width: 100%;
+    background: var(--muted);
+    margin-block: 0.5rem;
+  }
+
+  .ratio-blue {
+    width: 80%;
+    background: var(--primary);
+    margin-top: 0 !important;
+  }
+
+  .ratio-gold {
+    width: 20%;
+    background: var(--secondary);
+    margin-top: 0 !important;
+  }
+
+  .ratio-note {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+
+  .matrix-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block: 1rem 0.75rem;
+  }
+
+  .token-inspector {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.6875rem 0.875rem;
+    border: 1px solid var(--border);
+    background: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    margin-bottom: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .insp-chip {
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  /* Unified Responsive Matrix */
+  .unified-matrix {
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .matrix-header-row {
+    display: none;
+  }
+
+  .matrix-family-row {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--border);
+    margin-top: 0 !important;
+  }
+
+  .matrix-family-row:last-child {
+    border-bottom: none;
+  }
+
+  .mf-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.5rem 0.75rem;
+    background: var(--muted);
+    border-bottom: 1px solid var(--border);
+    margin-top: 0 !important;
+  }
+
+  .mf-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: capitalize;
+  }
+
+  .mf-swatches {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-top: 0 !important;
+  }
+
+  .swatch-btn {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    min-height: 2.875rem;
+    padding: 0.25rem 0.375rem;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 600;
+  }
+
+  .swatch-btn.is-base {
+    grid-column: 1 / -1;
+    min-height: 2.625rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.75rem;
+  }
+
+  .swatch-btn:hover::after,
+  .swatch-btn:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 2px var(--ring);
+    pointer-events: none;
+  }
+
+  .swatch-btn:focus-visible {
+    outline: none;
+  }
+
+  @media (min-width: 48rem) {
+    .matrix-header-row {
+      display: grid;
+      grid-template-columns: 108px repeat(12, minmax(0, 1fr));
+      background: var(--muted);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--muted-foreground);
+    }
+
+    .mh-fam {
+      padding: 0.5rem 0.75rem;
+    }
+
+    .mh-step {
+      padding: 0.5rem 0.125rem;
+      text-align: center;
+      margin-top: 0 !important;
+    }
+
+    .mh-step.is-base-col {
+      border-right: 2px solid var(--border);
+    }
+
+    .matrix-family-row {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+    }
+
+    .mf-label {
+      background: var(--background);
+      border-bottom: none;
+      border-right: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .mf-var {
+      display: none;
+    }
+
+    .mf-swatches {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .swatch-btn {
+      min-height: 3.125rem;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .swatch-btn.is-base {
+      grid-column: auto;
+      min-height: 3.125rem;
+      padding: 0.25rem;
+      border-bottom: none;
+      border-right: 2px solid var(--border);
+      justify-content: center;
+      align-items: flex-end;
+      font-size: 0.625rem;
+    }
+
+    .swatch-step-tag {
+      opacity: 0;
+      transition: opacity var(--dur-fast) var(--ease-standard);
+    }
+
+    .swatch-btn:hover .swatch-step-tag,
+    .swatch-btn:focus-visible .swatch-step-tag {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  import { copyToClipboard } from "../lib/clipboard";
+
+  document.querySelectorAll("[data-palette-tool]").forEach((root) => {
+    let format = "hex";
+    let palTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+
+    const fmtBtns = root.querySelectorAll<HTMLButtonElement>("[data-fmt]");
+    const themeBtns = root.querySelectorAll<HTMLButtonElement>("[data-pal-theme]");
+    const swatches = root.querySelectorAll<HTMLButtonElement>(".swatch-btn");
+    const chips = root.querySelectorAll<HTMLButtonElement>("[data-copy-val]");
+
+    const inspChip = document.getElementById("pal-insp-chip");
+    const inspName = document.getElementById("pal-insp-name");
+    const inspHex = document.getElementById("pal-insp-hex");
+    const inspRgb = document.getElementById("pal-insp-rgb");
+    const inspOklch = document.getElementById("pal-insp-oklch");
+    const inspCr = document.getElementById("pal-insp-cr");
+
+    function updateSwatches() {
+      themeBtns.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.palTheme === palTheme)),
+      );
+      swatches.forEach((sw) => {
+        const hex = palTheme === "dark" ? sw.dataset.hexDark! : sw.dataset.hexLight!;
+        const ink = palTheme === "dark" ? sw.dataset.inkDark! : sw.dataset.inkLight!;
+        sw.style.backgroundColor = hex;
+        sw.style.color = ink;
+        const val =
+          format === "css"
+            ? sw.dataset.css!
+            : sw.dataset[`${format}${palTheme === "dark" ? "Dark" : "Light"}`]!;
+        sw.setAttribute("aria-label", `Copy ${sw.dataset.name}: ${val}`);
+      });
+    }
+
+    function inspectSwatch(sw: HTMLButtonElement) {
+      const suffix = palTheme === "dark" ? "Dark" : "Light";
+      const hex = sw.dataset[`hex${suffix}`]!;
+      const rgb = sw.dataset[`rgb${suffix}`]!;
+      const oklch = sw.dataset[`oklch${suffix}`]!;
+      if (inspChip) inspChip.style.backgroundColor = hex;
+      if (inspName) inspName.textContent = sw.dataset.name!;
+      if (inspHex) inspHex.textContent = hex;
+      if (inspRgb) inspRgb.textContent = rgb;
+      if (inspOklch) inspOklch.textContent = oklch;
+      if (inspCr) {
+        inspCr.textContent = `on #fafafa: ${sw.dataset.crLight}:1 · on #050505: ${sw.dataset.crDark}:1`;
+      }
+    }
+
+    fmtBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        format = btn.dataset.fmt!;
+        fmtBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        updateSwatches();
+      });
+    });
+
+    themeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        palTheme = btn.dataset.palTheme!;
+        updateSwatches();
+      });
+    });
+
+    swatches.forEach((sw) => {
+      sw.addEventListener("mouseenter", () => inspectSwatch(sw));
+      sw.addEventListener("focus", () => inspectSwatch(sw));
+      sw.addEventListener("click", () => {
+        inspectSwatch(sw);
+        const suffix = palTheme === "dark" ? "Dark" : "Light";
+        const val = format === "css" ? sw.dataset.css! : sw.dataset[`${format}${suffix}`]!;
+        copyToClipboard(val, sw);
+      });
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        copyToClipboard(chip.dataset.copyVal!, chip);
+      });
+    });
+
+    updateSwatches();
+  });
+</script>

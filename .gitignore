@@ -1,9 +1,15 @@
 # dependencies (bun install)
 node_modules
+docs/node_modules
 
 # output
 out
 dist
+docs/dist
+docs/.astro
+docs/public/assets
+docs/public/tokens.json
+docs/public/globals.css
 *.tgz
 
 # code coverage

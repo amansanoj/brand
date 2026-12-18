@@ -1,0 +1,137 @@
+---
+import { tokens } from "../lib/tokens";
+
+const sizeEntries = Object.entries(tokens.typography.size).reverse();
+const weightEntries = Object.entries(tokens.typography.weight);
+---
+
+<div class="typo-playground" data-typo-playground>
+  <div class="typo-controls">
+    <div class="typo-field">
+      <label for="typo-family-select">Family</label>
+      <select id="typo-family-select" class="typo-select">
+        <option value="var(--font-display)">Instrument Sans (Display)</option>
+        <option value="var(--font-body)">Geist (Body)</option>
+        <option value="var(--font-mono)">Geist Mono (Technical)</option>
+      </select>
+    </div>
+
+    <div class="typo-field">
+      <label for="typo-size-select">Size</label>
+      <select id="typo-size-select" class="typo-select">
+        {sizeEntries.map(([k, v]) => (
+          <option value={v} selected={k === "3xl"}>
+            {k} ({v})
+          </option>
+        ))}
+      </select>
+    </div>
+
+    <div class="typo-field">
+      <label for="typo-weight-select">Weight</label>
+      <select id="typo-weight-select" class="typo-select">
+        {weightEntries.map(([k, v]) => (
+          <option value={String(v)} selected={k === "semibold"}>
+            {v} ({k})
+          </option>
+        ))}
+      </select>
+    </div>
+  </div>
+
+  <div class="typo-stage">
+    <div
+      id="typo-preview"
+      class="typo-preview"
+      contenteditable="true"
+      spellcheck="false"
+      aria-label="Editable typography specimen"
+    >
+      Shared foundations for color, typography, identity, and accessible interfaces.
+    </div>
+  </div>
+</div>
+
+<style>
+  .typo-playground {
+    border: 1px solid var(--border);
+    margin-block: 1rem 2rem;
+  }
+
+  .typo-controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    background: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  @media (min-width: 44rem) {
+    .typo-controls {
+      grid-template-columns: 1.3fr 1fr 1fr;
+    }
+  }
+
+  .typo-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 0 !important;
+  }
+
+  .typo-field label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+
+  .typo-select {
+    padding: 0.4375rem 0.625rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--background);
+    color: var(--text);
+    font-size: 0.8125rem;
+  }
+
+  .typo-stage {
+    padding: 1.5rem 1.25rem;
+    background: var(--background);
+    margin-top: 0 !important;
+  }
+
+  .typo-preview {
+    font-family: var(--font-display);
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    outline: none;
+    overflow-wrap: break-word;
+  }
+</style>
+
+<script>
+  document.querySelectorAll("[data-typo-playground]").forEach((root) => {
+    const familySel = root.querySelector<HTMLSelectElement>("#typo-family-select");
+    const sizeSel = root.querySelector<HTMLSelectElement>("#typo-size-select");
+    const weightSel = root.querySelector<HTMLSelectElement>("#typo-weight-select");
+    const preview = root.querySelector<HTMLElement>("#typo-preview");
+
+    function apply() {
+      if (!preview || !familySel || !sizeSel || !weightSel) return;
+      preview.style.fontFamily = familySel.value;
+      preview.style.fontSize = sizeSel.value;
+      preview.style.fontWeight = weightSel.value;
+      const px = parseFloat(sizeSel.value) * 16;
+      preview.style.lineHeight = px >= 30 ? "1.18" : "1.5";
+    }
+
+    familySel?.addEventListener("change", apply);
+    sizeSel?.addEventListener("change", apply);
+    weightSel?.addEventListener("change", apply);
+    apply();
+  });
+</script>

@@ -1,0 +1,87 @@
+---
+const commands = [
+  { id: "bun", label: "Bun", cmd: "bun add @amansanoj/brand@4.0.0" },
+  { id: "npm", label: "npm", cmd: "npm install @amansanoj/brand@4.0.0" },
+  { id: "pnpm", label: "pnpm", cmd: "pnpm add @amansanoj/brand@4.0.0" },
+  { id: "yarn", label: "Yarn", cmd: "yarn add @amansanoj/brand@4.0.0" },
+];
+---
+
+<div class="install-tabs" data-install-tabs>
+  <div class="install-head">
+    <div class="ds-segmented" role="tablist" aria-label="Package manager">
+      {commands.map((item, idx) => (
+        <button
+          type="button"
+          role="tab"
+          class="ds-segmented-btn"
+          aria-selected={idx === 0 ? "true" : "false"}
+          aria-pressed={idx === 0 ? "true" : "false"}
+          data-pm-cmd={item.cmd}
+        >
+          {item.label}
+        </button>
+      ))}
+    </div>
+    <button type="button" class="ds-chip" data-install-copy>Copy</button>
+  </div>
+  <pre class="install-cmd"><code data-install-code>{commands[0]!.cmd}</code></pre>
+</div>
+
+<style>
+  .install-tabs {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--muted);
+    margin-block: 1rem;
+    overflow: hidden;
+  }
+
+  .install-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--background);
+  }
+
+  .install-cmd {
+    margin: 0 !important;
+    padding: 0.875rem 1rem;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    background: transparent !important;
+    border: none !important;
+  }
+</style>
+
+<script>
+  import { copyToClipboard } from "../lib/clipboard";
+
+  document.querySelectorAll("[data-install-tabs]").forEach((root) => {
+    const codeEl = root.querySelector("[data-install-code]");
+    const copyBtn = root.querySelector<HTMLButtonElement>("[data-install-copy]");
+    const tabs = root.querySelectorAll<HTMLButtonElement>("[data-pm-cmd]");
+    let activeCmd = tabs[0]?.dataset.pmCmd ?? "";
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeCmd = tab.dataset.pmCmd ?? "";
+        if (codeEl) codeEl.textContent = activeCmd;
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.setAttribute("aria-selected", String(on));
+          t.setAttribute("aria-pressed", String(on));
+        });
+      });
+    });
+
+    copyBtn?.addEventListener("click", () => {
+      copyToClipboard(activeCmd, copyBtn);
+    });
+  });
+</script>
