@@ -18,11 +18,11 @@ const darkPrimary = tokens.color.hex.dark.base.primary; // #afbdd9
 
 writeFileSync(
   join(pubDir, "assets", "favicon-light.svg"),
-  logoSvg.replaceAll('fill="#156BB3"', `fill="${lightPrimary}"`),
+  logoSvg.replaceAll('fill="#263450"', `fill="${lightPrimary}"`),
 );
 writeFileSync(
   join(pubDir, "assets", "favicon-dark.svg"),
-  logoSvg.replaceAll('fill="#156BB3"', `fill="${darkPrimary}"`),
+  logoSvg.replaceAll('fill="#263450"', `fill="${darkPrimary}"`),
 );
 
 console.log("Synced canonical brand assets and system-theme favicons into docs/public/");

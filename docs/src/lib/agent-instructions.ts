@@ -1,9 +1,9 @@
-export const AGENT_INSTRUCTIONS = `# @amansanoj/brand — Agent Instructions (v4.0.1)
+export const AGENT_INSTRUCTIONS = `# @amansanoj/brand — Agent Instructions (v4.0.2)
 
 Authoritative design-system instructions for AI coding and design agents building Aman Sanoj's digital products.
 
 ## 1. Canonical Package & Files
-- Package: \`@amansanoj/brand\` (version \`4.0.1\`, framework-independent, zero runtime dependencies)
+- Package: \`@amansanoj/brand\` (version \`4.0.2\`, framework-independent, zero runtime dependencies)
 - Exports:
   - \`@amansanoj/brand/globals.css\` — CSS custom properties (\`:root\` light, \`.dark\` dark) in OKLCH + Google Fonts \`@import\` + \`--radius\` + functional status tokens
   - \`@amansanoj/brand/tailwind\` — Tailwind CSS v3 \`Config\` preset (\`darkMode: 'class'\`)
@@ -34,7 +34,7 @@ Authoritative design-system instructions for AI coding and design agents buildin
 
 ## 4. Prohibited Modifications
 - Do **not** alter, interpolate, or regenerate any of the 288 canonical color values in \`tokens.json\` or \`globals.css\`.
-- Do **not** modify \`assets/logo.svg\`, invent unapproved logo variants, or add new brand color families.
+- Modify \`assets/logo.svg\` only with explicit design approval, preserve its canonical geometry, and release asset changes as a package version. For theme-aware inline use, set path fills to \`currentColor\`; the distributed SVG keeps its approved static light-primary fill. Never invent unapproved logo variants or add new brand color families.
 - Do **not** publish a new npm version for documentation-only changes.
 
 ## 5. Machine-Readable Endpoints

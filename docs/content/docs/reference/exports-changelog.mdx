@@ -29,13 +29,17 @@ icon: "Package"
       type: "./assets/*",
     },
     "./images/*": {
-      description: "Reserved subpath for shared media assets (empty in v4.0.1).",
+      description: "Reserved subpath for shared media assets (empty in v4.0.2).",
       type: "./images/*",
     },
   }}
 />
 
 ## Changelog
+
+### `4.0.2` (Canonical Distributed Logo Color)
+- Updated both paths in the distributed `assets/logo.svg` from the legacy blue to the canonical light-theme primary (`#263450`); the existing `300:167` viewBox and path geometry are unchanged.
+- Updated the documentation site's generated light and dark favicons to derive their fills from the canonical theme primary tokens.
 
 ### `4.0.1` (Four-Family Color Architecture)
 - Removed the redundant `accent` color family (`--accent`, `--accent-foreground`, `--accent-50`..`--accent-950`) and `shadow.accent` from `tokens.json`, `globals.css`, and `tailwind.config.ts`.

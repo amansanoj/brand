@@ -17,7 +17,8 @@ The **AS** monogram (`assets/logo.svg`) is the primary mark for Aman Sanoj's dig
 - **Minimum size:** Render inline monograms at `14px` height or larger (`32px` recommended inside favicon/app-icon containers with padding).
 - **Prohibited treatments:** Never stretch, skew, rotate, outline, apply drop shadows/gradients, or place the monogram on low-contrast surfaces (`< 3.0:1`).
 
-## Distributed SVG Behavior & Proposal
+## Distributed SVG Color
 
-- **Reference (Current v4.0.1 Behavior):** The published `assets/logo.svg` file in `@amansanoj/brand@4.0.1` contains a static `fill="#156BB3"` attribute from an earlier release. For theme-aware inline headers, embed the SVG paths with `fill="currentColor"` so the mark adapts automatically between `#263450` and `#afbdd9`.
-- **Proposal (Pending Approval):** Update `assets/logo.svg` in a future package release to either `#263450` or `currentColor` so `<img>` consumers receive the exact v4 primary blue by default without affecting existing viewBox geometry.
+The package's distributed `assets/logo.svg` uses the canonical light-theme primary blue (`#263450`). This fixed fill keeps the mark on-brand when consumers reference the file through `<img>` or a CSS background; externally loaded SVGs cannot inherit the embedding page's `currentColor`.
+
+For a mark that adapts to the active theme, inline the SVG paths with `fill="currentColor"` and set the surrounding element's color from the theme tokens. Use `#263450` on light surfaces and `#afbdd9` on dark surfaces. The package's system-aware favicon files are generated from this same geometry using the corresponding theme primary.
