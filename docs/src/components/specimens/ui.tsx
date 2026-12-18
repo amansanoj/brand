@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Check, Copy, FileMagnifyingGlass, X } from "@phosphor-icons/react";
+import { Check, CheckCircle, Copy, FileMagnifyingGlass, XCircle } from "@phosphor-icons/react";
 import { copyToClipboard } from "@/lib/clipboard";
 import { classifyContrast, contrastRatio } from "@/lib/tokens";
 
@@ -68,13 +68,13 @@ export function CopyActionButton({
     <button
       type="button"
       onClick={async (e) => {
-        const ok = await copyToClipboard(value, e.currentTarget);
+        const ok = await copyToClipboard(value, e.currentTarget, { silent: true });
         if (ok) {
           setCopied(true);
           setTimeout(() => setCopied(false), 1200);
         }
       }}
-      className={`inline-grid shrink-0 place-items-center rounded-md border border-fd-border bg-fd-background px-2.5 py-1 font-mono text-[11px] font-medium text-fd-muted-foreground transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-fd-primary/50 hover:text-fd-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-fd-ring ${className}`}
+      className={`inline-grid shrink-0 place-items-center rounded-md border border-fd-border bg-fd-background px-2.5 py-1 text-xs font-medium text-fd-muted-foreground transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-fd-primary/50 hover:text-fd-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-fd-ring ${className}`}
     >
       <span
         className={`col-start-1 row-start-1 inline-flex items-center gap-1.5 transition-opacity duration-150 ${
@@ -82,7 +82,7 @@ export function CopyActionButton({
         }`}
         aria-hidden={copied}
       >
-        <Copy size={12} weight="regular" aria-hidden="true" />
+        <Copy size={13} weight="regular" aria-hidden="true" />
         <span>{label}</span>
       </span>
       <span
@@ -91,7 +91,7 @@ export function CopyActionButton({
         }`}
         aria-hidden={!copied}
       >
-        <Check size={12} weight="bold" className="text-[var(--success)]" aria-hidden="true" />
+        <Check size={13} weight="bold" className="text-[var(--success)]" aria-hidden="true" />
         <span>Copied</span>
       </span>
     </button>
@@ -114,7 +114,7 @@ export function ContrastBadge({
   const result = classifyContrast(ratio);
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${BADGE_CLASSES[result.tone]}`}
+      className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-semibold tabular-nums ${BADGE_CLASSES[result.tone]}`}
     >
       {showRatio && <span>{ratio.toFixed(2)}:1</span>}
       <span>{result.label}</span>
@@ -141,7 +141,7 @@ export function SpecimenSlider({
 }) {
   return (
     <label className="space-y-1.5 text-xs text-fd-muted-foreground">
-      <span className="flex justify-between font-mono">
+      <span className="flex justify-between font-medium">
         <span>{label}</span>
         <span className="tabular-nums text-fd-foreground">{valueDisplay}</span>
       </span>
@@ -189,7 +189,7 @@ export function getSpecimenCanvasStyle(theme?: "light" | "dark") {
     return {
       backgroundColor: "#fafafa",
       color: "#1a1a1a",
-      borderColor: "#cccccc",
+      borderColor: "#e6e6e6",
     };
   }
   return undefined;
@@ -252,13 +252,19 @@ export function SpecimenFigure({
 }
 
 export interface DoDontSide {
-  title: string;
+  title?: string;
   description: string;
   metric?: string;
   canvasTheme?: "light" | "dark";
+  canvasStyle?: React.CSSProperties;
   preview: ReactNode;
 }
 
+/**
+ * Standardized Do / Don't comparison card.
+ * Outer cards always follow the active documentation theme; only the inner
+ * specimen canvas adopts a light, dark, or intentionally incorrect background.
+ */
 export function DoDontComparison({
   doItem,
   dontItem,
@@ -270,57 +276,67 @@ export function DoDontComparison({
 }) {
   return (
     <div className={`not-prose my-5 grid gap-4 sm:grid-cols-2 ${className}`}>
-      <div className="flex flex-col overflow-hidden rounded-xl border border-fd-border border-t-2 border-t-[var(--success)] bg-fd-card/40">
-        <div className="flex items-center justify-between gap-2 border-b border-fd-border px-4 py-2.5">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-fd-foreground">
-            <Check size={14} weight="bold" className="text-[var(--success)]" aria-hidden="true" />
-            <span>Do</span>
-          </span>
-          {doItem.metric && (
-            <span className="font-mono text-[11px] tabular-nums text-fd-muted-foreground">
-              {doItem.metric}
+      <div className="flex flex-col rounded-xl border border-fd-border bg-fd-card/50 p-3.5">
+        <div
+          className="flex min-h-[120px] items-center justify-center rounded-lg border border-fd-border/60 bg-fd-background p-5"
+          style={{ ...getSpecimenCanvasStyle(doItem.canvasTheme), ...doItem.canvasStyle }}
+        >
+          {doItem.preview}
+        </div>
+        <div className="mt-3 space-y-1 px-0.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-fd-foreground">
+              <CheckCircle
+                size={16}
+                weight="regular"
+                className="shrink-0 text-[var(--success)]"
+                aria-hidden="true"
+              />
+              <span>Do</span>
             </span>
-          )}
-        </div>
-        <div className="p-3.5">
-          <div
-            className="flex min-h-[112px] items-center justify-center rounded-lg border border-fd-border bg-fd-background p-4"
-            style={getSpecimenCanvasStyle(doItem.canvasTheme)}
-          >
-            {doItem.preview}
+            {doItem.metric && (
+              <span className="text-[11px] font-medium tabular-nums text-fd-muted-foreground">
+                {doItem.metric}
+              </span>
+            )}
           </div>
-        </div>
-        <div className="mt-auto border-t border-fd-border/70 px-4 py-3">
-          <div className="text-xs font-medium text-fd-foreground">{doItem.title}</div>
-          <p className="mt-1 text-xs leading-relaxed text-fd-muted-foreground">
+          {doItem.title && (
+            <div className="text-xs font-medium text-fd-foreground">{doItem.title}</div>
+          )}
+          <p className="text-xs leading-relaxed text-fd-muted-foreground">
             {doItem.description}
           </p>
         </div>
       </div>
 
-      <div className="flex flex-col overflow-hidden rounded-xl border border-fd-border border-t-2 border-t-[var(--destructive)] bg-fd-card/40">
-        <div className="flex items-center justify-between gap-2 border-b border-fd-border px-4 py-2.5">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-fd-foreground">
-            <X size={14} weight="bold" className="text-[var(--destructive)]" aria-hidden="true" />
-            <span>Don&apos;t</span>
-          </span>
-          {dontItem.metric && (
-            <span className="font-mono text-[11px] tabular-nums text-fd-muted-foreground">
-              {dontItem.metric}
+      <div className="flex flex-col rounded-xl border border-fd-border bg-fd-card/50 p-3.5">
+        <div
+          className="flex min-h-[120px] items-center justify-center rounded-lg border border-fd-border/60 bg-fd-background p-5"
+          style={{ ...getSpecimenCanvasStyle(dontItem.canvasTheme), ...dontItem.canvasStyle }}
+        >
+          {dontItem.preview}
+        </div>
+        <div className="mt-3 space-y-1 px-0.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-fd-foreground">
+              <XCircle
+                size={16}
+                weight="regular"
+                className="shrink-0 text-[var(--destructive)]"
+                aria-hidden="true"
+              />
+              <span>Don&apos;t</span>
             </span>
-          )}
-        </div>
-        <div className="p-3.5">
-          <div
-            className="flex min-h-[112px] items-center justify-center rounded-lg border border-fd-border bg-fd-background p-4"
-            style={getSpecimenCanvasStyle(dontItem.canvasTheme)}
-          >
-            {dontItem.preview}
+            {dontItem.metric && (
+              <span className="text-[11px] font-medium tabular-nums text-fd-muted-foreground">
+                {dontItem.metric}
+              </span>
+            )}
           </div>
-        </div>
-        <div className="mt-auto border-t border-fd-border/70 px-4 py-3">
-          <div className="text-xs font-medium text-fd-foreground">{dontItem.title}</div>
-          <p className="mt-1 text-xs leading-relaxed text-fd-muted-foreground">
+          {dontItem.title && (
+            <div className="text-xs font-medium text-fd-foreground">{dontItem.title}</div>
+          )}
+          <p className="text-xs leading-relaxed text-fd-muted-foreground">
             {dontItem.description}
           </p>
         </div>

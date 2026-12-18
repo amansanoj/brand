@@ -10,7 +10,7 @@ export function baseOptions(): BaseLayoutProps {
         <span className="inline-flex items-center gap-2 font-display font-semibold tracking-tight text-fd-foreground">
           <BrandLogo className="h-3.5 w-auto text-fd-primary" />
           <span className="truncate">@amansanoj/brand</span>
-          <span className="font-mono text-[11px] font-normal text-fd-muted-foreground">
+          <span className="text-[11px] font-normal tabular-nums text-fd-muted-foreground">
             4.0
           </span>
         </span>

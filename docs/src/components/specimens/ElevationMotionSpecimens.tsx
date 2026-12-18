@@ -76,7 +76,7 @@ export function ElevationMotionSpecimens({
                 title={`Copy shadow.${key}: ${value}`}
               >
                 <span className="font-mono text-xs font-semibold">shadow.{key}</span>
-                <span className="font-mono text-[11px] opacity-60">Click to copy</span>
+                <span className="text-[11px] opacity-65">Click to copy</span>
               </button>
             ))}
           </div>

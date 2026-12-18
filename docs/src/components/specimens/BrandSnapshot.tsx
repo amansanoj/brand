@@ -17,7 +17,7 @@ export function BrandSnapshot() {
           <div className="font-display text-sm font-semibold text-fd-foreground">
             AS Monogram
           </div>
-          <div className="font-mono text-[11px] text-fd-muted-foreground">
+          <div className="text-xs tabular-nums text-fd-muted-foreground">
             300:167 SVG · v4.0.0
           </div>
         </div>
@@ -52,7 +52,7 @@ export function BrandSnapshot() {
             title={`Dark background ${dark.background}`}
           />
         </div>
-        <div className="font-mono text-[11px] text-fd-muted-foreground">
+        <div className="text-xs tabular-nums text-fd-muted-foreground">
           ~80/20 Blue &amp; Gold · 5 families
         </div>
       </div>

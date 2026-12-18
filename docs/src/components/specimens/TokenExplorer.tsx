@@ -122,8 +122,8 @@ export function TokenExplorer() {
         onChange={setCategory}
       />
 
-      <div className="font-mono text-xs tabular-nums text-fd-muted-foreground">
-        Showing {filtered.length} of {allTokens.length} canonical tokens (click any value to copy)
+      <div className="text-xs tabular-nums text-fd-muted-foreground">
+        Showing {filtered.length} of {allTokens.length} canonical tokens — click any value to copy.
       </div>
 
       {filtered.length === 0 ? (
@@ -147,7 +147,7 @@ export function TokenExplorer() {
         <div className="overflow-x-auto rounded-xl border border-fd-border">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-fd-border bg-fd-muted/60 font-mono text-fd-muted-foreground">
+              <tr className="border-b border-fd-border bg-fd-muted/60 text-fd-muted-foreground">
                 <th className="px-3 py-2.5 font-medium">Token</th>
                 <th className="px-3 py-2.5 font-medium">CSS Variable</th>
                 <th className="px-3 py-2.5 font-medium">Light</th>

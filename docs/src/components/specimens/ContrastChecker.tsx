@@ -80,7 +80,7 @@ export function ContrastChecker() {
 
         <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
           <label className="space-y-1 text-xs text-fd-muted-foreground">
-            <span className="font-mono">Foreground</span>
+            <span className="font-medium text-fd-foreground">Foreground</span>
             <select
               value={fgId}
               onChange={(e) => setFgId(e.target.value)}
@@ -104,7 +104,7 @@ export function ContrastChecker() {
           </button>
 
           <label className="space-y-1 text-xs text-fd-muted-foreground">
-            <span className="font-mono">Background</span>
+            <span className="font-medium text-fd-foreground">Background</span>
             <select
               value={bgId}
               onChange={(e) => setBgId(e.target.value)}
@@ -145,7 +145,7 @@ export function ContrastChecker() {
         <div className="overflow-x-auto rounded-lg border border-fd-border">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-fd-border bg-fd-muted font-mono text-fd-muted-foreground">
+              <tr className="border-b border-fd-border bg-fd-muted text-fd-muted-foreground">
                 <th className="px-3 py-2 font-medium">Context</th>
                 <th className="px-3 py-2 font-medium">Foreground</th>
                 <th className="px-3 py-2 font-medium">Background</th>
@@ -176,7 +176,7 @@ export function ContrastChecker() {
                     />
                     {p.bgName}
                   </td>
-                  <td className="whitespace-nowrap px-3 py-2 font-mono tabular-nums text-fd-foreground">
+                  <td className="whitespace-nowrap px-3 py-2 font-medium tabular-nums text-fd-foreground">
                     {p.ratio.toFixed(2)}:1
                   </td>
                   <td className="whitespace-nowrap px-3 py-2">

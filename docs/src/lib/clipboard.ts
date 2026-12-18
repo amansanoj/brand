@@ -30,13 +30,16 @@ function showToast(message: string, isError = false): void {
 export async function copyToClipboard(
   value: string,
   triggerEl?: HTMLElement | null,
+  options: { silent?: boolean } = {},
 ): Promise<boolean> {
   try {
     if (!navigator.clipboard?.writeText) {
       throw new Error("Clipboard API unavailable");
     }
     await navigator.clipboard.writeText(value);
-    showToast(`Copied ${value}`, false);
+    if (!options.silent) {
+      showToast(`Copied ${value}`, false);
+    }
     if (triggerEl) {
       triggerEl.classList.remove("is-error");
       triggerEl.classList.add("is-copied");

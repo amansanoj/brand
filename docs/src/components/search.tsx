@@ -18,11 +18,11 @@ export default function DefaultSearchDialog(props: SharedProps) {
 
   return (
     <SearchDialog {...search} {...props}>
-      <SearchDialogOverlay />
+      <SearchDialogOverlay className="bg-black/45 backdrop-blur-none" />
       <SearchDialogContent>
         <SearchDialogHeader>
           <SearchDialogIcon />
-          <SearchDialogInput />
+          <SearchDialogInput placeholder="Search tokens, components, rules…" />
           <SearchDialogClose />
         </SearchDialogHeader>
         <SearchDialogList />
