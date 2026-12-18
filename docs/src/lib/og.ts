@@ -10,7 +10,6 @@ export const OG_HEIGHT = 630;
 export interface OgImageOptions {
   title: string;
   section: string;
-  sectionKey?: string;
 }
 
 const FONT_DIR = path.resolve(process.cwd(), "node_modules");
@@ -64,57 +63,15 @@ function loadLogoPaths(): string[] {
 }
 
 function pickTitleSize(title: string): number {
-  if (title.length <= 12) return 86;
+  if (title.length <= 12) return 88;
   if (title.length <= 20) return 72;
   if (title.length <= 28) return 60;
   return 52;
 }
 
-const SECTION_ORDER = [
-  "home",
-  "getting-started",
-  "integrations",
-  "foundations",
-  "identity",
-  "patterns",
-  "guidelines",
-  "engineering",
-  "agents",
-  "reference",
-];
-
-/**
- * Deterministic 5-block geometric composition using only canonical brand tokens
- * (~80% Primary blue tonal field, ~20% Secondary gold focal block).
- */
-function pickGeometricPalette(sectionKey: string): [string, string, string, string, string] {
-  const p900 = tokens.color.hex.light.primary["900"]; // #101623
-  const pBase = tokens.color.hex.light.base.primary; // #263450
-  const p700 = tokens.color.hex.light.primary["700"]; // #314368
-  const pDark = tokens.color.hex.dark.base.primary; // #afbdd9
-  const gold = tokens.color.hex.dark.base.secondary; // #f0a133
-
-  const compositions: [string, string, string, string, string][] = [
-    [pBase, p900, p700, pDark, gold], // home
-    [p700, p900, pDark, pBase, gold], // getting-started
-    [p900, p700, gold, pBase, pDark], // integrations
-    [p700, gold, pBase, p900, pDark], // foundations
-    [pDark, pBase, p900, p700, gold], // identity
-    [pBase, p700, pDark, gold, p900], // patterns
-    [pBase, pDark, p900, gold, p700], // guidelines
-    [p900, pBase, gold, p700, pDark], // engineering
-    [pBase, p700, p900, gold, pDark], // agents
-    [p900, pBase, p700, gold, pDark], // reference
-  ];
-
-  const idx = SECTION_ORDER.indexOf(sectionKey);
-  return compositions[idx === -1 ? 0 : idx % compositions.length]!;
-}
-
 export async function renderOgPng({
   title,
   section,
-  sectionKey = "home",
 }: OgImageOptions): Promise<Buffer> {
   const fonts = loadFonts();
   const logoPaths = loadLogoPaths();
@@ -122,12 +79,18 @@ export async function renderOgPng({
   const bg = tokens.color.hex.dark.base.background; // #050505
   const fg = tokens.color.hex.dark.base.text; // #e6e6e6
   const muted = tokens.color.hex.dark.text["300"]; // #b3b3b3
-  const logoColor = tokens.color.hex.dark.base.primary; // #afbdd9
+  const p900 = tokens.color.hex.light.primary["900"]; // #101623
+  const pBase = tokens.color.hex.light.base.primary; // #263450
+  const p700 = tokens.color.hex.light.primary["700"]; // #314368
+  const pDark = tokens.color.hex.dark.base.primary; // #afbdd9
+  const gold = tokens.color.hex.dark.base.secondary; // #f0a133
 
-  const [c0, c1, c2, c3, c4] = pickGeometricPalette(sectionKey);
   const titleSize = pickTitleSize(title);
 
-  // Concept A: Monolith Cover — 1200x630 publication cover with flat geometric right field
+  // One canonical geometric publication cover across every page (1200 x 630)
+  // Left editorial column: 768px | Right geometric field: 432px
+  // Right vertical rhythm: 270px / 180px / 180px (= 630px)
+  // Right horizontal splits: 432 | 216 + 216 | 270 + 162 (= 432px)
   const tree = {
     type: "div",
     props: {
@@ -139,7 +102,7 @@ export async function renderOgPng({
         fontFamily: "Geist",
       },
       children: [
-        // Left editorial zone (64%)
+        // Left editorial column
         {
           type: "div",
           props: {
@@ -153,26 +116,54 @@ export async function renderOgPng({
               boxSizing: "border-box",
             },
             children: [
+              // Identical upper-left brand lockup: AS @amansanoj/brand
               {
-                type: "svg",
+                type: "div",
                 props: {
-                  viewBox: "0 0 300 167",
-                  width: 60,
-                  height: 33,
-                  fill: logoColor,
-                  children: logoPaths.map((d) => ({
-                    type: "path",
-                    props: { d },
-                  })),
+                  style: {
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "16px",
+                  },
+                  children: [
+                    {
+                      type: "svg",
+                      props: {
+                        viewBox: "0 0 300 167",
+                        width: 68,
+                        height: 38,
+                        fill: pDark,
+                        children: logoPaths.map((d) => ({
+                          type: "path",
+                          props: { d },
+                        })),
+                      },
+                    },
+                    {
+                      type: "span",
+                      props: {
+                        style: {
+                          fontFamily: "Geist",
+                          fontSize: "24px",
+                          fontWeight: 500,
+                          color: fg,
+                          letterSpacing: "-0.02em",
+                        },
+                        children: "@amansanoj/brand",
+                      },
+                    },
+                  ],
                 },
               },
+
+              // Cohesive typographic lockup: supporting label + main title
               {
                 type: "div",
                 props: {
                   style: {
                     display: "flex",
                     flexDirection: "column",
-                    gap: "16px",
+                    gap: "10px",
                   },
                   children: [
                     {
@@ -208,7 +199,8 @@ export async function renderOgPng({
             ],
           },
         },
-        // Right flat architectural field (36%)
+
+        // Identical right geometric composition across all pages
         {
           type: "div",
           props: {
@@ -222,24 +214,24 @@ export async function renderOgPng({
               {
                 type: "div",
                 props: {
-                  style: { width: "432px", height: "252px", backgroundColor: c0 },
+                  style: { width: "432px", height: "270px", backgroundColor: pBase },
                 },
               },
               {
                 type: "div",
                 props: {
-                  style: { display: "flex", width: "432px", height: "189px" },
+                  style: { display: "flex", width: "432px", height: "180px" },
                   children: [
                     {
                       type: "div",
                       props: {
-                        style: { width: "216px", height: "189px", backgroundColor: c1 },
+                        style: { width: "216px", height: "180px", backgroundColor: p900 },
                       },
                     },
                     {
                       type: "div",
                       props: {
-                        style: { width: "216px", height: "189px", backgroundColor: c2 },
+                        style: { width: "216px", height: "180px", backgroundColor: p700 },
                       },
                     },
                   ],
@@ -248,18 +240,18 @@ export async function renderOgPng({
               {
                 type: "div",
                 props: {
-                  style: { display: "flex", width: "432px", height: "189px" },
+                  style: { display: "flex", width: "432px", height: "180px" },
                   children: [
                     {
                       type: "div",
                       props: {
-                        style: { width: "270px", height: "189px", backgroundColor: c3 },
+                        style: { width: "270px", height: "180px", backgroundColor: pDark },
                       },
                     },
                     {
                       type: "div",
                       props: {
-                        style: { width: "162px", height: "189px", backgroundColor: c4 },
+                        style: { width: "162px", height: "180px", backgroundColor: gold },
                       },
                     },
                   ],

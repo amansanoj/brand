@@ -7,7 +7,6 @@ export const prerender = true;
 type OgProps = {
   title: string;
   section: string;
-  sectionKey: string;
 };
 
 const SECTION_LABELS: Record<string, string> = {
@@ -22,16 +21,12 @@ const SECTION_LABELS: Record<string, string> = {
   reference: "Reference",
 };
 
-function sectionFor(slugs: string[]): { label: string; key: string } {
-  if (slugs.length === 0) {
-    return { label: "Brand guidelines", key: "home" };
-  }
+function sectionLabelFor(slugs: string[]): string {
+  if (slugs.length === 0) return "Design system";
   const key = slugs[0]!;
-  if (key in SECTION_LABELS) {
-    return { label: SECTION_LABELS[key]!, key };
-  }
+  if (key in SECTION_LABELS) return SECTION_LABELS[key]!;
   const found = DOC_SECTIONS.find((s) => s.slug === key);
-  return { label: found ? found.title : "Brand guidelines", key };
+  return found ? found.title : "Design system";
 }
 
 export const getStaticPaths = (() => {
@@ -40,21 +35,18 @@ export const getStaticPaths = (() => {
       params: { slug: "default" },
       props: {
         title: "Aman Sanoj",
-        section: "Brand guidelines",
-        sectionKey: "home",
+        section: "Design system",
       },
     },
   ];
 
   for (const page of source.getPages()) {
     if (page.slugs.length === 0) continue; // homepage uses /og/default.png
-    const { label, key } = sectionFor(page.slugs);
     paths.push({
       params: { slug: page.slugs.join("/") },
       props: {
         title: page.data.title,
-        section: label,
-        sectionKey: key,
+        section: sectionLabelFor(page.slugs),
       },
     });
   }

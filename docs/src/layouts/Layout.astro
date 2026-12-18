@@ -12,16 +12,15 @@ interface Props {
 
 const {
   title,
-  description = "Design foundations, identity, and implementation standards for Aman Sanoj's digital products.",
+  description = "Design foundations, visual identity and interface standards.",
   canonicalPath = "/brand/",
   ogImagePath = "/brand/og/default.png",
-  ogImageAlt = title === "Overview" || title === "@amansanoj/brand" ? "Aman Sanoj Brand guidelines" : `${title}, Aman Sanoj`,
+  ogImageAlt,
 } = Astro.props;
 
-const fullTitle =
-  title === "Overview" || title === "@amansanoj/brand"
-    ? "Aman Sanoj Brand guidelines"
-    : `${title} · Aman Sanoj`;
+const isHome = title === "Overview" || title === "@amansanoj/brand";
+const resolvedAlt = ogImageAlt ?? (isHome ? "Aman Sanoj Brand" : `${title}, Aman Sanoj Brand`);
+const fullTitle = isHome ? "Aman Sanoj Brand" : title;
 const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
 const ogImage = new URL(ogImagePath, Astro.site).toString();
 ---
@@ -56,12 +55,12 @@ const ogImage = new URL(ogImagePath, Astro.site).toString();
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:image:alt" content={resolvedAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <meta name="twitter:image:alt" content={resolvedAlt} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="/brand/globals.css" />
