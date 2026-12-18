@@ -145,7 +145,7 @@ export async function renderOgPng({
                       props: {
                         style: {
                           fontFamily: "Geist",
-                          fontSize: "24px",
+                          fontSize: "32px",
                           fontWeight: 500,
                           color: fg,
                           letterSpacing: "-0.02em",
@@ -172,10 +172,10 @@ export async function renderOgPng({
                       props: {
                         style: {
                           fontFamily: "Geist",
-                          fontSize: "24px",
-                          fontWeight: 400,
+                          fontSize: "34px",
+                          fontWeight: 500,
                           color: muted,
-                          letterSpacing: "-0.01em",
+                          letterSpacing: "-0.015em",
                         },
                         children: section,
                       },
