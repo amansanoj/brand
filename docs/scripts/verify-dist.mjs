@@ -182,6 +182,7 @@ const requiredFiles = [
       ? ["index.html", "llms.mdx/index.md", "og/default.png"]
       : [`${slug}/index.html`, `llms.mdx/${slug}.md`, `og/${slug}.png`],
   ),
+  "404.html",
   // Legacy redirects
   "foundations/layout/index.html",
   "foundations/elevation-motion/index.html",
@@ -357,11 +358,14 @@ for (const slug of mdxSlugs) {
     if (title !== "Overview | Aman Sanoj Brand") {
       throw new Error(`Unexpected homepage <title>: ${title}`);
     }
-    if (ogTitle !== "Aman Sanoj Design System") {
+    if (ogTitle !== "Overview") {
       throw new Error(`Unexpected homepage og:title: ${ogTitle}`);
     }
-    if (twTitle !== "Aman Sanoj Design System") {
+    if (twTitle !== "Overview") {
       throw new Error(`Unexpected homepage twitter:title: ${twTitle}`);
+    }
+    if (ogImageAlt !== "Design system, @amansanoj/brand" || twImageAlt !== ogImageAlt) {
+      throw new Error("Homepage image alt must describe the Design system artwork");
     }
     if (ogSite !== "@amansanoj/brand") {
       throw new Error(`Unexpected homepage og:site_name: ${ogSite}`);
@@ -371,6 +375,27 @@ for (const slug of mdxSlugs) {
       throw new Error(`Unexpected homepage description: ${desc}`);
     }
   }
+}
+
+// An error document is a recovery surface, not an indexable docs page.
+const notFound = readFileSync(join(distDir, "404.html"), "utf8");
+if (getMeta(notFound, "name", "robots") !== "noindex, follow") {
+  throw new Error("404.html missing noindex, follow");
+}
+if (getLink(notFound, "canonical") || getMeta(notFound, "property", "og:title") ||
+    getMeta(notFound, "name", "twitter:card") || getLink(notFound, "alternate", "text/markdown")) {
+  throw new Error("404.html must not advertise indexable documentation metadata");
+}
+if (!notFound.includes("Page not found") || !notFound.includes("Back to Overview") ||
+    !notFound.includes("Search documentation") || !notFound.includes('href="/"') ||
+    !notFound.includes('href="/globals.css"')) {
+  throw new Error("404.html missing branded recovery controls or styling");
+}
+if (/\/404(?:\.html|\/)?<\/loc>/.test(sitemapXml) ||
+    /"(?:https:\/\/brand\.amansanoj\.com)?\/404(?:\.html|\/)?"/.test(searchRaw) ||
+    /https:\/\/brand\.amansanoj\.com\/404(?:\.html|\/)?(?:\s|\)|$)/.test(llmsFull) ||
+    existsSync(join(distDir, "og/404.png")) || existsSync(join(distDir, "llms.mdx/404.md"))) {
+  throw new Error("404 leaked into indexable documentation artifacts");
 }
 
 for (const redirectRel of [

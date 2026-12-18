@@ -1,0 +1,13 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { NotFound } from "@/components/not-found";
+import { source } from "@/lib/source";
+
+export const prerender = true;
+
+const tree = await source.serializePageTree(source.getPageTree());
+---
+
+<Layout notFound>
+  <NotFound client:load pathname={Astro.url.pathname} params={Astro.params} tree={tree} />
+</Layout>

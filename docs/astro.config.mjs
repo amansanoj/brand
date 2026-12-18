@@ -105,6 +105,7 @@ export default defineConfig({
       components: "./src/components/mdx.tsx",
     }),
     sitemap({
+      filter: (url) => !/^\/404(?:\.html|\/)?$/.test(new URL(url).pathname),
       serialize: serializeSitemap,
     }),
   ],

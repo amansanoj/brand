@@ -9,13 +9,8 @@ export const SITE_AUTHOR = "Aman Sanoj";
 export const SITE_DESCRIPTION =
   "Design tokens, visual identity, interface patterns and engineering standards for Aman Sanoj's digital products.";
 
-/**
- * Explicit, centralized metadata and OG artwork configuration for the
- * documentation homepage (which represents the whole design system externally
- * while remaining the "Overview" page inside the documentation hierarchy).
- */
+/** Homepage artwork represents the entire system, not the page title. */
 export const HOME_METADATA = {
-  socialTitle: "Aman Sanoj Design System",
   ogImageTitle: "Design system",
   ogImageSubtitle: undefined as string | undefined,
 } as const;
@@ -73,9 +68,9 @@ export function buildPageSeo(input: PageSeoInput): PageSeo {
   const ogImageUrl = new URL(ogImagePath, SITE_ORIGIN).toString();
   const description = input.description?.trim() || SITE_DESCRIPTION;
   const searchTitle = `${input.title} | ${SITE_BRAND}`;
-  const socialTitle = isHome ? HOME_METADATA.socialTitle : input.title;
+  const socialTitle = input.title;
   const ogImageAlt = isHome
-    ? HOME_METADATA.socialTitle
+    ? `${HOME_METADATA.ogImageTitle}, ${SITE_NAME}`
     : `${input.title}, ${SITE_BRAND}`;
   const markdownUrl = input.markdownPath
     ? new URL(input.markdownPath, SITE_ORIGIN).toString()

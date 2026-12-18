@@ -8,26 +8,28 @@ import {
 } from "@/lib/seo";
 import "@/styles/global.css";
 
-interface Props {
-  seo: PageSeo;
-}
+type Props = { seo: PageSeo; notFound?: never } | { notFound: true; seo?: never };
 
 const { seo } = Astro.props;
-const jsonLd = JSON.stringify(seo.structuredData).replace(/</g, "\\u003c");
+const jsonLd = seo ? JSON.stringify(seo.structuredData).replace(/</g, "\\u003c") : undefined;
 ---
 
 <html lang="en" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{seo.searchTitle}</title>
-    <meta name="description" content={seo.description} />
-    <meta name="author" content={seo.author} />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={seo.canonicalUrl} />
-    <link rel="alternate" type="text/plain" title="LLMs Index" href={LLMS_INDEX_URL} />
-    {seo.markdownUrl && (
-      <link rel="alternate" type="text/markdown" title={`${seo.socialTitle} (Markdown)`} href={seo.markdownUrl} />
+    <title>{seo?.searchTitle ?? "Page not found | Aman Sanoj Brand"}</title>
+    <meta name="robots" content={seo ? "index, follow" : "noindex, follow"} />
+    {seo && (
+      <>
+        <meta name="description" content={seo.description} />
+        <meta name="author" content={seo.author} />
+        <link rel="canonical" href={seo.canonicalUrl} />
+        <link rel="alternate" type="text/plain" title="LLMs Index" href={LLMS_INDEX_URL} />
+        {seo.markdownUrl && (
+          <link rel="alternate" type="text/markdown" title={`${seo.socialTitle} (Markdown)`} href={seo.markdownUrl} />
+        )}
+      </>
     )}
     <link
       rel="icon"
@@ -43,25 +45,29 @@ const jsonLd = JSON.stringify(seo.structuredData).replace(/</g, "\\u003c");
       media="(prefers-color-scheme: dark)"
       data-brand-favicon="dark"
     />
-    <meta property="og:type" content={seo.ogType} />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content={seo.siteName} />
-    <meta property="og:title" content={seo.socialTitle} />
-    <meta property="og:description" content={seo.description} />
-    <meta property="og:url" content={seo.canonicalUrl} />
-    <meta property="og:image" content={seo.ogImageUrl} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
-    <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
-    <meta property="og:image:alt" content={seo.ogImageAlt} />
-    {seo.section && <meta property="article:section" content={seo.section} />}
-    {seo.lastModified && <meta property="article:modified_time" content={seo.lastModified} />}
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={seo.socialTitle} />
-    <meta name="twitter:description" content={seo.description} />
-    <meta name="twitter:image" content={seo.ogImageUrl} />
-    <meta name="twitter:image:alt" content={seo.ogImageAlt} />
-    <script type="application/ld+json" set:html={jsonLd} />
+    {seo && (
+      <>
+        <meta property="og:type" content={seo.ogType} />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:site_name" content={seo.siteName} />
+        <meta property="og:title" content={seo.socialTitle} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:url" content={seo.canonicalUrl} />
+        <meta property="og:image" content={seo.ogImageUrl} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+        <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
+        <meta property="og:image:alt" content={seo.ogImageAlt} />
+        {seo.section && <meta property="article:section" content={seo.section} />}
+        {seo.lastModified && <meta property="article:modified_time" content={seo.lastModified} />}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={seo.socialTitle} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content={seo.ogImageUrl} />
+        <meta name="twitter:image:alt" content={seo.ogImageAlt} />
+        <script type="application/ld+json" set:html={jsonLd} />
+      </>
+    )}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="/globals.css" />

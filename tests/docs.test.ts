@@ -13,6 +13,7 @@ describe("Fumadocs enterprise documentation build", () => {
     expect(existsSync(distDir)).toBe(true);
     for (const rel of [
       "index.html",
+      "404.html",
       "getting-started/design-philosophy/index.html",
       "integrations/tailwind/index.html",
       "foundations/colors/index.html",
@@ -50,7 +51,7 @@ describe("Fumadocs enterprise documentation build", () => {
     expect(lightFav).toContain('viewBox="0 0 300 167"');
     expect(darkFav).toContain('viewBox="0 0 300 167"');
 
-    for (const rel of ["index.html", "foundations/colors/index.html", "reference/tokens/index.html"]) {
+    for (const rel of ["index.html", "404.html", "foundations/colors/index.html", "reference/tokens/index.html"]) {
       const html = readFileSync(join(distDir, rel), "utf8");
       expect(html).toContain('href="/assets/favicon-light.svg"');
       expect(html).toContain('href="/assets/favicon-dark.svg"');
