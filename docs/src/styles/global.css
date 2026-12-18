@@ -14,6 +14,7 @@
   --default-mono-font-family: var(--font-mono);
 }
 
+/* Native Fumadocs semantic theme mapped to canonical @amansanoj/brand tokens */
 :root {
   --fd-layout-width: 1436px;
 
@@ -55,18 +56,10 @@
 }
 
 html {
-  font-family: var(--font-sans);
   scrollbar-gutter: stable;
   scroll-behavior: smooth;
 }
 
-body {
-  background-color: var(--color-fd-card);
-  color: var(--color-fd-foreground);
-  font-family: var(--font-sans);
-}
-
-/* Brand Typography Hierarchy */
 h1,
 h2,
 h3,
@@ -75,51 +68,7 @@ h3,
   letter-spacing: -0.02em;
 }
 
-code,
-pre,
-kbd,
-.font-mono {
-  font-family: var(--font-mono);
-}
-
-/* Solid opaque desktop sticky header inside #nd-page-panel */
-@media (min-width: 768px) {
-  #nd-page-panel {
-    border-radius: 1rem;
-  }
-
-  #nd-page-panel > header {
-    background-image: none !important;
-    background-color: var(--color-fd-background) !important;
-    border-bottom: 1px solid var(--color-fd-border);
-    border-top-left-radius: calc(1rem - 1px);
-    border-top-right-radius: calc(1rem - 1px);
-    pointer-events: auto !important;
-    justify-content: space-between;
-  }
-
-  #nd-page-panel > header::before {
-    display: none !important;
-  }
-}
-
-/* Restrained prose inline code without heavy pill borders */
-.prose :not(pre) > code {
-  border: none;
-  background-color: color-mix(in oklch, var(--color-fd-secondary) 70%, transparent);
-  padding: 0.14em 0.36em;
-  font-size: 0.875em;
-  font-weight: 500;
-}
-
-/* Search overlay: restrained scrim without heavy blur */
-[data-radix-dialog-overlay],
-[data-base-ui-backdrop] {
-  backdrop-filter: none !important;
-  background-color: rgb(0 0 0 / 0.45) !important;
-}
-
-/* Tailwind-style hatched measurement region for spacing & clear-space diagrams */
+/* Hatched measurement region for spacing & clear-space specimens */
 .ds-hatch {
   background-image: repeating-linear-gradient(
     315deg,
@@ -141,7 +90,7 @@ kbd,
   );
 }
 
-/* Global clipboard toast (used only when no localized inline feedback exists) */
+/* Clipboard toast (used only when no inline localized confirmation exists) */
 .ds-toast {
   position: fixed;
   bottom: max(1.25rem, env(safe-area-inset-bottom));
