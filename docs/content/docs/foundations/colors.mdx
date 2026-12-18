@@ -1,18 +1,59 @@
 ---
 title: "Colors"
-description: "Authoritative 360-value palette across Light and Dark themes in HEX, RGB, OKLCH, and CSS variables."
+description: "Semantic roles, 80/20 blue-to-gold hierarchy, light/dark behavior, formats, and the 360-value interactive palette."
 icon: "Palette"
 ---
 
-`@amansanoj/brand` defines **five independent token families** (`primary`, `secondary`, `accent`, `text`, `background`), each with a theme-aware `base` token and an explicit `50–950` shade scale. Shade scales are never inverted in dark mode, and no token family is aliased via `var()`.
+The `@amansanoj/brand` color system uses two chromatic brand colors—**Primary (blue)** and **Secondary (gold)**—supported by neutral `text` and `background` scales and an independent `accent` family.
 
-Click any swatch below to copy its value in the selected format.
+## Interactive Palette
+
+Use the controls below to switch between `HEX`, `RGB`, `OKLCH`, and `CSS var` formats, or compare Light and Dark themes side by side. Click any swatch to copy its value.
 
 <ColorPalette />
 
-## Hierarchy & Distribution (~80 / 20)
+## Token Families and Base Values
 
-- **Primary (Blue, ~80%):** Brand identity, primary buttons, links, active/selected states, hover/focus rings, and technical diagrams.
-- **Secondary (Gold, ~20%):** Deliberate supporting emphasis, highlights, complementary graphics, and gold-filled surfaces with dark foreground ink (`#1a1a1a` light / `#050505` dark).
-- **Accent:** Retained as an independent token family matching primary blue for existing consumers—never treated as a third chromatic identity.
-- **Neutral (`text` & `background`):** Body copy, metadata, borders, dividers, and surface hierarchy. Excluded from the 80/20 brand ratio.
+Every family is defined explicitly in both `tokens.json` and `globals.css` with no `var()` aliasing between families:
+
+| Family | Light Base | Dark Base | Role |
+| --- | --- | --- | --- |
+| `primary` | `#263450` | `#afbdd9` | Brand identity, primary actions, links, focus rings, active/selected states |
+| `secondary` | `#f0a133` | `#f0a133` | Deliberate supporting emphasis, highlights, complementary graphics, gold surfaces |
+| `accent` | `#263450` | `#afbdd9` | Backwards-compatible independent family matching `primary`; not a third brand hue |
+| `text` | `#1a1a1a` | `#e6e6e6` | Body copy, headings, metadata, and ink hierarchy |
+| `background` | `#fafafa` | `#050505` | Page canvas, elevated surfaces, borders, and dividers |
+
+## The ~80 / 20 Chromatic Balance
+
+When using brand color across an interface, aim for roughly an **80/20 balance of primary blue to secondary gold**. This is a visual hierarchy guideline—not a literal pixel-count quota—and excludes neutral backgrounds, borders, and body text.
+
+- **Use Primary blue for structure and action:** Primary buttons, text links, active navigation indicators, selected controls, focus outlines, and primary chart series.
+- **Reserve Secondary gold for selective emphasis:** Callout highlights, secondary action accents, key chart distinctions, and small decorative markers. Overusing gold dilutes its emphasis and introduces contrast issues on light backgrounds.
+
+## Understanding the 50–950 Shade Scales
+
+Each family includes an 11-step numeric scale from `50` (lightest) to `950` (darkest), stored identically in light and dark themes (never inverted). Unlike 12-step semantic slot systems such as Radix Colors, our `50–950` scales are lightness steps—pick shades based on the surface and contrast requirement rather than assuming fixed slot numbers:
+
+| UI Role | Light Mode Token | Dark Mode Token |
+| --- | --- | --- |
+| Page canvas | `--background` (`#fafafa`) | `--background` (`#050505`) |
+| Subtle surface / sidebar | `--background-50` (`#f2f2f2`) | `--background-950` (`#0d0d0d`) |
+| Hairline border / divider | `--background-200` (`#cccccc`) | `--background-800` (`#333333`) |
+| Primary body text | `--text` (`#1a1a1a`) | `--text` (`#e6e6e6`) |
+| Muted / metadata text | `--text-700` (`#4d4d4d`) | `--text-300` (`#b3b3b3`) |
+| Primary button | `--primary` (`#263450`) + `--primary-foreground` | `--primary` (`#afbdd9`) + `--primary-foreground` |
+| Link & focus ring | `--primary` (`#263450`) | `--primary` (`#afbdd9`) |
+| Tinted primary surface | `--primary-50` (`#eef1f7`) | `--primary-950` (`#080b11`) |
+| Gold text on canvas | `--secondary-800` (`#5f3a07`, `9.60:1` AAA) | `--secondary` (`#f0a133`, `9.56:1` AAA) |
+| Gold-filled surface | `--secondary` + `#1a1a1a` (`8.16:1` AAA) | `--secondary` + `#050505` (`9.56:1` AAA) |
+
+## Functional Status Colors
+
+`globals.css` and `tailwind.config.ts` also define four semantic status pairs (`--success`, `--warning`, `--destructive`, `--info` and their `*-foreground` counterparts) for validation, alerts, and system feedback. These are functional indicators—never treat them as decorative brand palettes, and always pair them with text or icons.
+
+## Color Formats
+
+- **OKLCH (`globals.css` default):** Perceptually uniform CSS format with exact canonical precision (`oklch(32.65% 0.053 263.43)`).
+- **HEX & RGB (`tokens.json`):** Provided explicitly for design tools, SVG exports, Canvas/WebGL, and legacy integrations without runtime conversion.
+- **CSS Variables (`--*`):** Prefer custom properties in stylesheets so light and dark themes switch automatically via `.dark`.

@@ -1,9 +1,21 @@
 ---
 title: "Token Explorer"
-description: "Search and filter all 123 canonical tokens from tokens.json across Light and Dark themes in HEX, RGB, OKLCH, and CSS."
+description: "Token naming conventions, format consumption, and searchable reference of all 123 canonical tokens."
 icon: "TableProperties"
 ---
 
-Every row below is derived directly from `@amansanoj/brand/tokens` (`tokens.json`) at build time. Click any CSS variable or value to copy it to your clipboard.
+Every token in the explorer below is generated directly from `tokens.json` at build time.
+
+## Naming & Structure
+
+`tokens.json` organizes the system into top-level namespaces:
+
+- **`color`:** Stored in three explicit representations—`color.light` / `color.dark` (OKLCH), `color.hex.light` / `color.hex.dark`, and `color.rgb.light` / `color.rgb.dark`. Each contains `base` and the five independent families (`text`, `background`, `primary`, `secondary`, `accent`) with shades `50` through `950`.
+- **`typography`:** `family` (`display`, `body`, `mono`), `size` (`xs`–`6xl`), `weight` (`regular`–`bold`), `lineHeight` (`tight`–`loose`), and `letterSpacing` (`tight`–`wider`).
+- **`spacing`, `radius`, `shadow`, `breakpoint`, `transition`, `zIndex`:** Platform-agnostic layout and motion scales.
+
+In CSS (`globals.css`), color tokens map to `--<family>` for base values and `--<family>-<step>` for numbered shades. All five color families are written explicitly without `var()` aliasing.
+
+## Searchable Canonical Reference
 
 <TokenExplorer />

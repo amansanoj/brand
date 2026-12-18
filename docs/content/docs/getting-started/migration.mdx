@@ -1,25 +1,59 @@
 ---
 title: "Migration (v3 to v4)"
-description: "Upgrade from v3 to v4.0.0: retired burgundy/rose accent removal, blue/gold hierarchy, and contrast guidance."
+description: "Concrete before/after examples and verification checklist for upgrading from v3 to @amansanoj/brand@4.0.0."
 icon: "ArrowRightLeft"
 ---
 
-Version `4.0.0` simplifies the visual identity to two independent brand colors—**Primary (blue)** and **Secondary (gold)**—while preserving every existing token family name and public package export.
+Version `4.0.0` replaces the v3 three-color palette with a two-color system—**Primary (blue)** and **Secondary (gold)**—while keeping every existing token family name and public package export path intact.
 
-## What Changed in v4.0.0
+## Summary of Breaking Visual Changes
 
-1. **Retired third brand hue:** The v3 burgundy/rose accent palette has been removed from all active tokens, CSS variables, shadows, and documentation.
-2. **Independent `accent` family:** `accent` (`--accent`, `--accent-50` through `--accent-950`) remains an explicit, independent token family matching the primary blue scale so existing consumers keep working without introducing a third brand color.
-3. **No `var()` aliasing:** Every token family (`text`, `background`, `primary`, `secondary`, `accent`) stores literal values independently in both `tokens.json` and `globals.css`.
-4. **Shade scales preserved:** Dark mode does not invert `50–950` shade scales; `50` remains lightest and `950` remains darkest in both themes.
-5. **AAA contrast via shade selection:** Secondary gold (`#f0a133`) stays vibrant in both themes. For text on light backgrounds (`#fafafa`), use `--secondary-800` (`#5f3a07`) rather than darkening `--secondary`.
+1. **Retired third brand hue:** The v3 burgundy/rose accent palette is removed from all tokens, CSS variables, shadows, and documentation.
+2. **Accent aligned to primary blue:** `accent` (`--accent` and `--accent-50` through `--accent-950`) remains an independent token family for backwards compatibility, now storing the exact primary blue values rather than a third chromatic hue.
+3. **No `var()` aliasing or dark-mode shade inversion:** Every family (`text`, `background`, `primary`, `secondary`, `accent`) stores explicit values in `tokens.json` and `globals.css`. Numbered shades stay `50` (lightest) to `950` (darkest) in both themes.
+4. **Vibrant gold preserved:** `--secondary` remains `#f0a133` in both themes. Use `--secondary-800` (`#5f3a07`) for gold-tinted text on light backgrounds instead of darkening `--secondary`.
+
+## Before and After Examples
+
+### 1. Light-Mode Gold Text
+
+In v3, darkened amber variants were sometimes used for text on light backgrounds. In v4, use `--secondary-800` (`#5f3a07`) on `--background` (`#fafafa`) to achieve `9.60:1` WCAG 2.2 AAA contrast:
+
+```css
+/* Before (v3) — darkened amber or raw gold on light surface */
+.badge-label {
+  color: var(--secondary); /* 2.04:1 on #fafafa — fails text contrast */
+}
+
+/* After (v4.0.0) — calibrated shade from the secondary scale */
+.badge-label {
+  color: var(--secondary-800); /* #5f3a07 on #fafafa — 9.60:1 AAA */
+  background-color: var(--secondary-50); /* #fdf4e7 — 9.20:1 AAA */
+}
+```
+
+### 2. Accent & Focus Highlights
+
+Any component that relied on `--accent` expecting a warm burgundy/rose highlight now renders primary blue (`#263450` light / `#afbdd9` dark). If you need warm emphasis, switch that element explicitly to `--secondary` (surface/graphic) or `--secondary-800` (light-mode text):
+
+```tsx
+/* Before (v3) — expected rose/burgundy on --accent */
+<span className="text-accent">Featured</span>
+
+/* After (v4.0.0) — use secondary gold on dark or secondary-800 on light */
+<span className="text-secondary-800 dark:text-secondary">Featured</span>
+```
+
+### 3. Shadows
+
+`shadow.primary` and `shadow.accent` in `tokens.json` now use primary blue (`0 4px 20px rgba(38,52,80,0.25)`) instead of the retired accent color.
 
 ## Upgrade Checklist
 
-| Area | v3 Behavior | v4.0.0 Action |
+| Check | Command / Action | Expected Result |
 | --- | --- | --- |
-| Accent tokens | Retired burgundy / rose palette | Expect primary blue values on `--accent` and `--accent-*` |
-| Color balance | 60 / 30 / 10 three-color split | Adopt ~80 / 20 Primary blue to Secondary gold balance |
-| Light-mode gold text | Darkened amber | Use `--secondary-800` (`#5f3a07`) on `#fafafa` for `8.72:1` AAA |
-| Shadow tokens | Used retired accent hue | `shadow.primary` and `shadow.accent` now use primary blue |
-| Package imports | `@amansanoj/brand/*` | Unchanged — all v3 export paths remain valid |
+| Update package | `npm install @amansanoj/brand@^4.0.0` | `package.json` resolves `4.0.0` |
+| Audit `--accent` usage | Search codebase for `--accent`, `bg-accent`, `text-accent` | Intentional blue emphasis (or switched to `secondary`) |
+| Audit gold text on light | Search for `text-secondary` without `dark:` | Replaced with `text-secondary-800 dark:text-secondary` |
+| Verify dark mode class | Confirm `.dark` is toggled on `<html>` | Dark tokens (`#050505` / `#afbdd9` / `#f0a133`) apply cleanly |
+| Check contrast | Review custom pairings in [Contrast Checker](/brand/resources/accessibility) | Normal text meets `>= 7.0:1` AAA (`>= 4.5:1` minimum AA) |

@@ -1,11 +1,34 @@
 ---
 title: "Component Specimens"
-description: "Illustrative UI patterns demonstrating brand tokens across buttons, form controls, focus states, and semantic status indicators."
+description: "Illustrative UI patterns demonstrating @amansanoj/brand tokens across buttons, form controls, and semantic status indicators."
 icon: "Component"
 ---
 
-<Callout type="warn" title="Illustrative Specimens Only">
-  `@amansanoj/brand` exports CSS variables, Tailwind presets, JSON/TS tokens, and static assets—not UI components. The specimens below demonstrate how to apply canonical tokens in product interfaces.
+<Callout type="warn" title="Illustrative patterns, not exported React components">
+  `@amansanoj/brand` distributes CSS variables, Tailwind configuration, JSON/TypeScript tokens, and SVG artwork. The examples below are **illustrative UI patterns** showing how to style standard HTML controls using those tokens.
 </Callout>
 
+## Live Patterns
+
 <ComponentSpecimens />
+
+## Pattern Specifications
+
+### Buttons
+
+- **Purpose:** Trigger primary and secondary user actions.
+- **Variants:**
+  - *Primary:* `--primary` background with `--primary-foreground` text (`11.91:1` light, `10.78:1` dark). Reserve for the main action in a view.
+  - *Secondary Gold:* `--secondary` (`#f0a133`) background paired with dark `#1a1a1a` text (`8.16:1` AAA in light mode) or `#050505` (`9.56:1` AAA in dark mode). Never use white `#fafafa` text on `#f0a133`.
+  - *Outline:* `--background` surface with `1px` `--border` and `--text` ink for secondary or cancel actions.
+- **States:** Include hover opacity/border shifts, active press feedback, a `2px` `:focus-visible` outline (`--ring`), and `cursor-not-allowed` + reduced opacity on `disabled` controls.
+
+### Form Controls
+
+- **Purpose:** Collect structured user input across text fields, selects, and checkboxes.
+- **Accessibility:** Pair every input with a programmatic `<label>`, keep `--border` visible against `--background`, and ensure `:focus-visible` outlines (`--ring`) are never suppressed with `outline: none` without a visible replacement.
+
+### Semantic Status Indicators
+
+- **Purpose:** Communicate validation, warnings, errors, and informational states (`--success`, `--warning`, `--destructive`, `--info`).
+- **Accessibility:** Always pair background color with explicit text labels or icons so status is never conveyed by color alone.

@@ -1,9 +1,40 @@
 ---
 title: "Spacing, Radius & Surfaces"
-description: "Canonical spacing scale, border radii, responsive breakpoints, and z-index layering tokens."
+description: "Canonical spacing scale, border radii, surface hierarchy, breakpoints, and z-index layering."
 icon: "LayoutGrid"
 ---
 
-All layout dimensions below are generated directly from `tokens.json` at build time. Click any radius card to copy its CSS value.
+Consistent spatial rhythm and surface hierarchy keep interfaces calm and predictable without relying on heavy borders or decorative containers.
+
+## Canonical Tokens & Visualizations
+
+All values below are generated from `tokens.json`. Click any radius card to copy its CSS value.
 
 <LayoutSpecimens />
+
+## Practical Layout Recommendations
+
+The following patterns illustrate how to combine canonical `spacing` and `radius` tokens in real interfaces (these are usage recommendations, not separate exported tokens):
+
+| Context | Recommended Tokens | Guidance |
+| --- | --- | --- |
+| Page horizontal padding | `spacing.4` (`1rem`) mobile, `spacing.6`–`spacing.8` (`1.5rem`–`2rem`) desktop | Prevents edge crowding on `320px–430px` viewports |
+| Section vertical rhythm | `spacing.10`–`spacing.16` (`2.5rem`–`4rem`) | Separates major content blocks cleanly without extra divider lines |
+| Card / panel padding | `spacing.4`–`spacing.6` (`1rem`–`1.5rem`) | Matches `radius.lg` (`0.75rem`) or `radius.xl` (`1rem`) outer corners |
+| Form field vertical gap | `spacing.4` (`1rem`) | Gives labels, inputs, and helper text clear visual grouping |
+| Inline button / icon gap | `spacing.2` (`0.5rem`) | Keeps icon-label pairs visually connected |
+| Interactive controls | `radius.md` (`0.5rem`) | Canonical `--radius` value shared by buttons, inputs, and selects |
+| Status pills & tags | `radius.sm` (`0.25rem`) or `radius.full` | Use `sm` for compact code/status badges; `full` for avatars/pills |
+
+## Surface Hierarchy
+
+Establish depth primarily through subtle background steps rather than stacking shadows:
+
+- **Base canvas (`--background`):** `#fafafa` in light mode, `#050505` in dark mode.
+- **Secondary surface (`--muted` / `--background-50` light, `--background-950` dark):** Sidebars, table headers, and inset panels.
+- **Hairline boundaries (`--border`):** `1px` borders using `--background-200` (light) or `--background-800` (dark).
+
+## Breakpoints and Layering
+
+- **Mobile-first breakpoints (`breakpoint.*`):** `sm` (`640px`), `md` (`768px`), `lg` (`1024px`), `xl` (`1280px`), and `2xl` (`1536px`). Ensure every layout fits `320px` viewports without horizontal page overflow.
+- **Strict z-index tiers (`zIndex.*`):** Keep base content at `0`, raised sticky headers at `10`, drawers/backdrops at `100`, modal dialogs at `200`, and transient toasts at `300`. Never invent arbitrary `z-[9999]` values.

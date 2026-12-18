@@ -1,23 +1,23 @@
 import { useState } from "react";
 import { tokens } from "@/lib/tokens";
 
-type FontKey = "display" | "sans" | "mono";
+type FontKey = "display" | "body" | "mono";
 
 const FONT_META: Record<FontKey, { label: string; stack: string; role: string }> = {
   display: {
     label: "Instrument Sans",
     stack: tokens.typography.family.display,
-    role: "Headings & editorial display",
+    role: "Headings & display hierarchy (--font-display)",
   },
-  sans: {
+  body: {
     label: "Geist",
-    stack: tokens.typography.family.sans,
-    role: "Body copy & interface controls",
+    stack: tokens.typography.family.body,
+    role: "Body copy & interface controls (--font-body)",
   },
   mono: {
     label: "Geist Mono",
     stack: tokens.typography.family.mono,
-    role: "Code, CSS variables & tabular values",
+    role: "Code, CSS variables & tabular values (--font-mono)",
   },
 };
 

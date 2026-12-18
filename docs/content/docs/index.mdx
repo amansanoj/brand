@@ -1,43 +1,78 @@
 ---
 title: "Overview"
-description: "Shared design foundations for Aman Sanoj's digital products."
+description: "Design tokens, stylesheets, Tailwind presets, and monogram assets for Aman Sanoj's digital products."
 icon: "BookOpen"
 ---
 
-This design system establishes a unified visual language across Aman Sanoj's websites, documentation, and applications. Version 4.0 consolidates the brand around two chromatic pillars—primary blue and secondary gold—paired with Instrument Sans, Geist, and Geist Mono.
+`@amansanoj/brand` is the canonical foundation for Aman Sanoj's websites, documentation, and web applications. It distributes color, typography, spacing, radius, elevation, motion, and logo assets as a lightweight, framework-independent npm package.
 
-## Core Principles
+## Who Should Use This
 
-- **Two brand colors (~80/20 balance):** Primary blue anchors actions, links, focus indicators, and structural hierarchy. Secondary gold provides deliberate supporting emphasis without competing for visual attention.
-- **Five independent token families:** Text, background, primary, secondary, and accent each store explicit light and dark values across HEX, RGB, and OKLCH formats, with no cross-family `var()` aliasing.
-- **Accessibility through shade selection:** Normal text targets WCAG 2.2 AAA (7:1) by pairing surfaces with calibrated `50–950` shades rather than darkening the vibrant gold base.
-- **Framework-independent distribution:** The npm package ships only design tokens, CSS custom properties, Tailwind presets, and static brand assets.
+- **Application developers** integrating CSS custom properties, Tailwind CSS themes, or typed JSON/TypeScript tokens into React, Astro, Next.js, or plain HTML projects.
+- **Designers and reviewers** verifying color pairings, WCAG 2.2 contrast ratios, type hierarchy, and AS monogram usage across light and dark interfaces.
 
-<Callout type="info" title="Package exports vs. documentation specimens">
-  The published package provides tokens, stylesheets, Tailwind configuration, and monogram artwork. Interactive UI patterns in [Component Specimens](/brand/resources/components) illustrate how to apply those tokens and are not exported as a component library.
+## What the Package Ships
+
+The published npm package contains seven files with zero runtime dependencies:
+
+| Artifact | Export Path | Purpose |
+| --- | --- | --- |
+| Stylesheet | `@amansanoj/brand/globals.css` | `:root` and `.dark` OKLCH variables, font families, radius, and status colors |
+| Tailwind preset | `@amansanoj/brand/tailwind` | Tailwind CSS `Config` object referencing the CSS variables |
+| Canonical JSON | `@amansanoj/brand/tokens` | Authoritative HEX, RGB, OKLCH, typography, spacing, radius, shadow, and motion values |
+| TypeScript entry | `@amansanoj/brand` | Named exports for `tokens`, `tailwindConfig`, and `globalsCss` |
+| Monogram SVG | `@amansanoj/brand/assets/logo.svg` | Official AS monogram artwork (`300:167` viewBox) |
+
+<Callout type="info" title="Tokens and assets vs. UI components">
+  `@amansanoj/brand` exports **design tokens, CSS variables, Tailwind configuration, and static assets**—not a React component library. Interactive examples in [Component Specimens](/brand/resources/components) demonstrate how to style standard HTML controls using the exported tokens.
 </Callout>
 
-## Explore the System
+## Quick Start
+
+Install the package, import the global stylesheet once, and toggle `.dark` on `<html>` for dark mode:
+
+```css
+/* app.css — place @import before any non-@import CSS rules */
+@import "@amansanoj/brand/globals.css";
+
+body {
+  background-color: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+a {
+  color: var(--primary);
+}
+```
+
+## How the System Is Organized
+
+- **Brand color model:** Primary blue (`#263450` light / `#afbdd9` dark) carries primary actions, links, and active states (~80% visual emphasis), paired with secondary gold (`#f0a133`, ~20% emphasis). All five token families (`text`, `background`, `primary`, `secondary`, `accent`) are defined independently.
+- **Typography:** Instrument Sans (`--font-display`) for headings, Geist (`--font-body`) for interface copy, and Geist Mono (`--font-mono`) for code and tabular data.
+- **Accessibility:** Text pairings target WCAG 2.2 AAA (7.0:1 normal text) through calibrated `50–950` shade selection rather than darkening the gold base.
+
+## Where to Go Next
 
 <Cards>
   <Card
     title="Installation & Integration"
     href="/brand/getting-started/installation"
-    description="Install the package with npm, Bun, pnpm, or Yarn and configure CSS variables or Tailwind CSS."
+    description="Set up Plain CSS, React + Vite, Tailwind CSS v4/v3, TypeScript, dark mode, and SVG assets."
   />
   <Card
-    title="Color System"
+    title="Colors"
     href="/brand/foundations/colors"
-    description="Inspect all 360 light and dark values across HEX, RGB, and OKLCH with one-click copying."
+    description="Semantic roles, 80/20 hierarchy, UI usage examples, and the interactive 360-value palette."
   />
   <Card
-    title="Typography"
-    href="/brand/foundations/typography"
-    description="Explore Instrument Sans display headings, Geist interface copy, and Geist Mono technical scales."
+    title="Accessibility & Contrast"
+    href="/brand/resources/accessibility"
+    description="WCAG 2.2 contrast ratios, keyboard focus, touch targets, semantic HTML, and reduced motion."
   />
   <Card
-    title="Token Explorer"
-    href="/brand/resources/tokens"
-    description="Search and filter all 123 canonical tokens across color, spacing, radius, elevation, and motion."
+    title="Migration (v3 to v4)"
+    href="/brand/getting-started/migration"
+    description="Before/after examples and verification steps for upgrading from v3."
   />
 </Cards>

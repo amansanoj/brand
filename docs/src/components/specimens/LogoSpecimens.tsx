@@ -64,6 +64,29 @@ export function LogoSpecimens() {
         </div>
       </div>
 
+      {/* Do / Don't Visual Comparison */}
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="rounded-xl border border-fd-border bg-fd-card/50 p-4">
+          <div className="mb-3 flex items-center justify-between text-xs">
+            <span className="font-medium text-[var(--success)]">Do — High-contrast primary blue</span>
+            <span className="font-mono text-[11px] text-fd-muted-foreground">11.91:1</span>
+          </div>
+          <div className="flex h-20 items-center justify-center rounded-md border border-[#cccccc]/60 bg-[#fafafa] text-[#263450]">
+            <BrandLogo className="h-9 w-auto" />
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-fd-border bg-fd-card/50 p-4">
+          <div className="mb-3 flex items-center justify-between text-xs">
+            <span className="font-medium text-[var(--destructive)]">Don&apos;t — Low-contrast gold on light</span>
+            <span className="font-mono text-[11px] text-fd-muted-foreground">2.04:1</span>
+          </div>
+          <div className="flex h-20 items-center justify-center rounded-md border border-[#cccccc]/60 bg-[#fafafa] text-[#f0a133]">
+            <BrandLogo className="h-9 w-auto" />
+          </div>
+        </div>
+      </div>
+
       {/* Downloads */}
       <div className="flex flex-wrap gap-2.5">
         {[

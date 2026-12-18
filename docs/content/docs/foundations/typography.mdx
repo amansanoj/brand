@@ -1,9 +1,41 @@
 ---
 title: "Typography"
-description: "Instrument Sans display headings, Geist body/UI copy, Geist Mono technical tokens, and canonical type scale."
+description: "Typeface roles, canonical type scale, weights, line heights, tracking, and interactive specimen."
 icon: "Type"
 ---
 
-The brand pairs three typefaces: **Instrument Sans** for headings and display hierarchy, **Geist** for body copy and UI controls, and **Geist Mono** for code, CSS variables, and tabular numbers.
+The typography system pairs three typefaces—**Instrument Sans**, **Geist**, and **Geist Mono**—to separate editorial headings, interface copy, and technical data cleanly.
+
+## Typeface Roles
+
+| Token | Font Family | Primary Use |
+| --- | --- | --- |
+| `--font-display` | `'Instrument Sans', sans-serif` | Page titles, section headings, and high-emphasis display labels |
+| `--font-body` | `'Geist', sans-serif` | Body prose, navigation, form labels, buttons, and UI controls |
+| `--font-mono` | `'Geist Mono', monospace` | Code blocks, CSS variables, hex/OKLCH values, and tabular metrics |
+
+## Interactive Playground & Scale
+
+Test font families, sizes, weights, line heights, and tracking directly below. All scale rows come from `tokens.json`.
 
 <TypographyPlayground />
+
+## Hierarchy and Usage Guidelines
+
+Use the canonical `typography.size`, `weight`, `lineHeight`, and `letterSpacing` tokens consistently across surfaces:
+
+| UI Role | Recommended Size | Weight | Line Height | Tracking |
+| --- | --- | --- | --- | --- |
+| Page title (`h1`) | `3xl`–`4xl` (`1.875rem`–`2.25rem`) | `semibold` (`600`) or `bold` (`700`) | `tight` (`1.2`) | `tight` (`-0.03em`) |
+| Section heading (`h2`) | `xl`–`2xl` (`1.25rem`–`1.5rem`) | `semibold` (`600`) | `tight` (`1.2`) | `tight` (`-0.03em`) |
+| Body copy | `md` (`1rem` / `16px`) | `regular` (`400`) | `normal` (`1.5`) | `normal` (`0em`) |
+| UI control / button | `xs`–`sm` (`0.75rem`–`0.875rem`) | `medium` (`500`) or `semibold` (`600`) | `tight` (`1.2`) | `normal` (`0em`) |
+| Metadata / caption | `xs`–`sm` (`0.75rem`–`0.875rem`) | `regular` (`400`) | `normal` (`1.5`) | `normal` (`0em`) |
+| Section eyebrow (uppercase) | `xs` (`0.75rem`) | `medium` (`500`) | `normal` (`1.5`) | `wide` (`0.06em`)–`wider` (`0.12em`) |
+
+## Readability and Responsive Guidance
+
+- **Constrain line length:** Keep long-form prose between `60ch` and `75ch` (`max-w-prose`) for comfortable scanning on wide displays.
+- **Avoid tight tracking on small sizes:** Reserve `letterSpacing.tight` (`-0.03em`) for display headings (`2xl` and above). Body text and small UI labels should stay at `0em`.
+- **Use tabular numerals for data:** Apply `font-variant-numeric: tabular-nums` (`tabular-nums` in Tailwind) on contrast ratios, token values, and version numbers so columns align vertically.
+- **Maintain readable minimums:** Keep primary body copy at `1rem` (`16px`) on mobile and desktop; reserve `xs` (`12px`) for secondary metadata, table headers, and code badges.
