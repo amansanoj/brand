@@ -12,16 +12,16 @@ interface Props {
 
 const {
   title,
-  description = "Design foundations, identity and implementation standards.",
+  description = "Design foundations, identity, and implementation standards for Aman Sanoj's digital products.",
   canonicalPath = "/brand/",
   ogImagePath = "/brand/og/default.png",
-  ogImageAlt = title === "@amansanoj/brand" ? "Aman Sanoj — Brand" : `${title} — @amansanoj/brand`,
+  ogImageAlt = title === "Overview" || title === "@amansanoj/brand" ? "Aman Sanoj Brand guidelines" : `${title}, Aman Sanoj`,
 } = Astro.props;
 
 const fullTitle =
-  title === "@amansanoj/brand"
-    ? "Aman Sanoj — Brand | v4.0.1 Design System"
-    : `${title} | @amansanoj/brand`;
+  title === "Overview" || title === "@amansanoj/brand"
+    ? "Aman Sanoj Brand guidelines"
+    : `${title} · Aman Sanoj`;
 const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
 const ogImage = new URL(ogImagePath, Astro.site).toString();
 ---

@@ -3,16 +3,14 @@ import path from "node:path";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import tokens from "../../../tokens.json";
-import pkg from "../../../package.json";
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 
 export interface OgImageOptions {
   title: string;
-  description: string;
-  section?: string;
-  isDefault?: boolean;
+  section: string;
+  sectionKey?: string;
 }
 
 const FONT_DIR = path.resolve(process.cwd(), "node_modules");
@@ -65,291 +63,143 @@ function loadLogoPaths(): string[] {
   return cachedLogoPaths;
 }
 
-function pickTitleSize(title: string, isDefault?: boolean): number {
-  if (isDefault) return 66;
-  if (title.length <= 18) return 64;
-  if (title.length <= 28) return 56;
-  if (title.length <= 42) return 48;
-  return 42;
+function pickTitleSize(title: string): number {
+  if (title.length <= 12) return 86;
+  if (title.length <= 20) return 72;
+  if (title.length <= 28) return 60;
+  return 52;
 }
 
-function clampText(text: string, maxLen: number): string {
-  const clean = text.replace(/\s+/g, " ").trim();
-  if (clean.length <= maxLen) return clean;
-  return `${clean.slice(0, maxLen).trimEnd()}…`;
+const SECTION_ORDER = [
+  "home",
+  "getting-started",
+  "integrations",
+  "foundations",
+  "identity",
+  "patterns",
+  "guidelines",
+  "engineering",
+  "agents",
+  "reference",
+];
+
+/**
+ * Deterministic 5-block geometric composition using only canonical brand tokens
+ * (~80% Primary blue tonal field, ~20% Secondary gold focal block).
+ */
+function pickGeometricPalette(sectionKey: string): [string, string, string, string, string] {
+  const p900 = tokens.color.hex.light.primary["900"]; // #101623
+  const pBase = tokens.color.hex.light.base.primary; // #263450
+  const p700 = tokens.color.hex.light.primary["700"]; // #314368
+  const pDark = tokens.color.hex.dark.base.primary; // #afbdd9
+  const gold = tokens.color.hex.dark.base.secondary; // #f0a133
+
+  const compositions: [string, string, string, string, string][] = [
+    [pBase, p900, p700, pDark, gold], // home
+    [p700, p900, pDark, pBase, gold], // getting-started
+    [p900, p700, gold, pBase, pDark], // integrations
+    [p700, gold, pBase, p900, pDark], // foundations
+    [pDark, pBase, p900, p700, gold], // identity
+    [pBase, p700, pDark, gold, p900], // patterns
+    [pBase, pDark, p900, gold, p700], // guidelines
+    [p900, pBase, gold, p700, pDark], // engineering
+    [pBase, p700, p900, gold, pDark], // agents
+    [p900, pBase, p700, gold, pDark], // reference
+  ];
+
+  const idx = SECTION_ORDER.indexOf(sectionKey);
+  return compositions[idx === -1 ? 0 : idx % compositions.length]!;
 }
 
 export async function renderOgPng({
   title,
-  description,
   section,
-  isDefault = false,
+  sectionKey = "home",
 }: OgImageOptions): Promise<Buffer> {
   const fonts = loadFonts();
   const logoPaths = loadLogoPaths();
 
-  const lightBase = tokens.color.hex.light.base;
-  const darkBase = tokens.color.hex.dark.base;
-  const bg = darkBase.background; // #050505
-  const surface = tokens.color.hex.dark.background["950"]; // #0d0d0d
-  const border = "#222222";
-  const fg = darkBase.text; // #e6e6e6
-  const muted = "#9a9a9a";
-  const subtle = "#737373";
-  const primaryLight = lightBase.primary; // #263450
-  const primaryDark = darkBase.primary; // #afbdd9
-  const secondary = darkBase.secondary; // #f0a133
+  const bg = tokens.color.hex.dark.base.background; // #050505
+  const fg = tokens.color.hex.dark.base.text; // #e6e6e6
+  const muted = tokens.color.hex.dark.text["300"]; // #b3b3b3
+  const logoColor = tokens.color.hex.dark.base.primary; // #afbdd9
 
-  const titleSize = pickTitleSize(title, isDefault);
-  const safeDescription = clampText(description, isDefault ? 110 : 128);
-  const eyebrow = (section || "Design System").toUpperCase();
+  const [c0, c1, c2, c3, c4] = pickGeometricPalette(sectionKey);
+  const titleSize = pickTitleSize(title);
 
-  // Satori element tree (flex layout only, zero blur/glow/gradients)
+  // Concept A: Monolith Cover — 1200x630 publication cover with flat geometric right field
   const tree = {
     type: "div",
     props: {
       style: {
-        width: "1200px",
-        height: "630px",
+        width: `${OG_WIDTH}px`,
+        height: `${OG_HEIGHT}px`,
         display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
         backgroundColor: bg,
-        color: fg,
-        padding: "56px 68px 48px 68px",
         fontFamily: "Geist",
-        position: "relative",
-        border: `1px solid ${border}`,
-        boxSizing: "border-box",
       },
       children: [
-        // Top header bar
+        // Left editorial zone (64%)
         {
           type: "div",
           props: {
             style: {
+              width: "768px",
+              height: `${OG_HEIGHT}px`,
               display: "flex",
-              alignItems: "center",
+              flexDirection: "column",
               justifyContent: "space-between",
-              width: "100%",
+              padding: "64px 72px",
+              boxSizing: "border-box",
             },
             children: [
               {
-                type: "div",
+                type: "svg",
                 props: {
-                  style: { display: "flex", alignItems: "center", gap: "14px" },
-                  children: [
-                    {
-                      type: "svg",
-                      props: {
-                        viewBox: "0 0 300 167",
-                        width: 46,
-                        height: 26,
-                        fill: primaryDark,
-                        children: logoPaths.map((d) => ({
-                          type: "path",
-                          props: { d },
-                        })),
-                      },
-                    },
-                    {
-                      type: "span",
-                      props: {
-                        style: {
-                          fontSize: "20px",
-                          fontWeight: 500,
-                          color: fg,
-                          letterSpacing: "-0.02em",
-                        },
-                        children: "@amansanoj/brand",
-                      },
-                    },
-                    {
-                      type: "span",
-                      props: {
-                        style: {
-                          fontSize: "16px",
-                          fontWeight: 400,
-                          color: subtle,
-                          marginLeft: "2px",
-                        },
-                        children: `v${pkg.version}`,
-                      },
-                    },
-                  ],
+                  viewBox: "0 0 300 167",
+                  width: 60,
+                  height: 33,
+                  fill: logoColor,
+                  children: logoPaths.map((d) => ({
+                    type: "path",
+                    props: { d },
+                  })),
                 },
               },
-              {
-                type: "div",
-                props: {
-                  style: {
-                    fontSize: "14px",
-                    fontWeight: 500,
-                    letterSpacing: "0.1em",
-                    color: primaryDark,
-                  },
-                  children: eyebrow,
-                },
-              },
-            ],
-          },
-        },
-
-        // Center content + restrained brand specimen
-        {
-          type: "div",
-          props: {
-            style: {
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: "48px",
-              width: "100%",
-              marginTop: "8px",
-            },
-            children: [
-              // Left editorial column
               {
                 type: "div",
                 props: {
                   style: {
                     display: "flex",
                     flexDirection: "column",
-                    width: "696px",
-                    gap: "20px",
+                    gap: "16px",
                   },
                   children: [
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          fontFamily: "Instrument Sans",
-                          fontWeight: 600,
-                          fontSize: `${titleSize}px`,
-                          lineHeight: 1.06,
-                          letterSpacing: "-0.03em",
-                          color: fg,
-                        },
-                        children: title,
-                      },
-                    },
                     {
                       type: "div",
                       props: {
                         style: {
                           fontFamily: "Geist",
-                          fontWeight: 400,
                           fontSize: "24px",
-                          lineHeight: 1.4,
+                          fontWeight: 400,
                           color: muted,
-                          maxWidth: "600px",
+                          letterSpacing: "-0.01em",
                         },
-                        children: safeDescription,
-                      },
-                    },
-                  ],
-                },
-              },
-
-              // Right architectural specimen (typography + canonical 4-family palette)
-              {
-                type: "div",
-                props: {
-                  style: {
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    width: "312px",
-                    height: "280px",
-                    backgroundColor: surface,
-                    border: `1px solid ${border}`,
-                    borderRadius: "14px",
-                    padding: "28px",
-                    flexShrink: 0,
-                    boxSizing: "border-box",
-                  },
-                  children: [
-                    {
-                      type: "div",
-                      props: {
-                        style: { display: "flex", flexDirection: "column", gap: "4px" },
-                        children: [
-                          {
-                            type: "div",
-                            props: {
-                              style: {
-                                fontFamily: "Instrument Sans",
-                                fontWeight: 600,
-                                fontSize: "78px",
-                                lineHeight: 0.95,
-                                letterSpacing: "-0.04em",
-                                color: fg,
-                              },
-                              children: "Aa",
-                            },
-                          },
-                          {
-                            type: "div",
-                            props: {
-                              style: {
-                                fontSize: "14px",
-                                color: subtle,
-                                marginTop: "8px",
-                              },
-                              children: "Instrument Sans · Geist",
-                            },
-                          },
-                        ],
+                        children: section,
                       },
                     },
                     {
                       type: "div",
                       props: {
-                        style: { display: "flex", flexDirection: "column", gap: "10px" },
-                        children: [
-                          // 4 canonical swatches
-                          {
-                            type: "div",
-                            props: {
-                              style: { display: "flex", gap: "8px", width: "100%" },
-                              children: [primaryLight, primaryDark, secondary, fg].map((hex) => ({
-                                type: "div",
-                                props: {
-                                  style: {
-                                    flex: 1,
-                                    height: "40px",
-                                    borderRadius: "6px",
-                                    backgroundColor: hex,
-                                    border: "1px solid rgba(255,255,255,0.08)",
-                                  },
-                                },
-                              })),
-                            },
-                          },
-                          // Restrained primary scale strip
-                          {
-                            type: "div",
-                            props: {
-                              style: { display: "flex", width: "100%", height: "12px", borderRadius: "4px", overflow: "hidden" },
-                              children: [
-                                tokens.color.hex.light.primary["100"],
-                                tokens.color.hex.light.primary["300"],
-                                tokens.color.hex.light.primary["500"],
-                                tokens.color.hex.light.primary["700"],
-                                tokens.color.hex.light.primary["900"],
-                              ].map((hex) => ({
-                                type: "div",
-                                props: {
-                                  style: {
-                                    flex: 1,
-                                    height: "12px",
-                                    backgroundColor: hex,
-                                  },
-                                },
-                              })),
-                            },
-                          },
-                        ],
+                        style: {
+                          fontFamily: "Instrument Sans",
+                          fontSize: `${titleSize}px`,
+                          fontWeight: 600,
+                          lineHeight: 1.02,
+                          letterSpacing: "-0.035em",
+                          color: fg,
+                        },
+                        children: title,
                       },
                     },
                   ],
@@ -358,82 +208,59 @@ export async function renderOgPng({
             ],
           },
         },
-
-        // Bottom hairline metadata bar
+        // Right flat architectural field (36%)
         {
           type: "div",
           props: {
             style: {
+              width: "432px",
+              height: `${OG_HEIGHT}px`,
               display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              width: "100%",
-              borderTop: `1px solid ${border}`,
-              paddingTop: "22px",
-              fontSize: "15px",
-              color: subtle,
+              flexDirection: "column",
             },
             children: [
               {
-                type: "span",
+                type: "div",
                 props: {
-                  children: "amansanoj.github.io/brand",
+                  style: { width: "432px", height: "252px", backgroundColor: c0 },
                 },
               },
               {
                 type: "div",
                 props: {
-                  style: { display: "flex", alignItems: "center", gap: "20px" },
+                  style: { display: "flex", width: "432px", height: "189px" },
                   children: [
                     {
                       type: "div",
                       props: {
-                        style: { display: "flex", alignItems: "center", gap: "8px" },
-                        children: [
-                          {
-                            type: "div",
-                            props: {
-                              style: {
-                                width: "10px",
-                                height: "10px",
-                                borderRadius: "2px",
-                                backgroundColor: primaryDark,
-                              },
-                            },
-                          },
-                          {
-                            type: "span",
-                            props: { children: "Primary" },
-                          },
-                        ],
+                        style: { width: "216px", height: "189px", backgroundColor: c1 },
                       },
                     },
                     {
                       type: "div",
                       props: {
-                        style: { display: "flex", alignItems: "center", gap: "8px" },
-                        children: [
-                          {
-                            type: "div",
-                            props: {
-                              style: {
-                                width: "10px",
-                                height: "10px",
-                                borderRadius: "2px",
-                                backgroundColor: secondary,
-                              },
-                            },
-                          },
-                          {
-                            type: "span",
-                            props: { children: "Secondary" },
-                          },
-                        ],
+                        style: { width: "216px", height: "189px", backgroundColor: c2 },
+                      },
+                    },
+                  ],
+                },
+              },
+              {
+                type: "div",
+                props: {
+                  style: { display: "flex", width: "432px", height: "189px" },
+                  children: [
+                    {
+                      type: "div",
+                      props: {
+                        style: { width: "270px", height: "189px", backgroundColor: c3 },
                       },
                     },
                     {
-                      type: "span",
-                      props: { children: "OKLCH · WCAG 2.2" },
+                      type: "div",
+                      props: {
+                        style: { width: "162px", height: "189px", backgroundColor: c4 },
+                      },
                     },
                   ],
                 },
@@ -451,8 +278,9 @@ export async function renderOgPng({
     fonts,
   });
 
-  const resvg = new Resvg(svg, {
+  return new Resvg(svg, {
     fitTo: { mode: "width", value: OG_WIDTH },
-  });
-  return resvg.render().asPng();
+  })
+    .render()
+    .asPng();
 }

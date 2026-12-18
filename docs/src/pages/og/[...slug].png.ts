@@ -6,15 +6,32 @@ export const prerender = true;
 
 type OgProps = {
   title: string;
-  description: string;
-  section?: string;
-  isDefault?: boolean;
+  section: string;
+  sectionKey: string;
 };
 
-function sectionTitleFor(slugs: string[]): string {
-  if (slugs.length === 0) return "Design System";
-  const found = DOC_SECTIONS.find((s) => s.slug === slugs[0]);
-  return found ? found.title : "Design System";
+const SECTION_LABELS: Record<string, string> = {
+  "getting-started": "Getting started",
+  integrations: "Integrations",
+  foundations: "Foundations",
+  identity: "Identity",
+  patterns: "Interface patterns",
+  guidelines: "Guidelines",
+  engineering: "Engineering",
+  agents: "AI agents",
+  reference: "Reference",
+};
+
+function sectionFor(slugs: string[]): { label: string; key: string } {
+  if (slugs.length === 0) {
+    return { label: "Brand guidelines", key: "home" };
+  }
+  const key = slugs[0]!;
+  if (key in SECTION_LABELS) {
+    return { label: SECTION_LABELS[key]!, key };
+  }
+  const found = DOC_SECTIONS.find((s) => s.slug === key);
+  return { label: found ? found.title : "Brand guidelines", key };
 }
 
 export const getStaticPaths = (() => {
@@ -22,24 +39,22 @@ export const getStaticPaths = (() => {
     {
       params: { slug: "default" },
       props: {
-        title: "Aman Sanoj — Brand",
-        description: "Design foundations, identity and implementation standards.",
-        section: "Design System",
-        isDefault: true,
+        title: "Aman Sanoj",
+        section: "Brand guidelines",
+        sectionKey: "home",
       },
     },
   ];
 
   for (const page of source.getPages()) {
     if (page.slugs.length === 0) continue; // homepage uses /og/default.png
+    const { label, key } = sectionFor(page.slugs);
     paths.push({
       params: { slug: page.slugs.join("/") },
       props: {
         title: page.data.title,
-        description:
-          page.data.description ??
-          "Design foundations, identity and implementation standards.",
-        section: sectionTitleFor(page.slugs),
+        section: label,
+        sectionKey: key,
       },
     });
   }

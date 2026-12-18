@@ -1,4 +1,4 @@
-![Aman Sanoj — Brand](https://amansanoj.github.io/brand/og/default.png)
+![Aman Sanoj Brand guidelines](https://amansanoj.github.io/brand/og/default.png)
 
 # `@amansanoj/brand` — v4.0.1
 
