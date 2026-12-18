@@ -1,109 +1,84 @@
-![Aman Sanoj Brand](https://amansanoj.github.io/brand/og/default.png)
+![@amansanoj/brand design system](./.github/assets/banner.png)
 
-# `@amansanoj/brand` — v4.0.1
+# @amansanoj/brand
 
-Personal brand system — shadcn/ui-compatible CSS tokens, Tailwind config, logos, typography, and design guidelines used across Aman Sanoj's websites and applications.
+Design tokens, typography definitions, Tailwind preset, and official monogram assets for Aman Sanoj's digital products. Framework-independent with zero runtime dependencies.
 
-**Live Brand Showcase:** https://amansanoj.github.io/brand/
+[Documentation](https://amansanoj.github.io/brand/) · [npm package](https://www.npmjs.com/package/@amansanoj/brand) · [Canonical tokens](https://amansanoj.github.io/brand/tokens.json)
 
-## Visual Identity (v4.0.1)
-
-Version 4.0.1 simplifies the brand to **four canonical color families** — **Text**, **Background**, **Primary (blue)**, and **Secondary (gold)** — with no separate `accent` family.
-
-- **Approximate 80/20 Balance:** ~80% Primary blue (identity, headings where appropriate, primary actions, links, interactive states, technical diagrams) / ~20% Secondary gold (deliberate emphasis, highlights, complementary graphics, secondary surfaces). Neutral backgrounds, surfaces, borders, and body text are excluded from this ratio.
-- **Four Canonical Families:** `text`, `background`, `primary`, and `secondary` (plus their `50–950` shade scales) are stored explicitly in OKLCH, HEX, and RGB (288 canonical color values) with no dark-mode shade inversion.
-- **Realtime Colors Previews:**
-  - Light mode: https://www.realtimecolors.com/?colors=1a1a1a-fafafa-263450-f0a133-263450&fonts=Instrument%20Sans-Geist
-  - Dark mode: https://www.realtimecolors.com/?colors=e6e6e6-050505-afbdd9-f0a133-afbdd9&fonts=Instrument%20Sans-Geist
-
-### Approved Base Colors
-
-| Token | Light Mode | Dark Mode |
-|---|---|---|
-| `--text` | `#1a1a1a` · `oklch(21.78% 0.000 89.88)` | `#e6e6e6` · `oklch(92.49% 0.000 89.88)` |
-| `--background` | `#fafafa` · `oklch(98.51% 0.000 89.88)` | `#050505` · `oklch(11.49% 0.000 89.88)` |
-| `--primary` | `#263450` · `oklch(32.65% 0.053 263.43)` | `#afbdd9` · `oklch(79.67% 0.043 264.30)` |
-| `--secondary` | `#f0a133` · `oklch(76.97% 0.150 70.06)` | `#f0a133` · `oklch(76.97% 0.150 70.06)` |
-
-## Installation & Usage
+## Installation
 
 ```sh
-bun add @amansanoj/brand@4.0.1
+bun add @amansanoj/brand
 # or
-npm install @amansanoj/brand@4.0.1
+npm install @amansanoj/brand
 ```
 
-### 1. Import CSS Variables
+## Usage
 
-**Via Bundler / Framework:**
+### CSS custom properties
+
+Import the canonical stylesheet to load light (`:root`) and dark (`.dark`) OKLCH tokens, functional status colors, radius tokens, and the `Instrument Sans`, `Geist`, and `Geist Mono` fonts:
 
 ```css
-@import '@amansanoj/brand/globals.css';
+@import "@amansanoj/brand/globals.css";
 ```
 
-**Via CDN (Plain HTML):**
+### TypeScript and JSON
 
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@amansanoj/brand@4.0.1/globals.css">
-<link rel="stylesheet" href="https://unpkg.com/@amansanoj/brand@4.0.1/globals.css">
+```ts
+import { tokens, tailwindConfig, globalsCss } from "@amansanoj/brand";
 ```
 
-*(Note: `globals.css` imports `Instrument Sans`, `Geist`, and `Geist Mono` from Google Fonts.)*
+### Tailwind CSS
 
-### 2. Add the Tailwind Config
+The `@amansanoj/brand/tailwind` export provides a Tailwind CSS v3 `Config` preset (`darkMode: "class"`). Spread or preset it in `tailwind.config.ts` and supply your project `content` globs. For Tailwind CSS v4 integration patterns, see the [Tailwind CSS guide](https://amansanoj.github.io/brand/integrations/tailwind/).
 
-```typescript
-import type { Config } from 'tailwindcss'
-import brand from '@amansanoj/brand/tailwind'
+## Package Exports
 
-const config: Config = {
-  ...brand,
-  content: ['./src/**/*.{ts,tsx,svelte}'],
-  theme: {
-    ...brand.theme,
-    extend: {
-      ...brand.theme?.extend,
-    },
-  },
-}
+| Export | Description |
+|---|---|
+| `@amansanoj/brand` | TypeScript entry exporting `tokens`, `tailwindConfig`, and `globalsCss` |
+| `@amansanoj/brand/globals.css` | OKLCH custom properties for light and dark themes, plus font imports |
+| `@amansanoj/brand/tailwind` | Tailwind CSS v3 preset configuration |
+| `@amansanoj/brand/tokens` | Canonical JSON containing OKLCH, HEX, RGB, typography, spacing, radius, shadow, breakpoint, transition, and z-index values |
+| `@amansanoj/brand/assets/logo.svg` | Official AS monogram (`300:167` viewBox) |
 
-export default config
+The package exports design tokens and brand assets only, not UI components.
+
+## Documentation
+
+- [Overview](https://amansanoj.github.io/brand/)
+- [Colors](https://amansanoj.github.io/brand/foundations/colors/)
+- [Typography](https://amansanoj.github.io/brand/foundations/typography/)
+- [Monogram & Logo Usage](https://amansanoj.github.io/brand/identity/logo/)
+- [Accessibility](https://amansanoj.github.io/brand/guidelines/accessibility/)
+- [Token Explorer](https://amansanoj.github.io/brand/reference/tokens/)
+- [Package Exports & Changelog](https://amansanoj.github.io/brand/reference/exports-changelog/)
+
+## AI Agent Resources
+
+- [Agent instructions (repository)](./AGENTS.md)
+- [Documentation index (`llms.txt`)](https://amansanoj.github.io/brand/llms.txt)
+- [Full documentation corpus (`llms-full.txt`)](https://amansanoj.github.io/brand/llms-full.txt)
+- [Machine-readable resources directory](https://amansanoj.github.io/brand/agents/machine-readable/)
+
+## Development
+
+Run the token, contrast, and documentation verification test suite from the repository root:
+
+```sh
+bun test
 ```
 
-### 3. Import Tokens or Assets
+Build and verify the documentation site inside `docs/`:
 
-```typescript
-import { tokens, tailwindConfig, globalsCss } from '@amansanoj/brand'
+```sh
+cd docs
+bun run build
+node scripts/verify-dist.mjs
 ```
-
-## Accessibility & Contrast
-
-Approved foreground/background pairings target **WCAG 2.2 AAA** (minimum `7.0:1` for normal text). The bright gold `--secondary` (`#f0a133`) is intentionally retained without darkening:
-- **Light-mode gold text:** use `--secondary-800` (`#5f3a07`, **9.60:1 AAA** on `#fafafa`).
-- **Gold-filled surfaces:** use dark foreground `--secondary-foreground` (`#1a1a1a`, **8.16:1 AAA** on `#f0a133`).
-- **Dark-mode gold text:** use `--secondary` (`#f0a133`, **9.56:1 AAA** on `#050505`).
-
-| Theme | Pairing | Ratio |
-|---|---|---|
-| Light | `text` (`#1a1a1a`) on `background` (`#fafafa`) | **16.67:1** (AAA) |
-| Light | `primary` (`#263450`) on `background` (`#fafafa`) | **11.91:1** (AAA) |
-| Light | `primary-foreground` (`#fafafa`) on `primary` (`#263450`) | **11.91:1** (AAA) |
-| Light | `secondary-foreground` (`#1a1a1a`) on `secondary` (`#f0a133`) | **8.17:1** (AAA) |
-| Light | `secondary-800` (`#5f3a07`) on `background` (`#fafafa`) | **9.60:1** (AAA) |
-| Light | `muted-foreground` (`#4d4d4d`) on `background` (`#fafafa`) | **8.10:1** (AAA) |
-| Light | `muted-foreground` (`#4d4d4d`) on `muted` (`#f2f2f2`) | **7.55:1** (AAA) |
-| Dark | `text` (`#e6e6e6`) on `background` (`#050505`) | **16.33:1** (AAA) |
-| Dark | `primary` (`#afbdd9`) on `background` (`#050505`) | **10.78:1** (AAA) |
-| Dark | `primary-foreground` (`#050505`) on `primary` (`#afbdd9`) | **10.78:1** (AAA) |
-| Dark | `secondary` (`#f0a133`) on `background` (`#050505`) | **9.56:1** (AAA) |
-| Dark | `secondary-foreground` (`#050505`) on `secondary` (`#f0a133`) | **9.56:1** (AAA) |
-| Dark | `muted-foreground` (`#b3b3b3`) on `background` (`#050505`) | **9.72:1** (AAA) |
-| Dark | `muted-foreground` (`#b3b3b3`) on `card` (`#0d0d0d`) | **9.27:1** (AAA) |
-
-*Note: Automated contrast checks (`bun test`) verify approved color pairings and do not by themselves constitute full WCAG 2.2 AAA conformance.*
 
 ## License
 
-**Proprietary & Closed Source**
-
-This repository and all of its contents—including but not limited to icons, headshots, logos, and specific design assets—are the sole property of the author. **This is not an open-source project.**
+Proprietary and closed source. This repository and its contents, including design assets and the AS monogram, are the sole property of Aman Sanoj. This is not an open-source project.

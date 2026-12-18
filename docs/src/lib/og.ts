@@ -68,9 +68,7 @@ export const OG_HEIGHT = OG_CONFIG.height;
 
 // Derived layout geometry (64:36 split, 3 equal rows, 50:50 middle, 60:40 bottom)
 const EDITORIAL_WIDTH = Math.round(OG_CONFIG.width * OG_CONFIG.editorialRatio); // 768
-const ARTWORK_WIDTH = OG_CONFIG.width - EDITORIAL_WIDTH; // 432
 const CONTENT_WIDTH = EDITORIAL_WIDTH - OG_CONFIG.paddingX * 2; // 624
-const ROW_HEIGHT = OG_CONFIG.height / OG_CONFIG.artworkRows; // 210
 const MIDDLE_LEFT_PCT = `${OG_CONFIG.middleNeutralSplit * 100}%`;
 const MIDDLE_RIGHT_PCT = `${(1 - OG_CONFIG.middleNeutralSplit) * 100}%`;
 const BOTTOM_LEFT_PCT = `${OG_CONFIG.bottomPrimarySplit * 100}%`;
@@ -78,7 +76,16 @@ const BOTTOM_RIGHT_PCT = `${(1 - OG_CONFIG.bottomPrimarySplit) * 100}%`;
 
 export interface OgImageOptions {
   title: string;
-  section: string;
+  section?: string;
+}
+
+export interface CoverRenderOptions {
+  width: number;
+  height: number;
+  title: string;
+  section?: string;
+  paddingY?: number;
+  titleSize?: number;
 }
 
 type LoadedFont = {
@@ -186,12 +193,19 @@ async function measureTitleSize(
   return titleCandidates[titleCandidates.length - 1]!;
 }
 
-export async function renderOgPng({
+export async function renderCoverPng({
+  width,
+  height,
   title,
   section,
-}: OgImageOptions): Promise<Buffer> {
+  paddingY = OG_CONFIG.paddingY,
+  titleSize: explicitTitleSize,
+}: CoverRenderOptions): Promise<Buffer> {
   const fonts = loadFonts();
   const titleFont = fonts[0]!;
+
+  const editorialWidth = Math.round(width * OG_CONFIG.editorialRatio);
+  const artworkWidth = width - editorialWidth;
 
   const bg = tokens.color.hex.dark.base.background;
   const fg = tokens.color.hex.dark.base.text;
@@ -201,31 +215,65 @@ export async function renderOgPng({
   const gold = tokens.color.hex.dark.base.secondary;
 
   const logoSrc = loadLogoDataUri(pDark);
-  const titleSize = await measureTitleSize(title, titleFont);
+  const titleSize = explicitTitleSize ?? (await measureTitleSize(title, titleFont));
+
+  const lockupChildren = [
+    ...(section
+      ? [
+          {
+            type: "div",
+            props: {
+              style: {
+                fontFamily: "Geist",
+                fontSize: `${OG_CONFIG.typography.subtitleFontSize}px`,
+                fontWeight: OG_CONFIG.typography.subtitleFontWeight,
+                color: muted,
+                letterSpacing: OG_CONFIG.typography.subtitleLetterSpacing,
+              },
+              children: section,
+            },
+          },
+        ]
+      : []),
+    {
+      type: "div",
+      props: {
+        style: {
+          fontFamily: "Instrument Sans",
+          fontSize: `${titleSize}px`,
+          fontWeight: OG_CONFIG.typography.titleFontWeight,
+          lineHeight: OG_CONFIG.typography.titleLineHeight,
+          letterSpacing: OG_CONFIG.typography.titleLetterSpacing,
+          color: fg,
+        },
+        children: title,
+      },
+    },
+  ];
 
   // Chromatic area ratio (excluding neutrals): (1.0 + 0.6) : 0.4 = 80:20
   const tree = {
     type: "div",
     props: {
       style: {
-        width: `${OG_WIDTH}px`,
-        height: `${OG_HEIGHT}px`,
+        width: `${width}px`,
+        height: `${height}px`,
         display: "flex",
         backgroundColor: bg,
         fontFamily: "Geist",
       },
       children: [
-        // Left editorial column (64% = 768px)
+        // Left editorial column (64%)
         {
           type: "div",
           props: {
             style: {
-              width: `${EDITORIAL_WIDTH}px`,
-              height: `${OG_HEIGHT}px`,
+              width: `${editorialWidth}px`,
+              height: `${height}px`,
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
-              padding: `${OG_CONFIG.paddingY}px ${OG_CONFIG.paddingX}px`,
+              padding: `${paddingY}px ${OG_CONFIG.paddingX}px`,
               boxSizing: "border-box",
             },
             children: [
@@ -265,7 +313,7 @@ export async function renderOgPng({
                 },
               },
 
-              // Cohesive typographic lockup: supporting label + main title
+              // Cohesive typographic lockup: optional supporting label + main title
               {
                 type: "div",
                 props: {
@@ -274,48 +322,20 @@ export async function renderOgPng({
                     flexDirection: "column",
                     gap: `${OG_CONFIG.typography.subtitleToTitleGap}px`,
                   },
-                  children: [
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          fontFamily: "Geist",
-                          fontSize: `${OG_CONFIG.typography.subtitleFontSize}px`,
-                          fontWeight: OG_CONFIG.typography.subtitleFontWeight,
-                          color: muted,
-                          letterSpacing: OG_CONFIG.typography.subtitleLetterSpacing,
-                        },
-                        children: section,
-                      },
-                    },
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          fontFamily: "Instrument Sans",
-                          fontSize: `${titleSize}px`,
-                          fontWeight: OG_CONFIG.typography.titleFontWeight,
-                          lineHeight: OG_CONFIG.typography.titleLineHeight,
-                          letterSpacing: OG_CONFIG.typography.titleLetterSpacing,
-                          color: fg,
-                        },
-                        children: title,
-                      },
-                    },
-                  ],
+                  children: lockupChildren,
                 },
               },
             ],
           },
         },
 
-        // Right geometric artwork (36% = 432px, 3 equal rows of 210px)
+        // Right geometric artwork (36%, 3 equal-height rows)
         {
           type: "div",
           props: {
             style: {
-              width: `${ARTWORK_WIDTH}px`,
-              height: `${OG_HEIGHT}px`,
+              width: `${artworkWidth}px`,
+              height: `${height}px`,
               display: "flex",
               flexDirection: "column",
             },
@@ -323,24 +343,24 @@ export async function renderOgPng({
               {
                 type: "div",
                 props: {
-                  style: { width: "100%", height: `${ROW_HEIGHT}px`, backgroundColor: pBase },
+                  style: { flex: 1, width: "100%", backgroundColor: pBase },
                 },
               },
               {
                 type: "div",
                 props: {
-                  style: { display: "flex", width: "100%", height: `${ROW_HEIGHT}px` },
+                  style: { flex: 1, display: "flex", width: "100%" },
                   children: [
                     {
                       type: "div",
                       props: {
-                        style: { width: MIDDLE_LEFT_PCT, height: `${ROW_HEIGHT}px`, backgroundColor: bg },
+                        style: { width: MIDDLE_LEFT_PCT, height: "100%", backgroundColor: bg },
                       },
                     },
                     {
                       type: "div",
                       props: {
-                        style: { width: MIDDLE_RIGHT_PCT, height: `${ROW_HEIGHT}px`, backgroundColor: fg },
+                        style: { width: MIDDLE_RIGHT_PCT, height: "100%", backgroundColor: fg },
                       },
                     },
                   ],
@@ -349,18 +369,18 @@ export async function renderOgPng({
               {
                 type: "div",
                 props: {
-                  style: { display: "flex", width: "100%", height: `${ROW_HEIGHT}px` },
+                  style: { flex: 1, display: "flex", width: "100%" },
                   children: [
                     {
                       type: "div",
                       props: {
-                        style: { width: BOTTOM_LEFT_PCT, height: `${ROW_HEIGHT}px`, backgroundColor: pDark },
+                        style: { width: BOTTOM_LEFT_PCT, height: "100%", backgroundColor: pDark },
                       },
                     },
                     {
                       type: "div",
                       props: {
-                        style: { width: BOTTOM_RIGHT_PCT, height: `${ROW_HEIGHT}px`, backgroundColor: gold },
+                        style: { width: BOTTOM_RIGHT_PCT, height: "100%", backgroundColor: gold },
                       },
                     },
                   ],
@@ -374,14 +394,33 @@ export async function renderOgPng({
   };
 
   const svg = await satori(tree as Parameters<typeof satori>[0], {
-    width: OG_WIDTH,
-    height: OG_HEIGHT,
+    width,
+    height,
     fonts,
   });
 
   return new Resvg(svg, {
-    fitTo: { mode: "width", value: OG_WIDTH },
+    fitTo: { mode: "width", value: width },
   })
     .render()
     .asPng();
+}
+
+export async function renderOgPng(options: OgImageOptions): Promise<Buffer> {
+  return renderCoverPng({
+    width: OG_WIDTH,
+    height: OG_HEIGHT,
+    title: options.title,
+    section: options.section,
+  });
+}
+
+export async function renderRepoBannerPng(): Promise<Buffer> {
+  return renderCoverPng({
+    width: 1200,
+    height: 400,
+    title: "Design system",
+    paddingY: 52,
+    titleSize: 80,
+  });
 }
