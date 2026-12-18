@@ -22,36 +22,22 @@ const SECTION_LABELS: Record<string, string> = {
 };
 
 function sectionLabelFor(slugs: string[]): string {
-  if (slugs.length === 0) return "Design system";
-  const key = slugs[0]!;
+  const key = slugs.length === 0 ? "getting-started" : slugs[0]!;
   if (key in SECTION_LABELS) return SECTION_LABELS[key]!;
   const found = DOC_SECTIONS.find((s) => s.slug === key);
-  return found ? found.title : "Design system";
+  return found ? found.title : "Getting started";
 }
 
 export const getStaticPaths = (() => {
-  const paths: { params: { slug: string }; props: OgProps }[] = [
-    {
-      params: { slug: "default" },
-      props: {
-        title: "Aman Sanoj",
-        section: "Design system",
-      },
+  return source.getPages().map((page) => ({
+    params: {
+      slug: page.slugs.length === 0 ? "default" : page.slugs.join("/"),
     },
-  ];
-
-  for (const page of source.getPages()) {
-    if (page.slugs.length === 0) continue; // homepage uses /og/default.png
-    paths.push({
-      params: { slug: page.slugs.join("/") },
-      props: {
-        title: page.data.title,
-        section: sectionLabelFor(page.slugs),
-      },
-    });
-  }
-
-  return paths;
+    props: {
+      title: page.data.title,
+      section: sectionLabelFor(page.slugs),
+    },
+  }));
 }) satisfies GetStaticPaths;
 
 export const GET: APIRoute<OgProps> = async ({ props }) => {

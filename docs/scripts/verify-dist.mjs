@@ -333,11 +333,14 @@ for (const slug of mdxSlugs) {
   }
 
   if (slug === "") {
-    if (title !== "Aman Sanoj Brand | Design System &amp; Brand Guidelines") {
+    if (title !== "Overview | Aman Sanoj Brand") {
       throw new Error(`Unexpected homepage <title>: ${title}`);
     }
-    if (ogTitle !== "Aman Sanoj Brand") {
+    if (ogTitle !== "Overview") {
       throw new Error(`Unexpected homepage og:title: ${ogTitle}`);
+    }
+    if (twTitle !== "Overview") {
+      throw new Error(`Unexpected homepage twitter:title: ${twTitle}`);
     }
     if (ogSite !== "@amansanoj/brand") {
       throw new Error(`Unexpected homepage og:site_name: ${ogSite}`);

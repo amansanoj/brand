@@ -6,9 +6,7 @@ export const SITE_URL = `${SITE_ORIGIN}${SITE_BASE}/`;
 export const SITE_NAME = "@amansanoj/brand";
 export const SITE_BRAND = "Aman Sanoj Brand";
 export const SITE_AUTHOR = "Aman Sanoj";
-export const HOME_SEARCH_TITLE = "Aman Sanoj Brand | Design System & Brand Guidelines";
-export const HOME_SOCIAL_TITLE = "Aman Sanoj Brand";
-export const HOME_DESCRIPTION =
+export const SITE_DESCRIPTION =
   "Design tokens, visual identity, interface patterns and engineering standards for Aman Sanoj's digital products.";
 export const DEFAULT_OG_IMAGE_PATH = `${SITE_BASE}/og/default.png`;
 export const OG_IMAGE_WIDTH = 1200;
@@ -46,17 +44,9 @@ export interface PageSeo {
   structuredData: Record<string, unknown>;
 }
 
-function buildSearchTitle(title: string, section?: string): string {
-  const base = `${title} | ${SITE_BRAND}`;
-  if (!section) return base;
-  const withSection = `${title} | ${section} | ${SITE_BRAND}`;
-  // Include the parent section when it keeps the search title within ~60 chars.
-  return withSection.length <= 62 ? withSection : base;
-}
-
 export function resolveSectionTitle(slugs: string[]): string | undefined {
-  if (slugs.length === 0) return undefined;
-  return SECTION_TITLE_MAP.get(slugs[0]!);
+  const key = slugs.length === 0 ? "getting-started" : slugs[0]!;
+  return SECTION_TITLE_MAP.get(key);
 }
 
 export function buildPageSeo(input: PageSeoInput): PageSeo {
@@ -70,16 +60,10 @@ export function buildPageSeo(input: PageSeoInput): PageSeo {
     input.ogImagePath ??
     (isHome ? DEFAULT_OG_IMAGE_PATH : `${SITE_BASE}/og/${input.slugs.join("/")}.png`);
   const ogImageUrl = new URL(ogImagePath, SITE_ORIGIN).toString();
-  const description = isHome
-    ? HOME_DESCRIPTION
-    : (input.description?.trim() || HOME_DESCRIPTION);
-  const searchTitle = isHome
-    ? HOME_SEARCH_TITLE
-    : buildSearchTitle(input.title, section);
-  const socialTitle = isHome ? HOME_SOCIAL_TITLE : input.title;
-  const ogImageAlt = isHome
-    ? SITE_BRAND
-    : `${input.title}, ${SITE_BRAND}`;
+  const description = input.description?.trim() || SITE_DESCRIPTION;
+  const searchTitle = `${input.title} | ${SITE_BRAND}`;
+  const socialTitle = input.title;
+  const ogImageAlt = `${input.title}, ${SITE_BRAND}`;
   const markdownUrl = input.markdownPath
     ? new URL(input.markdownPath, SITE_ORIGIN).toString()
     : undefined;
@@ -90,7 +74,7 @@ export function buildPageSeo(input: PageSeoInput): PageSeo {
     name: SITE_NAME,
     alternateName: SITE_BRAND,
     url: SITE_URL,
-    description: HOME_DESCRIPTION,
+    description: SITE_DESCRIPTION,
     inLanguage: "en",
     author: {
       "@type": "Person",
@@ -106,8 +90,8 @@ export function buildPageSeo(input: PageSeoInput): PageSeo {
       "@type": "WebPage",
       "@id": `${canonicalUrl}#webpage`,
       url: canonicalUrl,
-      name: HOME_SEARCH_TITLE,
-      description: HOME_DESCRIPTION,
+      name: searchTitle,
+      description,
       isPartOf: { "@id": `${SITE_URL}#website` },
       primaryImageOfPage: {
         "@type": "ImageObject",
