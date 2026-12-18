@@ -9,6 +9,12 @@ export default defineConfig({
   output: "static",
   integrations: [
     fumadocs({
+      collections: {
+        docs: {
+          dir: "content/docs",
+          lastModified: true,
+        },
+      },
       components: "./src/components/mdx.tsx",
     }),
     sitemap({

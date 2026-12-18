@@ -19,6 +19,12 @@ const { page } = Astro.props;
 const { body: Content, toc } = await page.data.load();
 const pageTree = await source.serializePageTree(source.getPageTree());
 const canonicalPath = page.url.endsWith("/") ? page.url : `${page.url}/`;
+const slugPart = page.slugs.length > 0 ? page.slugs.join("/") : "index";
+const markdownUrl = `/brand/llms.mdx/${slugPart}.md`;
+const githubUrl = `https://github.com/amansanoj/brand/blob/main/docs/content/docs/${encodeURI(page.path)}`;
+const lastModified = page.data.lastModified
+  ? new Date(page.data.lastModified).toISOString()
+  : undefined;
 ---
 
 <Layout
@@ -35,6 +41,9 @@ const canonicalPath = page.url.endsWith("/") ? page.url : `${page.url}/`;
     title={page.data.title}
     description={page.data.description}
     toc={toc}
+    markdownUrl={markdownUrl}
+    githubUrl={githubUrl}
+    lastModified={lastModified}
   >
     <Content />
   </Docs>

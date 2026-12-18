@@ -59,7 +59,7 @@ export function ContrastChecker() {
 
   return (
     <div className="not-prose my-6 space-y-8">
-      <section className="rounded-lg border border-fd-border bg-fd-card p-4 space-y-4">
+      <section className="rounded-xl border border-fd-border bg-fd-card/50 p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fd-border pb-3">
           <span className="font-display text-sm font-semibold text-fd-foreground">
             Interactive Contrast Calculator

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/generated/spacious.css";
 @import "fumadocs-ui/css/preset.css";
 
 @theme {
@@ -8,18 +9,23 @@
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+@theme inline {
+  --default-font-family: var(--font-sans);
+  --default-mono-font-family: var(--font-mono);
+}
+
 :root {
-  --fd-layout-width: 1400px;
+  --fd-layout-width: 1436px;
 
   --color-fd-background: var(--background);
   --color-fd-foreground: var(--text);
-  --color-fd-muted: var(--background-50);
-  --color-fd-muted-foreground: var(--text-700);
-  --color-fd-popover: var(--background);
-  --color-fd-popover-foreground: var(--text);
   --color-fd-card: var(--background-50);
   --color-fd-card-foreground: var(--text);
-  --color-fd-border: var(--background-200);
+  --color-fd-popover: var(--background);
+  --color-fd-popover-foreground: var(--text);
+  --color-fd-muted: var(--background-50);
+  --color-fd-muted-foreground: var(--text-700);
+  --color-fd-border: color-mix(in oklch, var(--background-200) 72%, transparent);
   --color-fd-primary: var(--primary);
   --color-fd-primary-foreground: var(--background);
   --color-fd-secondary: var(--background-100);
@@ -32,13 +38,13 @@
 .dark {
   --color-fd-background: var(--background);
   --color-fd-foreground: var(--text);
-  --color-fd-muted: var(--background-950);
-  --color-fd-muted-foreground: var(--text-300);
-  --color-fd-popover: var(--background-950);
-  --color-fd-popover-foreground: var(--text);
   --color-fd-card: var(--background-950);
   --color-fd-card-foreground: var(--text);
-  --color-fd-border: var(--background-800);
+  --color-fd-popover: var(--background-950);
+  --color-fd-popover-foreground: var(--text);
+  --color-fd-muted: var(--background-950);
+  --color-fd-muted-foreground: var(--text-300);
+  --color-fd-border: color-mix(in oklch, var(--background-800) 65%, transparent);
   --color-fd-primary: var(--primary);
   --color-fd-primary-foreground: var(--background);
   --color-fd-secondary: var(--background-900);
@@ -50,7 +56,13 @@
 
 html {
   font-family: var(--font-sans);
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-fd-card);
+  color: var(--color-fd-foreground);
 }
 
 h1,
@@ -68,9 +80,13 @@ kbd,
   font-family: var(--font-mono);
 }
 
-/* Subtle gold indicator for active sidebar item without sacrificing AAA contrast */
-[data-active="true"] {
-  font-weight: 600;
+/* Restrained prose inline code without heavy pill borders */
+.prose :not(pre) > code {
+  border: none;
+  background-color: color-mix(in oklch, var(--color-fd-secondary) 70%, transparent);
+  padding: 0.15em 0.38em;
+  font-size: 0.875em;
+  font-weight: 500;
 }
 
 /* Global clipboard toast */
@@ -79,8 +95,8 @@ kbd,
   bottom: max(1.25rem, env(safe-area-inset-bottom));
   right: max(1.25rem, env(safe-area-inset-right));
   z-index: 100;
-  padding: 0.55rem 0.9rem;
-  border-radius: 0.375rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.5rem;
   background: var(--text);
   color: var(--background);
   font-family: var(--font-mono);

@@ -41,7 +41,7 @@ export function TypographyPlayground() {
 
   return (
     <div className="not-prose my-6 space-y-6">
-      <div className="rounded-lg border border-fd-border bg-fd-card p-4 space-y-4">
+      <div className="rounded-xl border border-fd-border bg-fd-card/50 p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fd-border pb-3">
           <div className="flex flex-wrap gap-1" role="group" aria-label="Font family">
             {(Object.keys(FONT_META) as FontKey[]).map((key) => (

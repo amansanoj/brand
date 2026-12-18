@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { copyToClipboard } from "@/lib/clipboard";
 import {
@@ -46,6 +46,17 @@ export function ColorPalette() {
   const [format, setFormat] = useState<ColorFormat>("hex");
   const [view, setView] = useState<"light" | "dark" | "compare">("light");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      const isDark = document.documentElement.classList.contains("dark");
+      setView((prev) => (prev === "compare" ? prev : isDark ? "dark" : "light"));
+    };
+    syncTheme();
+    const obs = new MutationObserver(syncTheme);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
+  }, []);
 
   if (!tokens?.color?.hex) {
     return (
@@ -116,7 +127,7 @@ export function ColorPalette() {
             { family: "secondary", label: "Secondary — Gold", ratio: "~20% visual share" },
           ] as const
         ).map(({ family, label, ratio }) => (
-          <div key={family} className="rounded-lg border border-fd-border bg-fd-card p-3.5">
+          <div key={family} className="rounded-xl border border-fd-border bg-fd-card/50 p-3.5">
             <div className="mb-2.5 flex items-baseline justify-between gap-2">
               <span className="font-display text-sm font-semibold text-fd-foreground">{label}</span>
               <span className="font-mono text-[11px] text-fd-muted-foreground">{ratio}</span>

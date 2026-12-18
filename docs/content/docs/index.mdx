@@ -1,42 +1,43 @@
 ---
-title: "@amansanoj/brand"
-description: "A design system for Aman Sanoj's digital products. Shared foundations for color, typography, identity, and accessible interfaces."
+title: "Overview"
+description: "Shared design foundations for Aman Sanoj's digital products."
+icon: "BookOpen"
 ---
 
-`@amansanoj/brand` v4.0.0 provides the canonical design tokens, CSS custom properties, Tailwind configuration, typography definitions, and AS monogram assets used across Aman Sanoj's websites and applications.
+This design system establishes a unified visual language across Aman Sanoj's websites, documentation, and applications. Version 4.0 consolidates the brand around two chromatic pillars—primary blue and secondary gold—paired with Instrument Sans, Geist, and Geist Mono.
 
-## Design Principles
+## Core Principles
 
-- **Two brand colors (~80/20 hierarchy):** Primary blue (`#263450` light / `#afbdd9` dark) carries primary actions, links, focus rings, and structural emphasis. Secondary gold (`#f0a133`) provides deliberate supporting highlights.
-- **Five independent token families:** `text`, `background`, `primary`, `secondary`, and `accent` are stored explicitly without `var()` aliasing or cross-family inheritance.
-- **Accessible by shade selection:** Text pairings target WCAG 2.2 AAA (`>= 7:1` normal text, `>= 4.5:1` large text) using the supplied `50–950` shade scales rather than darkening the vibrant `#f0a133` gold base.
-- **Framework-independent exports:** The npm package ships only `index.ts`, `tailwind.config.ts`, `tokens.json`, `globals.css`, `assets/`, and `images/`.
+- **Two brand colors (~80/20 balance):** Primary blue anchors actions, links, focus indicators, and structural hierarchy. Secondary gold provides deliberate supporting emphasis without competing for visual attention.
+- **Five independent token families:** Text, background, primary, secondary, and accent each store explicit light and dark values across HEX, RGB, and OKLCH formats, with no cross-family `var()` aliasing.
+- **Accessibility through shade selection:** Normal text targets WCAG 2.2 AAA (7:1) by pairing surfaces with calibrated `50–950` shades rather than darkening the vibrant gold base.
+- **Framework-independent distribution:** The npm package ships only design tokens, CSS custom properties, Tailwind presets, and static brand assets.
 
-## Package Exports vs. Specimens
-
-<Callout type="info" title="What the package exports">
-  `@amansanoj/brand` exports **design tokens, CSS variables, Tailwind config, and SVG/media assets**. Interactive UI specimens in [Component Specimens](/brand/resources/components) are illustrative patterns built on top of those tokens—not a React component library export.
+<Callout type="info" title="Package exports vs. documentation specimens">
+  The published package provides tokens, stylesheets, Tailwind configuration, and monogram artwork. Interactive UI patterns in [Component Specimens](/brand/resources/components) illustrate how to apply those tokens and are not exported as a component library.
 </Callout>
+
+## Explore the System
 
 <Cards>
   <Card
     title="Installation & Integration"
     href="/brand/getting-started/installation"
-    description="Install @amansanoj/brand with npm, Bun, pnpm, or Yarn and wire CSS variables or Tailwind CSS."
+    description="Install the package with npm, Bun, pnpm, or Yarn and configure CSS variables or Tailwind CSS."
   />
   <Card
     title="Color System"
     href="/brand/foundations/colors"
-    description="Inspect all 360 light/dark HEX, RGB, and OKLCH values with side-by-side comparison and one-click copy."
+    description="Inspect all 360 light and dark values across HEX, RGB, and OKLCH with one-click copying."
+  />
+  <Card
+    title="Typography"
+    href="/brand/foundations/typography"
+    description="Explore Instrument Sans display headings, Geist interface copy, and Geist Mono technical scales."
   />
   <Card
     title="Token Explorer"
     href="/brand/resources/tokens"
-    description="Search and filter all 123 canonical tokens across color, typography, spacing, radius, shadow, and motion."
-  />
-  <Card
-    title="Accessibility & Contrast"
-    href="/brand/resources/accessibility"
-    description="Interactive WCAG 2.2 contrast calculator and canonical foreground/background pairing matrix."
+    description="Search and filter all 123 canonical tokens across color, spacing, radius, elevation, and motion."
   />
 </Cards>

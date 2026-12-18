@@ -23,7 +23,7 @@ export function ComponentSpecimens() {
   return (
     <div className="not-prose my-6 space-y-6">
       {/* Actions */}
-      <section className="rounded-lg border border-fd-border bg-fd-card p-4 space-y-3">
+      <section className="rounded-xl border border-fd-border bg-fd-card/50 p-4 space-y-3">
         <div className="flex items-center justify-between gap-2 border-b border-fd-border pb-2.5">
           <span className="font-display text-sm font-semibold text-fd-foreground">
             Buttons & Interactive States (Illustrative)
@@ -68,7 +68,7 @@ export function ComponentSpecimens() {
       </section>
 
       {/* Form Controls */}
-      <section className="rounded-lg border border-fd-border bg-fd-card p-4 space-y-4">
+      <section className="rounded-xl border border-fd-border bg-fd-card/50 p-4 space-y-4">
         <div className="border-b border-fd-border pb-2.5 font-display text-sm font-semibold text-fd-foreground">
           Form Controls & Focus Ring (Illustrative)
         </div>
@@ -103,7 +103,7 @@ export function ComponentSpecimens() {
       </section>
 
       {/* Semantic Status */}
-      <section className="rounded-lg border border-fd-border bg-fd-card p-4 space-y-3">
+      <section className="rounded-xl border border-fd-border bg-fd-card/50 p-4 space-y-3">
         <div className="border-b border-fd-border pb-2.5 font-display text-sm font-semibold text-fd-foreground">
           Semantic Status Colors (from globals.css)
         </div>

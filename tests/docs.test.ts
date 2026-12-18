@@ -13,6 +13,8 @@ describe("Fumadocs documentation build", () => {
       "api/search.json",
       "llms.txt",
       "llms-full.txt",
+      "llms.mdx/index.md",
+      "llms.mdx/foundations/colors.md",
       "sitemap-index.xml",
       "robots.txt",
       "tokens.json",

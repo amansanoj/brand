@@ -1,10 +1,20 @@
 {
   "title": "Documentation",
   "pages": [
+    "---Getting Started---",
     "index",
-    "getting-started",
-    "foundations",
-    "identity",
-    "resources"
+    "getting-started/installation",
+    "getting-started/migration",
+    "---Foundations---",
+    "foundations/colors",
+    "foundations/typography",
+    "foundations/layout",
+    "foundations/elevation-motion",
+    "---Identity---",
+    "identity/logo",
+    "---Resources---",
+    "resources/components",
+    "resources/accessibility",
+    "resources/tokens"
   ]
 }
