@@ -1,33 +1,103 @@
 import fs from "node:fs";
 import path from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import tokens from "../../../tokens.json";
 
-export const OG_WIDTH = 1200;
-export const OG_HEIGHT = 630;
+const require = createRequire(import.meta.url);
+
+/**
+ * Finds a canonical repository asset by walking upward from import.meta.url.
+ * Works regardless of process.cwd() and after Vite/Astro moves chunks into dist/.
+ */
+function findRepoAsset(relativePath: string): string {
+  let dir = path.dirname(fileURLToPath(import.meta.url));
+  for (let i = 0; i < 8; i++) {
+    const candidate = path.join(dir, relativePath);
+    if (fs.existsSync(candidate) && fs.existsSync(path.join(dir, "tokens.json"))) {
+      return candidate;
+    }
+    const parent = path.dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+  throw new Error(`Unable to locate canonical asset "${relativePath}" from ${import.meta.url}`);
+}
+
+const LOGO_PATH = findRepoAsset("assets/logo.svg");
+
+/**
+ * Single authoritative configuration for the approved OG image cover system.
+ * Artwork dimensions and ratios are derived from canvas dimensions and proportions.
+ */
+export const OG_CONFIG = {
+  width: 1200,
+  height: 630,
+  editorialRatio: 0.64,
+  paddingX: 72,
+  paddingY: 64,
+  artworkRows: 3,
+  middleNeutralSplit: 0.5,
+  bottomPrimarySplit: 0.6,
+  lockup: {
+    logoWidth: 68,
+    logoHeight: 38,
+    gap: 16,
+    packageName: "@amansanoj/brand",
+    packageFontSize: 32,
+    packageFontWeight: 500 as const,
+    packageLetterSpacing: "-0.02em",
+  },
+  typography: {
+    subtitleFontSize: 34,
+    subtitleFontWeight: 500 as const,
+    subtitleLetterSpacing: "-0.015em",
+    subtitleToTitleGap: 10,
+    titleCandidates: [88, 72, 64, 56, 52] as const,
+    titleFontWeight: 600 as const,
+    titleLineHeight: 1.02,
+    titleLetterSpacing: "-0.035em",
+    maxPreferredLines: 2,
+  },
+} as const;
+
+export const OG_WIDTH = OG_CONFIG.width;
+export const OG_HEIGHT = OG_CONFIG.height;
+
+// Derived layout geometry (64:36 split, 3 equal rows, 50:50 middle, 60:40 bottom)
+const EDITORIAL_WIDTH = Math.round(OG_CONFIG.width * OG_CONFIG.editorialRatio); // 768
+const ARTWORK_WIDTH = OG_CONFIG.width - EDITORIAL_WIDTH; // 432
+const CONTENT_WIDTH = EDITORIAL_WIDTH - OG_CONFIG.paddingX * 2; // 624
+const ROW_HEIGHT = OG_CONFIG.height / OG_CONFIG.artworkRows; // 210
+const MIDDLE_LEFT_PCT = `${OG_CONFIG.middleNeutralSplit * 100}%`;
+const MIDDLE_RIGHT_PCT = `${(1 - OG_CONFIG.middleNeutralSplit) * 100}%`;
+const BOTTOM_LEFT_PCT = `${OG_CONFIG.bottomPrimarySplit * 100}%`;
+const BOTTOM_RIGHT_PCT = `${(1 - OG_CONFIG.bottomPrimarySplit) * 100}%`;
 
 export interface OgImageOptions {
   title: string;
   section: string;
 }
 
-const FONT_DIR = path.resolve(process.cwd(), "node_modules");
-const LOGO_PATH = path.resolve(process.cwd(), "../assets/logo.svg");
+type LoadedFont = {
+  name: string;
+  data: Buffer;
+  weight: 500 | 600;
+  style: "normal";
+};
 
-let cachedFonts:
-  | { name: string; data: Buffer; weight: 400 | 500 | 600; style: "normal" }[]
-  | null = null;
-let cachedLogoPaths: string[] | null = null;
+let cachedFonts: LoadedFont[] | null = null;
+const cachedLogoDataUris = new Map<string, string>();
 
-function loadFonts() {
+function loadFonts(): LoadedFont[] {
   if (cachedFonts) return cachedFonts;
   cachedFonts = [
     {
       name: "Instrument Sans",
       data: fs.readFileSync(
-        path.join(
-          FONT_DIR,
+        require.resolve(
           "@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff",
         ),
       ),
@@ -37,15 +107,9 @@ function loadFonts() {
     {
       name: "Geist",
       data: fs.readFileSync(
-        path.join(FONT_DIR, "@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff"),
-      ),
-      weight: 400,
-      style: "normal",
-    },
-    {
-      name: "Geist",
-      data: fs.readFileSync(
-        path.join(FONT_DIR, "@fontsource/geist-sans/files/geist-sans-latin-500-normal.woff"),
+        require.resolve(
+          "@fontsource/geist-sans/files/geist-sans-latin-500-normal.woff",
+        ),
       ),
       weight: 500,
       style: "normal",
@@ -54,19 +118,72 @@ function loadFonts() {
   return cachedFonts;
 }
 
-function loadLogoPaths(): string[] {
-  if (cachedLogoPaths) return cachedLogoPaths;
+/**
+ * Loads the canonical assets/logo.svg and returns a base64 data URI with the
+ * requested canonical fill color applied, preserving viewBox, paths, transforms,
+ * and fill rules intact.
+ */
+function loadLogoDataUri(fillColor: string): string {
+  const existing = cachedLogoDataUris.get(fillColor);
+  if (existing) return existing;
   const raw = fs.readFileSync(LOGO_PATH, "utf8");
-  const matches = [...raw.matchAll(/d="([^"]+)"/g)];
-  cachedLogoPaths = matches.map((m) => m[1]!);
-  return cachedLogoPaths;
+  const tinted = raw.replace(
+    /fill="(?!none")[^"]*"/g,
+    `fill="${fillColor}"`,
+  );
+  const uri = `data:image/svg+xml;base64,${Buffer.from(tinted, "utf8").toString("base64")}`;
+  cachedLogoDataUris.set(fillColor, uri);
+  return uri;
 }
 
-function pickTitleSize(title: string): number {
-  if (title.length <= 12) return 88;
-  if (title.length <= 20) return 72;
-  if (title.length <= 28) return 60;
-  return 52;
+/**
+ * Uses Satori with the actual loaded Instrument Sans 600 font to measure
+ * rendered title height and select the largest candidate size in [52, 88]
+ * that fits without awkward multi-line wrapping.
+ */
+async function measureTitleSize(
+  title: string,
+  titleFont: LoadedFont,
+): Promise<number> {
+  const { titleCandidates, titleLineHeight, titleLetterSpacing, titleFontWeight, maxPreferredLines } =
+    OG_CONFIG.typography;
+
+  const measureLines = async (fontSize: number): Promise<number> => {
+    const svg = await satori(
+      {
+        type: "div",
+        props: {
+          style: {
+            width: `${CONTENT_WIDTH}px`,
+            display: "flex",
+            fontFamily: "Instrument Sans",
+            fontSize: `${fontSize}px`,
+            fontWeight: titleFontWeight,
+            lineHeight: titleLineHeight,
+            letterSpacing: titleLetterSpacing,
+          },
+          children: title,
+        },
+      } as Parameters<typeof satori>[0],
+      { width: CONTENT_WIDTH, fonts: [titleFont] },
+    );
+    const heightMatch = svg.match(/height="([0-9.]+)"/);
+    const renderedHeight = heightMatch ? Number(heightMatch[1]) : fontSize * titleLineHeight;
+    return Math.max(1, Math.round(renderedHeight / (fontSize * titleLineHeight)));
+  };
+
+  for (const size of titleCandidates) {
+    const lines = await measureLines(size);
+    if (size === titleCandidates[0]) {
+      if (lines === 1) return size;
+      continue;
+    }
+    if (lines <= maxPreferredLines) {
+      return size;
+    }
+  }
+
+  return titleCandidates[titleCandidates.length - 1]!;
 }
 
 export async function renderOgPng({
@@ -74,7 +191,7 @@ export async function renderOgPng({
   section,
 }: OgImageOptions): Promise<Buffer> {
   const fonts = loadFonts();
-  const logoPaths = loadLogoPaths();
+  const titleFont = fonts[0]!;
 
   const bg = tokens.color.hex.dark.base.background;
   const fg = tokens.color.hex.dark.base.text;
@@ -83,14 +200,9 @@ export async function renderOgPng({
   const pDark = tokens.color.hex.dark.base.primary;
   const gold = tokens.color.hex.dark.base.secondary;
 
-  const titleSize = pickTitleSize(title);
+  const logoSrc = loadLogoDataUri(pDark);
+  const titleSize = await measureTitleSize(title, titleFont);
 
-  // One canonical geometric publication cover across every page (1200 x 630)
-  // Text-to-artwork split: 64:36 (768px | 432px)
-  // Right artwork: 3 equal-height rows (210px each = 630px)
-  //   Top:    100% light-theme primary
-  //   Middle: 50% dark-theme background | 50% dark-theme text
-  //   Bottom: 60% dark-theme primary | 40% secondary
   // Chromatic area ratio (excluding neutrals): (1.0 + 0.6) : 0.4 = 80:20
   const tree = {
     type: "div",
@@ -103,17 +215,17 @@ export async function renderOgPng({
         fontFamily: "Geist",
       },
       children: [
-        // Left editorial column
+        // Left editorial column (64% = 768px)
         {
           type: "div",
           props: {
             style: {
-              width: "768px",
+              width: `${EDITORIAL_WIDTH}px`,
               height: `${OG_HEIGHT}px`,
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
-              padding: "64px 72px",
+              padding: `${OG_CONFIG.paddingY}px ${OG_CONFIG.paddingX}px`,
               boxSizing: "border-box",
             },
             children: [
@@ -124,20 +236,16 @@ export async function renderOgPng({
                   style: {
                     display: "flex",
                     alignItems: "center",
-                    gap: "16px",
+                    gap: `${OG_CONFIG.lockup.gap}px`,
                   },
                   children: [
                     {
-                      type: "svg",
+                      type: "img",
                       props: {
-                        viewBox: "0 0 300 167",
-                        width: 68,
-                        height: 38,
-                        fill: pDark,
-                        children: logoPaths.map((d) => ({
-                          type: "path",
-                          props: { d },
-                        })),
+                        src: logoSrc,
+                        width: OG_CONFIG.lockup.logoWidth,
+                        height: OG_CONFIG.lockup.logoHeight,
+                        alt: "AS",
                       },
                     },
                     {
@@ -145,12 +253,12 @@ export async function renderOgPng({
                       props: {
                         style: {
                           fontFamily: "Geist",
-                          fontSize: "32px",
-                          fontWeight: 500,
+                          fontSize: `${OG_CONFIG.lockup.packageFontSize}px`,
+                          fontWeight: OG_CONFIG.lockup.packageFontWeight,
                           color: fg,
-                          letterSpacing: "-0.02em",
+                          letterSpacing: OG_CONFIG.lockup.packageLetterSpacing,
                         },
-                        children: "@amansanoj/brand",
+                        children: OG_CONFIG.lockup.packageName,
                       },
                     },
                   ],
@@ -164,7 +272,7 @@ export async function renderOgPng({
                   style: {
                     display: "flex",
                     flexDirection: "column",
-                    gap: "10px",
+                    gap: `${OG_CONFIG.typography.subtitleToTitleGap}px`,
                   },
                   children: [
                     {
@@ -172,10 +280,10 @@ export async function renderOgPng({
                       props: {
                         style: {
                           fontFamily: "Geist",
-                          fontSize: "34px",
-                          fontWeight: 500,
+                          fontSize: `${OG_CONFIG.typography.subtitleFontSize}px`,
+                          fontWeight: OG_CONFIG.typography.subtitleFontWeight,
                           color: muted,
-                          letterSpacing: "-0.015em",
+                          letterSpacing: OG_CONFIG.typography.subtitleLetterSpacing,
                         },
                         children: section,
                       },
@@ -186,9 +294,9 @@ export async function renderOgPng({
                         style: {
                           fontFamily: "Instrument Sans",
                           fontSize: `${titleSize}px`,
-                          fontWeight: 600,
-                          lineHeight: 1.02,
-                          letterSpacing: "-0.035em",
+                          fontWeight: OG_CONFIG.typography.titleFontWeight,
+                          lineHeight: OG_CONFIG.typography.titleLineHeight,
+                          letterSpacing: OG_CONFIG.typography.titleLetterSpacing,
                           color: fg,
                         },
                         children: title,
@@ -201,12 +309,12 @@ export async function renderOgPng({
           },
         },
 
-        // Identical right geometric composition across all pages
+        // Right geometric artwork (36% = 432px, 3 equal rows of 210px)
         {
           type: "div",
           props: {
             style: {
-              width: "432px",
+              width: `${ARTWORK_WIDTH}px`,
               height: `${OG_HEIGHT}px`,
               display: "flex",
               flexDirection: "column",
@@ -215,24 +323,24 @@ export async function renderOgPng({
               {
                 type: "div",
                 props: {
-                  style: { width: "100%", height: "210px", backgroundColor: pBase },
+                  style: { width: "100%", height: `${ROW_HEIGHT}px`, backgroundColor: pBase },
                 },
               },
               {
                 type: "div",
                 props: {
-                  style: { display: "flex", width: "100%", height: "210px" },
+                  style: { display: "flex", width: "100%", height: `${ROW_HEIGHT}px` },
                   children: [
                     {
                       type: "div",
                       props: {
-                        style: { width: "50%", height: "210px", backgroundColor: bg },
+                        style: { width: MIDDLE_LEFT_PCT, height: `${ROW_HEIGHT}px`, backgroundColor: bg },
                       },
                     },
                     {
                       type: "div",
                       props: {
-                        style: { width: "50%", height: "210px", backgroundColor: fg },
+                        style: { width: MIDDLE_RIGHT_PCT, height: `${ROW_HEIGHT}px`, backgroundColor: fg },
                       },
                     },
                   ],
@@ -241,18 +349,18 @@ export async function renderOgPng({
               {
                 type: "div",
                 props: {
-                  style: { display: "flex", width: "100%", height: "210px" },
+                  style: { display: "flex", width: "100%", height: `${ROW_HEIGHT}px` },
                   children: [
                     {
                       type: "div",
                       props: {
-                        style: { width: "60%", height: "210px", backgroundColor: pDark },
+                        style: { width: BOTTOM_LEFT_PCT, height: `${ROW_HEIGHT}px`, backgroundColor: pDark },
                       },
                     },
                     {
                       type: "div",
                       props: {
-                        style: { width: "40%", height: "210px", backgroundColor: gold },
+                        style: { width: BOTTOM_RIGHT_PCT, height: `${ROW_HEIGHT}px`, backgroundColor: gold },
                       },
                     },
                   ],

@@ -1,12 +1,102 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { inflateSync } from "node:zlib";
 
 const docsDir = dirname(dirname(fileURLToPath(import.meta.url)));
+const rootDir = dirname(docsDir);
 const distDir = join(docsDir, "dist");
 const contentDir = join(docsDir, "content/docs");
+const canonicalTokens = JSON.parse(readFileSync(join(rootDir, "tokens.json"), "utf8"));
 
 const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+function hexToRgb(hex) {
+  const h = hex.replace("#", "");
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+
+function paeth(a, b, c) {
+  const p = a + b - c;
+  const pa = Math.abs(p - a);
+  const pb = Math.abs(p - b);
+  const pc = Math.abs(p - c);
+  if (pa <= pb && pa <= pc) return a;
+  if (pb <= pc) return b;
+  return c;
+}
+
+function decodePng(buf) {
+  if (!buf.subarray(0, 8).equals(PNG_MAGIC)) {
+    throw new Error("Invalid PNG magic bytes");
+  }
+  let offset = 8;
+  let width = 0;
+  let height = 0;
+  let bitDepth = 0;
+  let colorType = 0;
+  const idatChunks = [];
+  while (offset < buf.length) {
+    const len = buf.readUInt32BE(offset);
+    const type = buf.subarray(offset + 4, offset + 8).toString("ascii");
+    const data = buf.subarray(offset + 8, offset + 8 + len);
+    if (type === "IHDR") {
+      width = data.readUInt32BE(0);
+      height = data.readUInt32BE(4);
+      bitDepth = data[8];
+      colorType = data[9];
+    } else if (type === "IDAT") {
+      idatChunks.push(data);
+    } else if (type === "IEND") {
+      break;
+    }
+    offset += 12 + len;
+  }
+  if (bitDepth !== 8 || (colorType !== 6 && colorType !== 2)) {
+    throw new Error(`Unsupported PNG format: bitDepth=${bitDepth}, colorType=${colorType}`);
+  }
+  const bpp = colorType === 6 ? 4 : 3;
+  const stride = width * bpp;
+  const raw = inflateSync(Buffer.concat(idatChunks));
+  const pixels = Buffer.alloc(height * stride);
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (stride + 1)];
+    const rowStart = y * (stride + 1) + 1;
+    const outStart = y * stride;
+    for (let x = 0; x < stride; x++) {
+      const val = raw[rowStart + x];
+      const left = x >= bpp ? pixels[outStart + x - bpp] : 0;
+      const up = y > 0 ? pixels[outStart - stride + x] : 0;
+      const upLeft = y > 0 && x >= bpp ? pixels[outStart - stride + x - bpp] : 0;
+      let recon = val;
+      if (filter === 1) recon = (val + left) & 0xff;
+      else if (filter === 2) recon = (val + up) & 0xff;
+      else if (filter === 3) recon = (val + ((left + up) >> 1)) & 0xff;
+      else if (filter === 4) recon = (val + paeth(left, up, upLeft)) & 0xff;
+      pixels[outStart + x] = recon;
+    }
+  }
+  return {
+    width,
+    height,
+    rgb(x, y) {
+      const i = (y * width + x) * bpp;
+      return [pixels[i], pixels[i + 1], pixels[i + 2]];
+    },
+  };
+}
+
+function colorClose(a, b, tol = 2) {
+  return Math.abs(a[0] - b[0]) <= tol && Math.abs(a[1] - b[1]) <= tol && Math.abs(a[2] - b[2]) <= tol;
+}
+
+const OG_COLORS = {
+  bg: hexToRgb(canonicalTokens.color.hex.dark.base.background),
+  fg: hexToRgb(canonicalTokens.color.hex.dark.base.text),
+  pBase: hexToRgb(canonicalTokens.color.hex.light.base.primary),
+  pDark: hexToRgb(canonicalTokens.color.hex.dark.base.primary),
+  gold: hexToRgb(canonicalTokens.color.hex.dark.base.secondary),
+};
 
 function discoverMdxSlugs(dir, base = dir) {
   const slugs = [];
@@ -65,8 +155,59 @@ for (const rel of requiredFiles) {
   }
   if (rel.endsWith(".png")) {
     const buf = readFileSync(full);
-    if (buf.length < 1000 || !buf.subarray(0, 8).equals(PNG_MAGIC)) {
+    if (buf.length < 1000) {
       throw new Error(`Invalid or empty PNG artifact: ${rel} (${buf.length} bytes)`);
+    }
+    const img = decodePng(buf);
+    if (img.width !== 1200 || img.height !== 630) {
+      throw new Error(`Unexpected PNG dimensions for ${rel}: ${img.width}x${img.height}`);
+    }
+    // Verify canonical artwork colors at safe interior points of each region
+    const checks = [
+      ["top-row primary", 984, 105, OG_COLORS.pBase],
+      ["middle-left bg", 876, 315, OG_COLORS.bg],
+      ["middle-right fg", 1092, 315, OG_COLORS.fg],
+      ["bottom-left primary", 896, 525, OG_COLORS.pDark],
+      ["bottom-right secondary", 1112, 525, OG_COLORS.gold],
+    ];
+    for (const [label, x, y, expected] of checks) {
+      const actual = img.rgb(x, y);
+      if (!colorClose(actual, expected)) {
+        throw new Error(
+          `OG artwork color mismatch in ${rel} (${label}): got rgb(${actual.join(",")}), expected rgb(${expected.join(",")})`,
+        );
+      }
+    }
+    // Verify exact 80:20 primary-to-secondary chromatic ratio across artwork (x >= 768)
+    let primaryPx = 0;
+    let secondaryPx = 0;
+    for (let y = 0; y < img.height; y++) {
+      for (let x = 768; x < img.width; x++) {
+        const c = img.rgb(x, y);
+        if (colorClose(c, OG_COLORS.pBase, 4) || colorClose(c, OG_COLORS.pDark, 4)) {
+          primaryPx++;
+        } else if (colorClose(c, OG_COLORS.gold, 4)) {
+          secondaryPx++;
+        }
+      }
+    }
+    const chromaticTotal = primaryPx + secondaryPx;
+    const primaryShare = primaryPx / chromaticTotal;
+    if (Math.abs(primaryShare - 0.8) > 0.005) {
+      throw new Error(
+        `OG chromatic 80:20 ratio drift in ${rel}: primary=${(primaryShare * 100).toFixed(2)}%`,
+      );
+    }
+    // Verify no text/lockup pixels leak into outer safe margins of editorial column
+    for (let x = 0; x < 768; x++) {
+      if (!colorClose(img.rgb(x, 4), OG_COLORS.bg) || !colorClose(img.rgb(x, 625), OG_COLORS.bg)) {
+        throw new Error(`OG vertical margin overflow in ${rel} at x=${x}`);
+      }
+    }
+    for (let y = 0; y < 630; y++) {
+      if (!colorClose(img.rgb(4, y), OG_COLORS.bg) || !colorClose(img.rgb(763, y), OG_COLORS.bg)) {
+        throw new Error(`OG horizontal margin overflow in ${rel} at y=${y}`);
+      }
     }
   }
 }
@@ -161,7 +302,17 @@ for (const slug of mdxSlugs) {
   if (!ogType || !ogTitle || !ogDesc || !ogImage || !ogImageAlt) {
     throw new Error(`Incomplete Open Graph metadata in ${htmlRel}`);
   }
-  if (twCard !== "summary_large_image" || !twTitle || !twDesc || !twImage || !twImageAlt) {
+  const expectedOgImage =
+    slug === ""
+      ? "https://amansanoj.github.io/brand/og/default.png"
+      : `https://amansanoj.github.io/brand/og/${slug}.png`;
+  if (ogImage !== expectedOgImage) {
+    throw new Error(`og:image mismatch in ${htmlRel}: got "${ogImage}", expected "${expectedOgImage}"`);
+  }
+  if (twImage !== expectedOgImage) {
+    throw new Error(`twitter:image mismatch in ${htmlRel}: got "${twImage}", expected "${expectedOgImage}"`);
+  }
+  if (twCard !== "summary_large_image" || !twTitle || !twDesc || !twImageAlt) {
     throw new Error(`Incomplete Twitter Card metadata in ${htmlRel}`);
   }
   if (!llmsAlt || !llmsAlt.endsWith("/brand/llms.txt")) {
