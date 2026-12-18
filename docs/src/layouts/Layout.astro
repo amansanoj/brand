@@ -1,37 +1,34 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import {
+  LLMS_INDEX_URL,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_WIDTH,
+  type PageSeo,
+} from "@/lib/seo";
 import "@/styles/global.css";
 
 interface Props {
-  title: string;
-  description?: string;
-  canonicalPath?: string;
-  ogImagePath?: string;
-  ogImageAlt?: string;
+  seo: PageSeo;
 }
 
-const {
-  title,
-  description = "Design foundations, visual identity and interface standards.",
-  canonicalPath = "/brand/",
-  ogImagePath = "/brand/og/default.png",
-  ogImageAlt,
-} = Astro.props;
-
-const isHome = title === "Overview" || title === "@amansanoj/brand";
-const resolvedAlt = ogImageAlt ?? (isHome ? "Aman Sanoj Brand" : `${title}, Aman Sanoj Brand`);
-const fullTitle = isHome ? "Aman Sanoj Brand" : title;
-const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
-const ogImage = new URL(ogImagePath, Astro.site).toString();
+const { seo } = Astro.props;
+const jsonLd = JSON.stringify(seo.structuredData).replace(/</g, "\\u003c");
 ---
 
 <html lang="en" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    <title>{seo.searchTitle}</title>
+    <meta name="description" content={seo.description} />
+    <meta name="author" content={seo.author} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={seo.canonicalUrl} />
+    <link rel="alternate" type="text/plain" title="LLMs Index" href={LLMS_INDEX_URL} />
+    {seo.markdownUrl && (
+      <link rel="alternate" type="text/markdown" title={`${seo.socialTitle} (Markdown)`} href={seo.markdownUrl} />
+    )}
     <link
       rel="icon"
       type="image/svg+xml"
@@ -46,21 +43,25 @@ const ogImage = new URL(ogImagePath, Astro.site).toString();
       media="(prefers-color-scheme: dark)"
       data-brand-favicon="dark"
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="@amansanoj/brand" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:type" content={seo.ogType} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={seo.siteName} />
+    <meta property="og:title" content={seo.socialTitle} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={seo.canonicalUrl} />
+    <meta property="og:image" content={seo.ogImageUrl} />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={resolvedAlt} />
+    <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+    <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
+    <meta property="og:image:alt" content={seo.ogImageAlt} />
+    {seo.section && <meta property="article:section" content={seo.section} />}
+    {seo.lastModified && <meta property="article:modified_time" content={seo.lastModified} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={resolvedAlt} />
+    <meta name="twitter:title" content={seo.socialTitle} />
+    <meta name="twitter:description" content={seo.description} />
+    <meta name="twitter:image" content={seo.ogImageUrl} />
+    <meta name="twitter:image:alt" content={seo.ogImageAlt} />
+    <script type="application/ld+json" set:html={jsonLd} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="/brand/globals.css" />

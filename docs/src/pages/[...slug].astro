@@ -2,6 +2,7 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import Layout from "@/layouts/Layout.astro";
 import { Docs } from "@/components/docs";
+import { buildPageSeo } from "@/lib/seo";
 import { source } from "@/lib/source";
 
 export const prerender = true;
@@ -26,14 +27,18 @@ const githubUrl = `https://github.com/amansanoj/brand/blob/main/docs/content/doc
 const lastModified = page.data.lastModified
   ? new Date(page.data.lastModified).toISOString()
   : undefined;
+const seo = buildPageSeo({
+  title: page.data.title,
+  description: page.data.description,
+  slugs: page.slugs,
+  canonicalPath,
+  markdownPath: markdownUrl,
+  ogImagePath,
+  lastModified,
+});
 ---
 
-<Layout
-  title={page.data.title}
-  description={page.data.description}
-  canonicalPath={canonicalPath}
-  ogImagePath={ogImagePath}
->
+<Layout seo={seo}>
   <Docs
     client:load
     transition:persist="docs"
