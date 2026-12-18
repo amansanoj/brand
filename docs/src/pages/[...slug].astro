@@ -20,6 +20,7 @@ const { body: Content, toc } = await page.data.load();
 const pageTree = await source.serializePageTree(source.getPageTree());
 const canonicalPath = page.url.endsWith("/") ? page.url : `${page.url}/`;
 const slugPart = page.slugs.length > 0 ? page.slugs.join("/") : "index";
+const ogImagePath = page.slugs.length > 0 ? `/brand/og/${page.slugs.join("/")}.png` : "/brand/og/default.png";
 const markdownUrl = `/brand/llms.mdx/${slugPart}.md`;
 const githubUrl = `https://github.com/amansanoj/brand/blob/main/docs/content/docs/${encodeURI(page.path)}`;
 const lastModified = page.data.lastModified
@@ -31,6 +32,7 @@ const lastModified = page.data.lastModified
   title={page.data.title}
   description={page.data.description}
   canonicalPath={canonicalPath}
+  ogImagePath={ogImagePath}
 >
   <Docs
     client:load
