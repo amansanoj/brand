@@ -1,6 +1,7 @@
 import { BrandLogo } from "@/components/BrandLogo";
 import { tokens } from "@/lib/tokens";
 import { SpecimenFigure } from "@/components/specimens/ui";
+import pkg from "../../../../package.json";
 
 export function BrandSnapshot() {
   const light = tokens.color.hex.light.base;
@@ -18,7 +19,7 @@ export function BrandSnapshot() {
             AS Monogram
           </div>
           <div className="text-xs tabular-nums text-fd-muted-foreground">
-            300:167 SVG · v4.0.1
+            300:167 SVG · v{pkg.version}
           </div>
         </div>
       </div>

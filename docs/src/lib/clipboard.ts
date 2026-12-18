@@ -2,7 +2,7 @@ let toastEl: HTMLElement | null = null;
 let toastTimer: ReturnType<typeof setTimeout> | undefined;
 
 function ensureToast(): HTMLElement {
-  if (!toastEl) {
+  if (!toastEl || !toastEl.isConnected) {
     toastEl = document.getElementById("ds-global-toast");
     if (!toastEl) {
       toastEl = document.createElement("div");

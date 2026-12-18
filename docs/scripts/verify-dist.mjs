@@ -1,45 +1,35 @@
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const docsDir = dirname(dirname(fileURLToPath(import.meta.url)));
 const distDir = join(docsDir, "dist");
+const contentDir = join(docsDir, "content/docs");
 
+const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+function discoverMdxSlugs(dir, base = dir) {
+  const slugs = [];
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    if (statSync(full).isDirectory()) {
+      slugs.push(...discoverMdxSlugs(full, base));
+    } else if (entry.endsWith(".mdx")) {
+      const rel = relative(base, full).replace(/\\/g, "/").replace(/\.mdx$/, "");
+      slugs.push(rel === "index" ? "" : rel.replace(/\/index$/, ""));
+    }
+  }
+  return slugs.sort();
+}
+
+const mdxSlugs = discoverMdxSlugs(contentDir);
 const requiredFiles = [
-  "index.html",
-  "getting-started/design-philosophy/index.html",
-  "getting-started/installation/index.html",
-  "getting-started/theming/index.html",
-  "integrations/html-css/index.html",
-  "integrations/react-vite/index.html",
-  "integrations/astro/index.html",
-  "integrations/tailwind/index.html",
-  "integrations/typescript-json/index.html",
-  "foundations/colors/index.html",
-  "foundations/typography/index.html",
-  "foundations/spacing/index.html",
-  "foundations/radius-borders/index.html",
-  "foundations/surfaces-elevation/index.html",
-  "foundations/motion/index.html",
-  "foundations/breakpoints-layering/index.html",
-  "identity/logo/index.html",
-  "identity/favicons-assets/index.html",
-  "patterns/buttons-actions/index.html",
-  "patterns/navigation-search/index.html",
-  "patterns/forms-validation/index.html",
-  "patterns/cards-overlays/index.html",
-  "patterns/feedback-states/index.html",
-  "guidelines/accessibility/index.html",
-  "guidelines/consistency-mistakes/index.html",
-  "engineering/token-architecture/index.html",
-  "engineering/standards-testing/index.html",
-  "agents/instructions/index.html",
-  "agents/workflow/index.html",
-  "agents/review-checklist/index.html",
-  "agents/machine-readable/index.html",
-  "reference/tokens/index.html",
-  "reference/contrast/index.html",
-  "reference/exports-changelog/index.html",
+  // Dynamically discovered HTML, Markdown, and OG PNGs for every MDX page
+  ...mdxSlugs.flatMap((slug) =>
+    slug === ""
+      ? ["index.html", "llms.mdx/index.md", "og/default.png"]
+      : [`${slug}/index.html`, `llms.mdx/${slug}.md`, `og/${slug}.png`],
+  ),
   // Legacy redirects
   "foundations/layout/index.html",
   "foundations/elevation-motion/index.html",
@@ -50,8 +40,6 @@ const requiredFiles = [
   "api/search.json",
   "llms.txt",
   "llms-full.txt",
-  "llms.mdx/index.md",
-  "llms.mdx/foundations/colors.md",
   "getting-started/llms-full.txt",
   "integrations/llms-full.txt",
   "foundations/llms-full.txt",
@@ -75,6 +63,12 @@ for (const rel of requiredFiles) {
   if (!existsSync(full)) {
     throw new Error(`Missing built documentation file: ${rel}`);
   }
+  if (rel.endsWith(".png")) {
+    const buf = readFileSync(full);
+    if (buf.length < 1000 || !buf.subarray(0, 8).equals(PNG_MAGIC)) {
+      throw new Error(`Invalid or empty PNG artifact: ${rel} (${buf.length} bytes)`);
+    }
+  }
 }
 
 const searchRaw = readFileSync(join(distDir, "api/search.json"), "utf8");
@@ -87,7 +81,13 @@ if (!searchRaw.includes("/brand/foundations/colors")) {
 }
 
 const llmsFull = readFileSync(join(distDir, "llms-full.txt"), "utf8");
-for (const rawTag of ["<ColorPalette", "<TokenExplorer", "<TypographyPlayground", "<ContrastChecker", "<CopyAgentInstructions"]) {
+for (const rawTag of [
+  "<ColorPalette",
+  "<TokenExplorer",
+  "<TypographyPlayground",
+  "<ContrastChecker",
+  "<CopyAgentInstructions",
+]) {
   if (llmsFull.includes(rawTag)) {
     throw new Error(`Unexpanded JSX tag ${rawTag} found in llms-full.txt`);
   }
@@ -98,4 +98,6 @@ if (retiredHexPattern.test(llmsFull)) {
   throw new Error("Retired v3 hex literal found in llms-full.txt");
 }
 
-console.log(`Verified ${requiredFiles.length} built documentation artifacts in docs/dist.`);
+console.log(
+  `Verified ${requiredFiles.length} built documentation artifacts (${mdxSlugs.length} MDX pages + ${mdxSlugs.length} OG PNGs) in docs/dist.`,
+);

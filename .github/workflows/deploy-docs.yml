@@ -29,6 +29,7 @@ jobs:
         with:
           bun-version: 1.4.5
       - run: cd docs && bun install --frozen-lockfile && bun run build && node scripts/verify-dist.mjs
+      - run: bun install --frozen-lockfile && bun test
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs/dist
