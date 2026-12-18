@@ -76,21 +76,22 @@ export async function renderOgPng({
   const fonts = loadFonts();
   const logoPaths = loadLogoPaths();
 
-  const bg = tokens.color.hex.dark.base.background; // #050505
-  const fg = tokens.color.hex.dark.base.text; // #e6e6e6
-  const muted = tokens.color.hex.dark.text["300"]; // #b3b3b3
-  const p900 = tokens.color.hex.light.primary["900"]; // #101623
-  const pBase = tokens.color.hex.light.base.primary; // #263450
-  const p700 = tokens.color.hex.light.primary["700"]; // #314368
-  const pDark = tokens.color.hex.dark.base.primary; // #afbdd9
-  const gold = tokens.color.hex.dark.base.secondary; // #f0a133
+  const bg = tokens.color.hex.dark.base.background;
+  const fg = tokens.color.hex.dark.base.text;
+  const muted = tokens.color.hex.dark.text["300"];
+  const pBase = tokens.color.hex.light.base.primary;
+  const pDark = tokens.color.hex.dark.base.primary;
+  const gold = tokens.color.hex.dark.base.secondary;
 
   const titleSize = pickTitleSize(title);
 
   // One canonical geometric publication cover across every page (1200 x 630)
-  // Left editorial column: 768px | Right geometric field: 432px
-  // Right vertical rhythm: 270px / 180px / 180px (= 630px)
-  // Right horizontal splits: 432 | 216 + 216 | 270 + 162 (= 432px)
+  // Text-to-artwork split: 64:36 (768px | 432px)
+  // Right artwork: 3 equal-height rows (210px each = 630px)
+  //   Top:    100% light-theme primary
+  //   Middle: 50% dark-theme background | 50% dark-theme text
+  //   Bottom: 60% dark-theme primary | 40% secondary
+  // Chromatic area ratio (excluding neutrals): (1.0 + 0.6) : 0.4 = 80:20
   const tree = {
     type: "div",
     props: {
@@ -214,24 +215,24 @@ export async function renderOgPng({
               {
                 type: "div",
                 props: {
-                  style: { width: "432px", height: "270px", backgroundColor: pBase },
+                  style: { width: "100%", height: "210px", backgroundColor: pBase },
                 },
               },
               {
                 type: "div",
                 props: {
-                  style: { display: "flex", width: "432px", height: "180px" },
+                  style: { display: "flex", width: "100%", height: "210px" },
                   children: [
                     {
                       type: "div",
                       props: {
-                        style: { width: "216px", height: "180px", backgroundColor: p900 },
+                        style: { width: "50%", height: "210px", backgroundColor: bg },
                       },
                     },
                     {
                       type: "div",
                       props: {
-                        style: { width: "216px", height: "180px", backgroundColor: p700 },
+                        style: { width: "50%", height: "210px", backgroundColor: fg },
                       },
                     },
                   ],
@@ -240,18 +241,18 @@ export async function renderOgPng({
               {
                 type: "div",
                 props: {
-                  style: { display: "flex", width: "432px", height: "180px" },
+                  style: { display: "flex", width: "100%", height: "210px" },
                   children: [
                     {
                       type: "div",
                       props: {
-                        style: { width: "270px", height: "180px", backgroundColor: pDark },
+                        style: { width: "60%", height: "210px", backgroundColor: pDark },
                       },
                     },
                     {
                       type: "div",
                       props: {
-                        style: { width: "162px", height: "180px", backgroundColor: gold },
+                        style: { width: "40%", height: "210px", backgroundColor: gold },
                       },
                     },
                   ],
