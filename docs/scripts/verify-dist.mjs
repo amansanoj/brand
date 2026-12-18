@@ -98,6 +98,68 @@ const OG_COLORS = {
   gold: hexToRgb(canonicalTokens.color.hex.dark.base.secondary),
 };
 
+function verifyCoverPng(filePath, label, expectedWidth, expectedHeight, maxBytes) {
+  const buf = readFileSync(filePath);
+  if (buf.length < 1000) {
+    throw new Error(`Invalid or empty PNG artifact: ${label} (${buf.length} bytes)`);
+  }
+  if (maxBytes && buf.length >= maxBytes) {
+    throw new Error(`PNG exceeds ${maxBytes} bytes: ${label} (${buf.length} bytes)`);
+  }
+  const img = decodePng(buf);
+  if (img.width !== expectedWidth || img.height !== expectedHeight) {
+    throw new Error(
+      `Unexpected PNG dimensions for ${label}: ${img.width}x${img.height} (expected ${expectedWidth}x${expectedHeight})`,
+    );
+  }
+  const editorialWidth = Math.round(expectedWidth * 0.64);
+  const rowH = expectedHeight / 3;
+  const artW = expectedWidth - editorialWidth;
+  const checks = [
+    ["top-row primary", editorialWidth + Math.round(artW * 0.5), Math.round(rowH * 0.5), OG_COLORS.pBase],
+    ["middle-left bg", editorialWidth + Math.round(artW * 0.25), Math.round(rowH * 1.5), OG_COLORS.bg],
+    ["middle-right fg", editorialWidth + Math.round(artW * 0.75), Math.round(rowH * 1.5), OG_COLORS.fg],
+    ["bottom-left primary", editorialWidth + Math.round(artW * 0.3), Math.round(rowH * 2.5), OG_COLORS.pDark],
+    ["bottom-right secondary", editorialWidth + Math.round(artW * 0.8), Math.round(rowH * 2.5), OG_COLORS.gold],
+  ];
+  for (const [region, x, y, expected] of checks) {
+    const actual = img.rgb(x, y);
+    if (!colorClose(actual, expected)) {
+      throw new Error(
+        `Artwork color mismatch in ${label} (${region}): got rgb(${actual.join(",")}), expected rgb(${expected.join(",")})`,
+      );
+    }
+  }
+  let primaryPx = 0;
+  let secondaryPx = 0;
+  for (let y = 0; y < img.height; y++) {
+    for (let x = editorialWidth; x < img.width; x++) {
+      const c = img.rgb(x, y);
+      if (colorClose(c, OG_COLORS.pBase, 4) || colorClose(c, OG_COLORS.pDark, 4)) {
+        primaryPx++;
+      } else if (colorClose(c, OG_COLORS.gold, 4)) {
+        secondaryPx++;
+      }
+    }
+  }
+  const primaryShare = primaryPx / (primaryPx + secondaryPx);
+  if (Math.abs(primaryShare - 0.8) > 0.005) {
+    throw new Error(
+      `Chromatic 80:20 ratio drift in ${label}: primary=${(primaryShare * 100).toFixed(2)}%`,
+    );
+  }
+  for (let x = 0; x < editorialWidth; x++) {
+    if (!colorClose(img.rgb(x, 4), OG_COLORS.bg) || !colorClose(img.rgb(x, expectedHeight - 5), OG_COLORS.bg)) {
+      throw new Error(`Vertical margin overflow in ${label} at x=${x}`);
+    }
+  }
+  for (let y = 0; y < expectedHeight; y++) {
+    if (!colorClose(img.rgb(4, y), OG_COLORS.bg) || !colorClose(img.rgb(editorialWidth - 5, y), OG_COLORS.bg)) {
+      throw new Error(`Horizontal margin overflow in ${label} at y=${y}`);
+    }
+  }
+}
+
 function discoverMdxSlugs(dir, base = dir) {
   const slugs = [];
   for (const entry of readdirSync(dir)) {
@@ -154,62 +216,20 @@ for (const rel of requiredFiles) {
     throw new Error(`Missing built documentation file: ${rel}`);
   }
   if (rel.endsWith(".png")) {
-    const buf = readFileSync(full);
-    if (buf.length < 1000) {
-      throw new Error(`Invalid or empty PNG artifact: ${rel} (${buf.length} bytes)`);
-    }
-    const img = decodePng(buf);
-    if (img.width !== 1200 || img.height !== 630) {
-      throw new Error(`Unexpected PNG dimensions for ${rel}: ${img.width}x${img.height}`);
-    }
-    // Verify canonical artwork colors at safe interior points of each region
-    const checks = [
-      ["top-row primary", 984, 105, OG_COLORS.pBase],
-      ["middle-left bg", 876, 315, OG_COLORS.bg],
-      ["middle-right fg", 1092, 315, OG_COLORS.fg],
-      ["bottom-left primary", 896, 525, OG_COLORS.pDark],
-      ["bottom-right secondary", 1112, 525, OG_COLORS.gold],
-    ];
-    for (const [label, x, y, expected] of checks) {
-      const actual = img.rgb(x, y);
-      if (!colorClose(actual, expected)) {
-        throw new Error(
-          `OG artwork color mismatch in ${rel} (${label}): got rgb(${actual.join(",")}), expected rgb(${expected.join(",")})`,
-        );
-      }
-    }
-    // Verify exact 80:20 primary-to-secondary chromatic ratio across artwork (x >= 768)
-    let primaryPx = 0;
-    let secondaryPx = 0;
-    for (let y = 0; y < img.height; y++) {
-      for (let x = 768; x < img.width; x++) {
-        const c = img.rgb(x, y);
-        if (colorClose(c, OG_COLORS.pBase, 4) || colorClose(c, OG_COLORS.pDark, 4)) {
-          primaryPx++;
-        } else if (colorClose(c, OG_COLORS.gold, 4)) {
-          secondaryPx++;
-        }
-      }
-    }
-    const chromaticTotal = primaryPx + secondaryPx;
-    const primaryShare = primaryPx / chromaticTotal;
-    if (Math.abs(primaryShare - 0.8) > 0.005) {
-      throw new Error(
-        `OG chromatic 80:20 ratio drift in ${rel}: primary=${(primaryShare * 100).toFixed(2)}%`,
-      );
-    }
-    // Verify no text/lockup pixels leak into outer safe margins of editorial column
-    for (let x = 0; x < 768; x++) {
-      if (!colorClose(img.rgb(x, 4), OG_COLORS.bg) || !colorClose(img.rgb(x, 625), OG_COLORS.bg)) {
-        throw new Error(`OG vertical margin overflow in ${rel} at x=${x}`);
-      }
-    }
-    for (let y = 0; y < 630; y++) {
-      if (!colorClose(img.rgb(4, y), OG_COLORS.bg) || !colorClose(img.rgb(763, y), OG_COLORS.bg)) {
-        throw new Error(`OG horizontal margin overflow in ${rel} at y=${y}`);
-      }
-    }
+    verifyCoverPng(full, rel, 1200, 630);
   }
+}
+
+// Verify repository publication assets (README banner + GitHub social preview)
+const repoAssets = [
+  { path: join(rootDir, ".github/assets/banner.png"), label: ".github/assets/banner.png", width: 1200, height: 400 },
+  { path: join(rootDir, ".github/assets/github-social-preview.png"), label: ".github/assets/github-social-preview.png", width: 1280, height: 640, maxBytes: 1_000_000 },
+];
+for (const asset of repoAssets) {
+  if (!existsSync(asset.path)) {
+    throw new Error(`Missing repository publication asset: ${asset.label}`);
+  }
+  verifyCoverPng(asset.path, asset.label, asset.width, asset.height, asset.maxBytes);
 }
 
 const searchRaw = readFileSync(join(distDir, "api/search.json"), "utf8");
@@ -336,10 +356,10 @@ for (const slug of mdxSlugs) {
     if (title !== "Overview | Aman Sanoj Brand") {
       throw new Error(`Unexpected homepage <title>: ${title}`);
     }
-    if (ogTitle !== "Overview") {
+    if (ogTitle !== "Aman Sanoj Design System") {
       throw new Error(`Unexpected homepage og:title: ${ogTitle}`);
     }
-    if (twTitle !== "Overview") {
+    if (twTitle !== "Aman Sanoj Design System") {
       throw new Error(`Unexpected homepage twitter:title: ${twTitle}`);
     }
     if (ogSite !== "@amansanoj/brand") {

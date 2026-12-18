@@ -406,21 +406,53 @@ export async function renderCoverPng({
     .asPng();
 }
 
+export type PublicationFormat =
+  | "readme-banner"
+  | "github-social"
+  | "docs-home-og"
+  | "docs-page-og";
+
+export const PUBLICATION_FORMATS: Record<
+  PublicationFormat,
+  { width: number; height: number; paddingY: number; defaultTitleSize?: number }
+> = {
+  "readme-banner": { width: 1200, height: 400, paddingY: 52, defaultTitleSize: 80 },
+  "github-social": { width: 1280, height: 640, paddingY: 64, defaultTitleSize: 88 },
+  "docs-home-og": { width: 1200, height: 630, paddingY: 64, defaultTitleSize: 88 },
+  "docs-page-og": { width: 1200, height: 630, paddingY: 64 },
+};
+
 export async function renderOgPng(options: OgImageOptions): Promise<Buffer> {
+  const format = options.section ? "docs-page-og" : "docs-home-og";
+  const spec = PUBLICATION_FORMATS[format];
   return renderCoverPng({
-    width: OG_WIDTH,
-    height: OG_HEIGHT,
+    width: spec.width,
+    height: spec.height,
     title: options.title,
     section: options.section,
+    paddingY: spec.paddingY,
+    titleSize: spec.defaultTitleSize,
   });
 }
 
 export async function renderRepoBannerPng(): Promise<Buffer> {
+  const spec = PUBLICATION_FORMATS["readme-banner"];
   return renderCoverPng({
-    width: 1200,
-    height: 400,
+    width: spec.width,
+    height: spec.height,
     title: "Design system",
-    paddingY: 52,
-    titleSize: 80,
+    paddingY: spec.paddingY,
+    titleSize: spec.defaultTitleSize,
+  });
+}
+
+export async function renderGithubSocialPreviewPng(): Promise<Buffer> {
+  const spec = PUBLICATION_FORMATS["github-social"];
+  return renderCoverPng({
+    width: spec.width,
+    height: spec.height,
+    title: "Design system",
+    paddingY: spec.paddingY,
+    titleSize: spec.defaultTitleSize,
   });
 }

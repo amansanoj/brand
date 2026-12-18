@@ -1,4 +1,4 @@
-![@amansanoj/brand design system](./.github/assets/banner.png)
+![@amansanoj/brand design system](https://raw.githubusercontent.com/amansanoj/brand/main/.github/assets/banner.png)
 
 # @amansanoj/brand
 
