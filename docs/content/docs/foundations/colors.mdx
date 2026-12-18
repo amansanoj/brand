@@ -1,0 +1,17 @@
+---
+title: "Colors"
+description: "Authoritative 360-value palette across Light and Dark themes in HEX, RGB, OKLCH, and CSS variables."
+---
+
+`@amansanoj/brand` defines **five independent token families** (`primary`, `secondary`, `accent`, `text`, `background`), each with a theme-aware `base` token and an explicit `50–950` shade scale. Shade scales are never inverted in dark mode, and no token family is aliased via `var()`.
+
+Click any swatch below to copy its value in the selected format.
+
+<ColorPalette />
+
+## Hierarchy & Distribution (~80 / 20)
+
+- **Primary (Blue, ~80%):** Brand identity, primary buttons, links, active/selected states, hover/focus rings, and technical diagrams.
+- **Secondary (Gold, ~20%):** Deliberate supporting emphasis, highlights, complementary graphics, and gold-filled surfaces with dark foreground ink (`#1a1a1a` light / `#050505` dark).
+- **Accent:** Retained as an independent token family matching primary blue for existing consumers—never treated as a third chromatic identity.
+- **Neutral (`text` & `background`):** Body copy, metadata, borders, dividers, and surface hierarchy. Excluded from the 80/20 brand ratio.

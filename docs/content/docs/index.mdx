@@ -1,0 +1,42 @@
+---
+title: "@amansanoj/brand"
+description: "A design system for Aman Sanoj's digital products. Shared foundations for color, typography, identity, and accessible interfaces."
+---
+
+`@amansanoj/brand` v4.0.0 provides the canonical design tokens, CSS custom properties, Tailwind configuration, typography definitions, and AS monogram assets used across Aman Sanoj's websites and applications.
+
+## Design Principles
+
+- **Two brand colors (~80/20 hierarchy):** Primary blue (`#263450` light / `#afbdd9` dark) carries primary actions, links, focus rings, and structural emphasis. Secondary gold (`#f0a133`) provides deliberate supporting highlights.
+- **Five independent token families:** `text`, `background`, `primary`, `secondary`, and `accent` are stored explicitly without `var()` aliasing or cross-family inheritance.
+- **Accessible by shade selection:** Text pairings target WCAG 2.2 AAA (`>= 7:1` normal text, `>= 4.5:1` large text) using the supplied `50–950` shade scales rather than darkening the vibrant `#f0a133` gold base.
+- **Framework-independent exports:** The npm package ships only `index.ts`, `tailwind.config.ts`, `tokens.json`, `globals.css`, `assets/`, and `images/`.
+
+## Package Exports vs. Specimens
+
+<Callout type="info" title="What the package exports">
+  `@amansanoj/brand` exports **design tokens, CSS variables, Tailwind config, and SVG/media assets**. Interactive UI specimens in [Component Specimens](/brand/resources/components) are illustrative patterns built on top of those tokens—not a React component library export.
+</Callout>
+
+<Cards>
+  <Card
+    title="Installation & Integration"
+    href="/brand/getting-started/installation"
+    description="Install @amansanoj/brand with npm, Bun, pnpm, or Yarn and wire CSS variables or Tailwind CSS."
+  />
+  <Card
+    title="Color System"
+    href="/brand/foundations/colors"
+    description="Inspect all 360 light/dark HEX, RGB, and OKLCH values with side-by-side comparison and one-click copy."
+  />
+  <Card
+    title="Token Explorer"
+    href="/brand/resources/tokens"
+    description="Search and filter all 123 canonical tokens across color, typography, spacing, radius, shadow, and motion."
+  />
+  <Card
+    title="Accessibility & Contrast"
+    href="/brand/resources/accessibility"
+    description="Interactive WCAG 2.2 contrast calculator and canonical foreground/background pairing matrix."
+  />
+</Cards>

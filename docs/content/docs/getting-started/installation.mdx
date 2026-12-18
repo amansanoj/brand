@@ -1,0 +1,72 @@
+---
+title: "Installation & Integration"
+description: "Install @amansanoj/brand and integrate CSS variables, Tailwind CSS, TypeScript tokens, and static assets."
+---
+
+## Package Installation
+
+<Tabs items={["npm", "Bun", "pnpm", "Yarn"]}>
+  <Tab value="npm">
+    ```bash
+    npm install @amansanoj/brand
+    ```
+  </Tab>
+  <Tab value="Bun">
+    ```bash
+    bun add @amansanoj/brand
+    ```
+  </Tab>
+  <Tab value="pnpm">
+    ```bash
+    pnpm add @amansanoj/brand
+    ```
+  </Tab>
+  <Tab value="Yarn">
+    ```bash
+    yarn add @amansanoj/brand
+    ```
+  </Tab>
+</Tabs>
+
+## CSS Custom Properties
+
+Import `globals.css` once at the root of your application to register all `:root` and `.dark` OKLCH variables, font families, and semantic status tokens:
+
+```css
+@import "@amansanoj/brand/globals.css";
+```
+
+## Tailwind CSS
+
+Extend or reference the canonical Tailwind configuration exported by `@amansanoj/brand/tailwind`:
+
+```ts
+import brandConfig from "@amansanoj/brand/tailwind";
+
+export default {
+  presets: [brandConfig],
+};
+```
+
+## TypeScript & JSON Tokens
+
+Import the canonical token object in TypeScript or JSON-aware toolchains:
+
+```ts
+import { tokens } from "@amansanoj/brand";
+// or directly:
+import rawTokens from "@amansanoj/brand/tokens";
+
+console.log(tokens.color.hex.light.base.primary); // "#263450"
+```
+
+## Package Entrypoints
+
+| Subpath | Target | Purpose |
+| --- | --- | --- |
+| `@amansanoj/brand` | `index.ts` | Typed `tokens` export and helpers |
+| `@amansanoj/brand/globals.css` | `globals.css` | `:root` and `.dark` CSS custom properties |
+| `@amansanoj/brand/tailwind` | `tailwind.config.ts` | Tailwind theme preset |
+| `@amansanoj/brand/tokens` | `tokens.json` | Canonical JSON token specification |
+| `@amansanoj/brand/assets/*` | `assets/*` | Official `logo.svg` and SVG assets |
+| `@amansanoj/brand/images/*` | `images/*` | Shared static media assets |

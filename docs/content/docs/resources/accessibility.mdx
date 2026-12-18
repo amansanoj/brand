@@ -1,0 +1,12 @@
+---
+title: "Accessibility & Contrast"
+description: "WCAG 2.2 AAA/AA contrast targets, interactive foreground/background calculator, and canonical pairing matrix."
+---
+
+Text pairings in `@amansanoj/brand` target **WCAG 2.2 AAA** (`>= 7.0:1` for normal text, `>= 4.5:1` for large text). Passing automated contrast checks is necessary but not sufficient for full WCAG 2.2 AAA conformance—always verify keyboard focus visibility, reduced motion, and non-color state indicators.
+
+<Callout type="info" title="Using Secondary Gold (#f0a133) Accessibly">
+  In light mode (`#fafafa`), `#f0a133` yields `2.04:1` and fails text contrast. Keep `#f0a133` for dark-mode text (`9.27:1` on `#050505`), gold-filled surfaces paired with dark text (`#1a1a1a`), or non-text graphics. For gold-tinted text on `#fafafa`, use `--secondary-800` (`#5f3a07`, `8.72:1` AAA).
+</Callout>
+
+<ContrastChecker />

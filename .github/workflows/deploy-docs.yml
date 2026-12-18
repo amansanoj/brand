@@ -20,10 +20,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.4
-      - run: cd docs && bun install --frozen-lockfile && bun run build
+          bun-version: 1.4.5
+      - run: cd docs && bun install --frozen-lockfile && bun run build && node scripts/verify-dist.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs/dist

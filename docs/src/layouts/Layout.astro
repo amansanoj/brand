@@ -1,0 +1,67 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "@/styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title,
+  description = "Design system for Aman Sanoj's digital products. Shared foundations for color, typography, identity, and accessible interfaces.",
+  canonicalPath = "/brand/",
+} = Astro.props;
+
+const fullTitle = title === "@amansanoj/brand" ? "@amansanoj/brand — v4.0.0 Design System" : `${title} | @amansanoj/brand`;
+const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
+const ogImage =
+  "https://repo-og-generator.vercel.app/brand?description=Personal%20brand%20system%20-%20shadcn%2Fui-%20compatible%20design%20tokens%2C%20logos%2C%20fonts%2C%20and%20shared%20assets&variant=primary&scale=2";
+---
+
+<html lang="en" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/brand/assets/logo.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Instrument+Sans:wght@500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/brand/globals.css" />
+    <script is:inline>
+      (() => {
+        const applyTheme = () => {
+          try {
+            const stored = localStorage.getItem("theme");
+            const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            const isDark = stored === "dark" || ((!stored || stored === "system") && prefersDark);
+            document.documentElement.classList.toggle("dark", isDark);
+            document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+          } catch {}
+        };
+        applyTheme();
+        document.addEventListener("astro:after-swap", applyTheme);
+      })();
+    </script>
+    <ClientRouter />
+  </head>
+  <body class="flex min-h-screen flex-col antialiased">
+    <slot />
+  </body>
+</html>

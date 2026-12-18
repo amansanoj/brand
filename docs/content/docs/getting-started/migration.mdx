@@ -1,0 +1,24 @@
+---
+title: "Migration (v3 to v4)"
+description: "Upgrade from @amansanoj/brand v3 to v4.0.0: retired burgundy/rose accent removal, blue/gold hierarchy, and contrast guidance."
+---
+
+Version `4.0.0` simplifies the visual identity to two independent brand colors—**Primary (blue)** and **Secondary (gold)**—while preserving every existing token family name and public package export.
+
+## What Changed in v4.0.0
+
+1. **Retired third brand hue:** The v3 burgundy/rose accent palette has been removed from all active tokens, CSS variables, shadows, and documentation.
+2. **Independent `accent` family:** `accent` (`--accent`, `--accent-50` through `--accent-950`) remains an explicit, independent token family matching the primary blue scale so existing consumers keep working without introducing a third brand color.
+3. **No `var()` aliasing:** Every token family (`text`, `background`, `primary`, `secondary`, `accent`) stores literal values independently in both `tokens.json` and `globals.css`.
+4. **Shade scales preserved:** Dark mode does not invert `50–950` shade scales; `50` remains lightest and `950` remains darkest in both themes.
+5. **AAA contrast via shade selection:** Secondary gold (`#f0a133`) stays vibrant in both themes. For text on light backgrounds (`#fafafa`), use `--secondary-800` (`#5f3a07`) rather than darkening `--secondary`.
+
+## Upgrade Checklist
+
+| Area | v3 Behavior | v4.0.0 Action |
+| --- | --- | --- |
+| Accent tokens | Retired burgundy / rose palette | Expect primary blue values on `--accent` and `--accent-*` |
+| Color balance | 60 / 30 / 10 three-color split | Adopt ~80 / 20 Primary blue to Secondary gold balance |
+| Light-mode gold text | Darkened amber | Use `--secondary-800` (`#5f3a07`) on `#fafafa` for `8.72:1` AAA |
+| Shadow tokens | Used retired accent hue | `shadow.primary` and `shadow.accent` now use primary blue |
+| Package imports | `@amansanoj/brand/*` | Unchanged — all v3 export paths remain valid |
