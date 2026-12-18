@@ -68,6 +68,11 @@ h3,
   letter-spacing: -0.02em;
 }
 
+/* Allow only overly long inline code literals to wrap on narrow phones */
+:not(pre) > code {
+  overflow-wrap: break-word;
+}
+
 /* Hatched measurement region for spacing & clear-space specimens */
 .ds-hatch {
   background-image: repeating-linear-gradient(
