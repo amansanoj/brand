@@ -13,7 +13,7 @@ import { useStaticSearch } from "fumadocs-core/search/client";
 
 export default function DefaultSearchDialog(props: SharedProps) {
   const search = useStaticSearch({
-    from: "/brand/api/search.json",
+    from: "/api/search.json",
   });
 
   return (

@@ -90,7 +90,7 @@ const BRAND_ICONS = {
 export const source = loader(
   toFumadocsSource(await getCollection("docs"), await getCollection("meta")),
   {
-    baseUrl: "/brand",
+    baseUrl: "/",
     icon(icon) {
       if (!icon) return undefined;
       if (icon in BRAND_ICONS) {
@@ -127,7 +127,8 @@ export async function renderPageMarkdown(
   const processed = await page.data.getText("processed");
   const expanded = expandSpecimensToMarkdown(processed);
   const desc = page.data.description ? `\n\n${page.data.description}` : "";
-  return `# ${page.data.title} (https://amansanoj.github.io${page.url}/)${desc}\n\n${expanded}`;
+  const urlPath = page.url.endsWith("/") ? page.url : `${page.url}/`;
+  return `# ${page.data.title} (https://brand.amansanoj.com${urlPath})${desc}\n\n${expanded}`;
 }
 
 export async function getSectionMarkdown(sectionSlug: string): Promise<string> {

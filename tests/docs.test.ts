@@ -42,7 +42,7 @@ describe("Fumadocs enterprise documentation build", () => {
     }
   });
 
-  test("system-theme-aware favicons use canonical colors and /brand/ base path without conflicts", () => {
+  test("system-theme-aware favicons use canonical colors and / base path without conflicts", () => {
     const lightFav = readFileSync(join(distDir, "assets/favicon-light.svg"), "utf8");
     const darkFav = readFileSync(join(distDir, "assets/favicon-dark.svg"), "utf8");
     expect(lightFav).toContain('fill="#263450"');
@@ -52,17 +52,17 @@ describe("Fumadocs enterprise documentation build", () => {
 
     for (const rel of ["index.html", "foundations/colors/index.html", "reference/tokens/index.html"]) {
       const html = readFileSync(join(distDir, rel), "utf8");
-      expect(html).toContain('href="/brand/assets/favicon-light.svg"');
-      expect(html).toContain('href="/brand/assets/favicon-dark.svg"');
-      expect(html).not.toContain('rel="icon" type="image/svg+xml" href="/brand/assets/logo.svg"');
+      expect(html).toContain('href="/assets/favicon-light.svg"');
+      expect(html).toContain('href="/assets/favicon-dark.svg"');
+      expect(html).not.toContain('rel="icon" type="image/svg+xml" href="/assets/logo.svg"');
     }
   });
 
-  test("static search index contains /brand/ prefixed URLs across sections", () => {
+  test("static search index contains / prefixed URLs across sections", () => {
     const raw = readFileSync(join(distDir, "api/search.json"), "utf8");
     expect(() => JSON.parse(raw)).not.toThrow();
-    expect(raw).toContain("/brand/foundations/colors");
-    expect(raw).toContain("/brand/agents/instructions");
+    expect(raw).toContain("/foundations/colors");
+    expect(raw).toContain("/agents/instructions");
   });
 
   test("canonical tokens.json in docs/dist matches root tokens.json byte-for-byte", () => {
@@ -73,8 +73,8 @@ describe("Fumadocs enterprise documentation build", () => {
 
   test("llms.txt uses absolute GitHub Pages URLs and llms-full.txt has zero unexpanded specimen tags", () => {
     const llmsTxt = readFileSync(join(distDir, "llms.txt"), "utf8");
-    expect(llmsTxt).toContain("https://amansanoj.github.io/brand/foundations/llms-full.txt");
-    expect(llmsTxt).toContain("https://amansanoj.github.io/brand/llms.mdx/foundations/colors.md");
+    expect(llmsTxt).toContain("https://brand.amansanoj.com/foundations/llms-full.txt");
+    expect(llmsTxt).toContain("https://brand.amansanoj.com/llms.mdx/foundations/colors.md");
 
     const full = readFileSync(join(distDir, "llms-full.txt"), "utf8");
     expect(full).not.toContain("<ColorPalette");

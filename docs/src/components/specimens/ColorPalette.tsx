@@ -76,7 +76,7 @@ export function ColorPalette() {
     return (
       <div className="not-prose rounded-lg border border-fd-border p-4 text-sm text-fd-muted-foreground">
         Canonical token data could not be loaded. Download{" "}
-        <a href="/brand/tokens.json" className="underline">
+        <a href="/tokens.json" className="underline">
           tokens.json
         </a>{" "}
         directly.

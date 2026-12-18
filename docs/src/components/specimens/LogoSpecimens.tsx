@@ -90,9 +90,9 @@ export function LogoSpecimens() {
       {/* Downloads */}
       <div className="flex flex-wrap gap-2.5">
         {[
-          { label: "AS Monogram (SVG)", href: "/brand/assets/logo.svg", download: "logo.svg" },
-          { label: "Canonical Tokens (JSON)", href: "/brand/tokens.json", download: "tokens.json" },
-          { label: "CSS Variables (CSS)", href: "/brand/globals.css", download: "globals.css" },
+          { label: "AS Monogram (SVG)", href: "/assets/logo.svg", download: "logo.svg" },
+          { label: "Canonical Tokens (JSON)", href: "/tokens.json", download: "tokens.json" },
+          { label: "CSS Variables (CSS)", href: "/globals.css", download: "globals.css" },
         ].map((item) => (
           <a
             key={item.href}

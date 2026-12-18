@@ -1,7 +1,7 @@
 import { DOC_SECTIONS } from "@/lib/source";
 
-export const SITE_ORIGIN = "https://amansanoj.github.io";
-export const SITE_BASE = "/brand";
+export const SITE_ORIGIN = "https://brand.amansanoj.com";
+export const SITE_BASE = "";
 export const SITE_URL = `${SITE_ORIGIN}${SITE_BASE}/`;
 export const SITE_NAME = "@amansanoj/brand";
 export const SITE_BRAND = "Aman Sanoj Brand";

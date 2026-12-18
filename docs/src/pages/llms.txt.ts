@@ -3,7 +3,7 @@ import { DOC_SECTIONS, source } from "@/lib/source";
 
 export const prerender = true;
 
-const BASE = "https://amansanoj.github.io/brand";
+const BASE = "https://brand.amansanoj.com";
 
 export const GET: APIRoute = () => {
   const pages = source.getPages();

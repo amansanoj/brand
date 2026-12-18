@@ -4,7 +4,7 @@
 
 Design tokens, typography definitions, Tailwind preset, and official monogram assets for Aman Sanoj's digital products. Framework-independent with zero runtime dependencies.
 
-[Documentation](https://amansanoj.github.io/brand/) · [npm package](https://www.npmjs.com/package/@amansanoj/brand) · [Canonical tokens](https://amansanoj.github.io/brand/tokens.json)
+[Documentation](https://brand.amansanoj.com/) · [npm package](https://www.npmjs.com/package/@amansanoj/brand) · [Canonical tokens](https://brand.amansanoj.com/tokens.json)
 
 ## Installation
 
@@ -32,7 +32,7 @@ import { tokens, tailwindConfig, globalsCss } from "@amansanoj/brand";
 
 ### Tailwind CSS
 
-The `@amansanoj/brand/tailwind` export provides a Tailwind CSS v3 `Config` preset (`darkMode: "class"`). Spread or preset it in `tailwind.config.ts` and supply your project `content` globs. For Tailwind CSS v4 integration patterns, see the [Tailwind CSS guide](https://amansanoj.github.io/brand/integrations/tailwind/).
+The `@amansanoj/brand/tailwind` export provides a Tailwind CSS v3 `Config` preset (`darkMode: "class"`). Spread or preset it in `tailwind.config.ts` and supply your project `content` globs. For Tailwind CSS v4 integration patterns, see the [Tailwind CSS guide](https://brand.amansanoj.com/integrations/tailwind/).
 
 ## Package Exports
 
@@ -48,20 +48,20 @@ The package exports design tokens and brand assets only, not UI components.
 
 ## Documentation
 
-- [Overview](https://amansanoj.github.io/brand/)
-- [Colors](https://amansanoj.github.io/brand/foundations/colors/)
-- [Typography](https://amansanoj.github.io/brand/foundations/typography/)
-- [Monogram & Logo Usage](https://amansanoj.github.io/brand/identity/logo/)
-- [Accessibility](https://amansanoj.github.io/brand/guidelines/accessibility/)
-- [Token Explorer](https://amansanoj.github.io/brand/reference/tokens/)
-- [Package Exports & Changelog](https://amansanoj.github.io/brand/reference/exports-changelog/)
+- [Overview](https://brand.amansanoj.com/)
+- [Colors](https://brand.amansanoj.com/foundations/colors/)
+- [Typography](https://brand.amansanoj.com/foundations/typography/)
+- [Monogram & Logo Usage](https://brand.amansanoj.com/identity/logo/)
+- [Accessibility](https://brand.amansanoj.com/guidelines/accessibility/)
+- [Token Explorer](https://brand.amansanoj.com/reference/tokens/)
+- [Package Exports & Changelog](https://brand.amansanoj.com/reference/exports-changelog/)
 
 ## AI Agent Resources
 
 - [Agent instructions (repository)](./AGENTS.md)
-- [Documentation index (`llms.txt`)](https://amansanoj.github.io/brand/llms.txt)
-- [Full documentation corpus (`llms-full.txt`)](https://amansanoj.github.io/brand/llms-full.txt)
-- [Machine-readable resources directory](https://amansanoj.github.io/brand/agents/machine-readable/)
+- [Documentation index (`llms.txt`)](https://brand.amansanoj.com/llms.txt)
+- [Full documentation corpus (`llms-full.txt`)](https://brand.amansanoj.com/llms-full.txt)
+- [Machine-readable resources directory](https://brand.amansanoj.com/agents/machine-readable/)
 
 ## Development
 

@@ -146,7 +146,7 @@ export function expandSpecimensToMarkdown(raw: string): string {
     )
     .replace(
       /<LogoSpecimens\s*\/>/g,
-      `- Light surface: \`#263450\` on \`#fafafa\` (11.91:1)\n- Dark surface: \`#afbdd9\` on \`#050505\` (10.78:1)\n- Minimum clear space: \`0.5x\` mark height\n- Downloads: \`https://amansanoj.github.io/brand/assets/logo.svg\`, \`https://amansanoj.github.io/brand/tokens.json\`, \`https://amansanoj.github.io/brand/globals.css\``,
+      `- Light surface: \`#263450\` on \`#fafafa\` (11.91:1)\n- Dark surface: \`#afbdd9\` on \`#050505\` (10.78:1)\n- Minimum clear space: \`0.5x\` mark height\n- Downloads: \`https://brand.amansanoj.com/assets/logo.svg\`, \`https://brand.amansanoj.com/tokens.json\`, \`https://brand.amansanoj.com/globals.css\``,
     )
     .replace(
       /<ComponentSpecimens(?:\s+section="([^"]+)")?\s*\/>/g,

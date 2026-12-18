@@ -32,14 +32,14 @@ const jsonLd = JSON.stringify(seo.structuredData).replace(/</g, "\\u003c");
     <link
       rel="icon"
       type="image/svg+xml"
-      href="/brand/assets/favicon-light.svg"
+      href="/assets/favicon-light.svg"
       media="(prefers-color-scheme: light)"
       data-brand-favicon="light"
     />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="/brand/assets/favicon-dark.svg"
+      href="/assets/favicon-dark.svg"
       media="(prefers-color-scheme: dark)"
       data-brand-favicon="dark"
     />
@@ -64,7 +64,7 @@ const jsonLd = JSON.stringify(seo.structuredData).replace(/</g, "\\u003c");
     <script type="application/ld+json" set:html={jsonLd} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/brand/globals.css" />
+    <link rel="stylesheet" href="/globals.css" />
     <script is:inline>
       (() => {
         const applyTheme = () => {
@@ -83,8 +83,8 @@ const jsonLd = JSON.stringify(seo.structuredData).replace(/</g, "\\u003c");
         const syncFavicon = () => {
           try {
             const href = darkMedia.matches
-              ? "/brand/assets/favicon-dark.svg"
-              : "/brand/assets/favicon-light.svg";
+              ? "/assets/favicon-dark.svg"
+              : "/assets/favicon-light.svg";
             document
               .querySelectorAll('link[data-brand-favicon]')
               .forEach((el) => el.remove());

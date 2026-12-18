@@ -201,6 +201,7 @@ const requiredFiles = [
   "engineering/llms-full.txt",
   "agents/llms-full.txt",
   "reference/llms-full.txt",
+  "CNAME",
   "sitemap-index.xml",
   "robots.txt",
   "tokens.json",
@@ -237,8 +238,8 @@ const searchJson = JSON.parse(searchRaw);
 if (!searchJson || typeof searchJson !== "object") {
   throw new Error("Invalid api/search.json output");
 }
-if (!searchRaw.includes("/brand/foundations/colors")) {
-  throw new Error("api/search.json missing /brand/ baseUrl prefixed routes");
+if (!searchRaw.includes("/foundations/colors")) {
+  throw new Error("api/search.json missing /foundations/colors route");
 }
 
 const llmsFull = readFileSync(join(distDir, "llms-full.txt"), "utf8");
@@ -284,7 +285,7 @@ function getLink(html, rel, type) {
 for (const slug of mdxSlugs) {
   const htmlRel = slug === "" ? "index.html" : `${slug}/index.html`;
   const html = readFileSync(join(distDir, htmlRel), "utf8");
-  const expectedCanonical = `https://amansanoj.github.io/brand/${slug === "" ? "" : `${slug}/`}`;
+  const expectedCanonical = `https://brand.amansanoj.com/${slug === "" ? "" : `${slug}/`}`;
 
   const title = html.match(/<title>([^<]*)<\/title>/i)?.[1]?.trim();
   const desc = getMeta(html, "name", "description")?.trim();
@@ -324,8 +325,8 @@ for (const slug of mdxSlugs) {
   }
   const expectedOgImage =
     slug === ""
-      ? "https://amansanoj.github.io/brand/og/default.png"
-      : `https://amansanoj.github.io/brand/og/${slug}.png`;
+      ? "https://brand.amansanoj.com/og/default.png"
+      : `https://brand.amansanoj.com/og/${slug}.png`;
   if (ogImage !== expectedOgImage) {
     throw new Error(`og:image mismatch in ${htmlRel}: got "${ogImage}", expected "${expectedOgImage}"`);
   }
@@ -335,7 +336,7 @@ for (const slug of mdxSlugs) {
   if (twCard !== "summary_large_image" || !twTitle || !twDesc || !twImageAlt) {
     throw new Error(`Incomplete Twitter Card metadata in ${htmlRel}`);
   }
-  if (!llmsAlt || !llmsAlt.endsWith("/brand/llms.txt")) {
+  if (!llmsAlt || !llmsAlt.endsWith("/llms.txt")) {
     throw new Error(`Missing LLMs index alternate link in ${htmlRel}`);
   }
   if (!mdAlt || !mdAlt.endsWith(".md")) {

@@ -92,8 +92,7 @@ function phosphorFumadocsPlugin() {
 }
 
 export default defineConfig({
-  site: "https://amansanoj.github.io",
-  base: "/brand",
+  site: "https://brand.amansanoj.com",
   output: "static",
   integrations: [
     fumadocs({

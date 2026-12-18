@@ -38,8 +38,8 @@ Authoritative design-system instructions for AI coding and design agents buildin
 - Do **not** publish a new npm version for documentation-only changes.
 
 ## 5. Machine-Readable Endpoints
-- Index: \`https://amansanoj.github.io/brand/llms.txt\`
-- Full corpus: \`https://amansanoj.github.io/brand/llms-full.txt\`
-- Section bundles: \`https://amansanoj.github.io/brand/<section>/llms-full.txt\`
-- Canonical JSON: \`https://amansanoj.github.io/brand/tokens.json\`
+- Index: \`https://brand.amansanoj.com/llms.txt\`
+- Full corpus: \`https://brand.amansanoj.com/llms-full.txt\`
+- Section bundles: \`https://brand.amansanoj.com/<section>/llms-full.txt\`
+- Canonical JSON: \`https://brand.amansanoj.com/tokens.json\`
 `;

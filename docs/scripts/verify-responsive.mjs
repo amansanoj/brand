@@ -21,40 +21,40 @@ const MIME = {
 };
 
 const ROUTES = [
-  "/brand/",
-  "/brand/getting-started/design-philosophy/",
-  "/brand/getting-started/installation/",
-  "/brand/getting-started/theming/",
-  "/brand/integrations/html-css/",
-  "/brand/integrations/react-vite/",
-  "/brand/integrations/astro/",
-  "/brand/integrations/tailwind/",
-  "/brand/integrations/typescript-json/",
-  "/brand/foundations/colors/",
-  "/brand/foundations/typography/",
-  "/brand/foundations/spacing/",
-  "/brand/foundations/radius-borders/",
-  "/brand/foundations/surfaces-elevation/",
-  "/brand/foundations/motion/",
-  "/brand/foundations/breakpoints-layering/",
-  "/brand/identity/logo/",
-  "/brand/identity/favicons-assets/",
-  "/brand/patterns/buttons-actions/",
-  "/brand/patterns/navigation-search/",
-  "/brand/patterns/forms-validation/",
-  "/brand/patterns/cards-overlays/",
-  "/brand/patterns/feedback-states/",
-  "/brand/guidelines/accessibility/",
-  "/brand/guidelines/consistency-mistakes/",
-  "/brand/engineering/token-architecture/",
-  "/brand/engineering/standards-testing/",
-  "/brand/agents/instructions/",
-  "/brand/agents/workflow/",
-  "/brand/agents/review-checklist/",
-  "/brand/agents/machine-readable/",
-  "/brand/reference/tokens/",
-  "/brand/reference/contrast/",
-  "/brand/reference/exports-changelog/",
+  "/",
+  "/getting-started/design-philosophy/",
+  "/getting-started/installation/",
+  "/getting-started/theming/",
+  "/integrations/html-css/",
+  "/integrations/react-vite/",
+  "/integrations/astro/",
+  "/integrations/tailwind/",
+  "/integrations/typescript-json/",
+  "/foundations/colors/",
+  "/foundations/typography/",
+  "/foundations/spacing/",
+  "/foundations/radius-borders/",
+  "/foundations/surfaces-elevation/",
+  "/foundations/motion/",
+  "/foundations/breakpoints-layering/",
+  "/identity/logo/",
+  "/identity/favicons-assets/",
+  "/patterns/buttons-actions/",
+  "/patterns/navigation-search/",
+  "/patterns/forms-validation/",
+  "/patterns/cards-overlays/",
+  "/patterns/feedback-states/",
+  "/guidelines/accessibility/",
+  "/guidelines/consistency-mistakes/",
+  "/engineering/token-architecture/",
+  "/engineering/standards-testing/",
+  "/agents/instructions/",
+  "/agents/workflow/",
+  "/agents/review-checklist/",
+  "/agents/machine-readable/",
+  "/reference/tokens/",
+  "/reference/contrast/",
+  "/reference/exports-changelog/",
 ];
 
 const VIEWPORTS = [
@@ -70,11 +70,7 @@ const VIEWPORTS = [
 
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || "/").split("?")[0];
-  if (!urlPath.startsWith("/brand")) {
-    res.writeHead(404).end("Not found");
-    return;
-  }
-  let rel = urlPath.slice("/brand".length) || "/";
+  let rel = urlPath || "/";
   if (rel.endsWith("/")) rel += "index.html";
   let filePath = path.join(DIST, rel);
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
@@ -207,10 +203,10 @@ for (const route of ROUTES) {
 if (SHOTS_DIR) {
   await cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   for (const [route, file] of [
-    ["/brand/agents/machine-readable/", "mobile-machine-readable-dark.png"],
-    ["/brand/foundations/colors/", "mobile-colors-dark.png"],
-    ["/brand/reference/tokens/", "mobile-tokens-dark.png"],
-    ["/brand/patterns/buttons-actions/", "mobile-buttons-dark.png"],
+    ["/agents/machine-readable/", "mobile-machine-readable-dark.png"],
+    ["/foundations/colors/", "mobile-colors-dark.png"],
+    ["/reference/tokens/", "mobile-tokens-dark.png"],
+    ["/patterns/buttons-actions/", "mobile-buttons-dark.png"],
   ]) {
     await goto(route);
     await evalJs(`document.documentElement.classList.add('dark')`);

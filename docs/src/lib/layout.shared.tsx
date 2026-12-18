@@ -16,7 +16,7 @@ export function baseOptions(): BaseLayoutProps {
           </span>
         </span>
       ),
-      url: "/brand/",
+      url: "/",
     },
     links: [
       {
@@ -40,7 +40,7 @@ export function baseOptions(): BaseLayoutProps {
         label: "tokens.json",
         text: "tokens.json",
         icon: <BracketsCurly size={16} weight="regular" />,
-        url: "/brand/tokens.json",
+        url: "/tokens.json",
         external: true,
       },
     ],
