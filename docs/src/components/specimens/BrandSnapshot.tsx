@@ -18,7 +18,7 @@ export function BrandSnapshot() {
             AS Monogram
           </div>
           <div className="text-xs tabular-nums text-fd-muted-foreground">
-            300:167 SVG · v4.0.0
+            300:167 SVG · v4.0.1
           </div>
         </div>
       </div>
@@ -53,7 +53,7 @@ export function BrandSnapshot() {
           />
         </div>
         <div className="text-xs tabular-nums text-fd-muted-foreground">
-          ~80/20 Blue &amp; Gold · 5 families
+          ~80/20 Blue &amp; Gold · 4 families
         </div>
       </div>
 

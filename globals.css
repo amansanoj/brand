@@ -1,7 +1,7 @@
 /*
- * Brand — globals.css (v4.0.0)
- * Two-color visual identity (Primary blue + Secondary gold) with explicit
- * independent token families and light & dark mode support.
+ * Brand — globals.css (v4.0.1)
+ * Two-color visual identity (Primary blue + Secondary gold) with four canonical
+ * color families (text, background, primary, secondary) and light & dark mode support.
  * Import in your project's global stylesheet:
  *   @import '@amansanoj/brand/globals.css';
  */
@@ -66,20 +66,6 @@
   --secondary-950: oklch(17.64% 0.031 79.40);
   --secondary: oklch(76.97% 0.150 70.06);
 
-  /* ── Accent ────────────────────────────────────────────── */
-  --accent-50: oklch(95.76% 0.009 264.52);
-  --accent-100: oklch(91.21% 0.019 265.98);
-  --accent-200: oklch(82.50% 0.036 264.36);
-  --accent-300: oklch(73.38% 0.058 264.62);
-  --accent-400: oklch(64.32% 0.079 263.42);
-  --accent-500: oklch(54.96% 0.102 263.50);
-  --accent-600: oklch(47.05% 0.086 262.94);
-  --accent-700: oklch(38.55% 0.068 263.77);
-  --accent-800: oklch(29.82% 0.047 263.48);
-  --accent-900: oklch(20.10% 0.028 264.97);
-  --accent-950: oklch(14.92% 0.014 263.23);
-  --accent: oklch(32.65% 0.053 263.43);
-
   /* ── Semantic ──────────────────────────────────────────── */
   --card: oklch(98.51% 0.000 89.88);
   --card-foreground: oklch(21.78% 0.000 89.88);
@@ -89,7 +75,6 @@
   --secondary-foreground: oklch(21.78% 0.000 89.88);
   --muted: oklch(96.12% 0.000 89.88);
   --muted-foreground: oklch(42.02% 0.000 89.88);
-  --accent-foreground: oklch(98.51% 0.000 89.88);
   --border: oklch(84.52% 0.000 89.88);
   --input: oklch(84.52% 0.000 89.88);
   --ring: oklch(32.65% 0.053 263.43);
@@ -191,20 +176,6 @@
   --secondary-950: oklch(17.64% 0.031 79.40);
   --secondary: oklch(76.97% 0.150 70.06);
 
-  /* ── Accent ────────────────────────────────────────────── */
-  --accent-50: oklch(95.76% 0.009 264.52);
-  --accent-100: oklch(91.21% 0.019 265.98);
-  --accent-200: oklch(82.50% 0.036 264.36);
-  --accent-300: oklch(73.38% 0.058 264.62);
-  --accent-400: oklch(64.32% 0.079 263.42);
-  --accent-500: oklch(54.96% 0.102 263.50);
-  --accent-600: oklch(47.05% 0.086 262.94);
-  --accent-700: oklch(38.55% 0.068 263.77);
-  --accent-800: oklch(29.82% 0.047 263.48);
-  --accent-900: oklch(20.10% 0.028 264.97);
-  --accent-950: oklch(14.92% 0.014 263.23);
-  --accent: oklch(79.67% 0.043 264.30);
-
   /* ── Semantic ──────────────────────────────────────────── */
   --card: oklch(15.91% 0.000 89.88);
   --card-foreground: oklch(92.49% 0.000 89.88);
@@ -214,7 +185,6 @@
   --secondary-foreground: oklch(11.49% 0.000 89.88);
   --muted: oklch(21.78% 0.000 89.88);
   --muted-foreground: oklch(76.68% 0.000 89.88);
-  --accent-foreground: oklch(11.49% 0.000 89.88);
   --border: oklch(32.11% 0.000 89.88);
   --input: oklch(32.11% 0.000 89.88);
   --ring: oklch(79.67% 0.043 264.30);

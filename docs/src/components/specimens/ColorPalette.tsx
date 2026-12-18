@@ -159,7 +159,7 @@ export function ColorPalette() {
                   {t} mode
                 </div>
               )}
-              <div className="grid grid-cols-5 gap-2 sm:gap-3">
+              <div className="grid grid-cols-4 gap-2 sm:gap-3">
                 {COLOR_FAMILIES.map((family, idx) => {
                   const hex = getColorValue("hex", t, family, "base");
                   const val = getColorValue(format, t, family, "base");

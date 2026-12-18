@@ -11,7 +11,7 @@ export function baseOptions(): BaseLayoutProps {
           <BrandLogo className="h-3.5 w-auto text-fd-primary" />
           <span className="truncate">@amansanoj/brand</span>
           <span className="text-[11px] font-normal tabular-nums text-fd-muted-foreground">
-            4.0
+            4.0.1
           </span>
         </span>
       ),

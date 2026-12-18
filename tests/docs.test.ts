@@ -9,7 +9,7 @@ const rootDir = resolve(import.meta.dir, "..");
 const distDir = join(rootDir, "docs", "dist");
 
 describe("Fumadocs enterprise documentation build", () => {
-  test("built docs/dist exists and contains all 35 pages, 6 redirects, 9 section llms-full.txt, and canonical assets", () => {
+  test("built docs/dist exists and contains all 34 pages, 5 redirects, 9 section llms-full.txt, and canonical assets", () => {
     expect(existsSync(distDir)).toBe(true);
     for (const rel of [
       "index.html",
@@ -99,6 +99,6 @@ describe("Fumadocs enterprise documentation build", () => {
     expect(tokens.transition.fast).toBe("150ms ease");
     expect(globalsCss).toBe("@amansanoj/brand/globals.css");
     expect(tailwindConfig.darkMode).toBe("class");
-    expect(getAllExplorerTokens().length).toBe(123);
+    expect(getAllExplorerTokens().length).toBe(110);
   });
 });

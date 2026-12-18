@@ -2,12 +2,11 @@ import tokens from "../../../tokens.json";
 
 export type Theme = "light" | "dark";
 export type ColorFormat = "hex" | "rgb" | "oklch" | "css";
-export type ColorFamily = "primary" | "secondary" | "accent" | "text" | "background";
+export type ColorFamily = "primary" | "secondary" | "text" | "background";
 
 export const COLOR_FAMILIES: readonly ColorFamily[] = [
   "primary",
   "secondary",
-  "accent",
   "text",
   "background",
 ] as const;
@@ -130,7 +129,6 @@ export function getDocumentedPairings(): DocumentedPairing[] {
   const raw: Array<[string, string, string, string, string, string]> = [
     ["Light", "Body text on canvas", "--text", l.base.text, "--background", l.base.background],
     ["Light", "Primary on canvas", "--primary", l.base.primary, "--background", l.base.background],
-    ["Light", "Accent on canvas", "--accent", l.base.accent, "--background", l.base.background],
     ["Light", "Primary button label", "--primary-foreground", l.base.background, "--primary", l.base.primary],
     ["Light", "Secondary gold button label", "--secondary-foreground", l.base.text, "--secondary", l.base.secondary],
     ["Light", "Gold-tinted text on canvas", "--secondary-800", l.secondary["800"], "--background", l.base.background],

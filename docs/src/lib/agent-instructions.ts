@@ -1,9 +1,9 @@
-export const AGENT_INSTRUCTIONS = `# @amansanoj/brand — Agent Instructions (v4.0.0)
+export const AGENT_INSTRUCTIONS = `# @amansanoj/brand — Agent Instructions (v4.0.1)
 
 Authoritative design-system instructions for AI coding and design agents building Aman Sanoj's digital products.
 
 ## 1. Canonical Package & Files
-- Package: \`@amansanoj/brand\` (version \`4.0.0\`, framework-independent, zero runtime dependencies)
+- Package: \`@amansanoj/brand\` (version \`4.0.1\`, framework-independent, zero runtime dependencies)
 - Exports:
   - \`@amansanoj/brand/globals.css\` — CSS custom properties (\`:root\` light, \`.dark\` dark) in OKLCH + Google Fonts \`@import\` + \`--radius\` + functional status tokens
   - \`@amansanoj/brand/tailwind\` — Tailwind CSS v3 \`Config\` preset (\`darkMode: 'class'\`)
@@ -16,7 +16,7 @@ Authoritative design-system instructions for AI coding and design agents buildin
 - **Two Brand Colors (~80/20 Emphasis):**
   - Primary Blue: \`#263450\` (light) / \`#afbdd9\` (dark) — anchors primary actions, links, focus rings, active navigation, and structural emphasis (~80% chromatic share).
   - Secondary Gold: \`#f0a133\` (both themes) — deliberate supporting emphasis, highlights, and gold-filled surfaces (~20% chromatic share).
-- **Five Independent Color Families:** \`text\`, \`background\`, \`primary\`, \`secondary\`, and \`accent\`. Store and consume them independently; **never** alias \`accent\` to \`primary\` via \`var()\` and **never** invert \`50–950\` shade scales in dark mode.
+- **Four Canonical Color Families:** \`text\`, \`background\`, \`primary\`, and \`secondary\`. Do **not** reintroduce removed \`accent\` tokens and **never** invert \`50–950\` shade scales in dark mode.
 - **No Retired v3 Colors:** Never introduce the retired v3 burgundy/rose palette or darkened light-mode secondary amber.
 - **Typography:**
   - Headings / display: \`Instrument Sans\` (\`--font-display\`)
@@ -33,7 +33,7 @@ Authoritative design-system instructions for AI coding and design agents buildin
 - Always preserve visible \`:focus-visible\` outlines (\`--ring\`: \`#263450\` light / \`#afbdd9\` dark), pair color with text/icons for status (\`--success\`, \`--warning\`, \`--destructive\`, \`--info\`), and honor \`prefers-reduced-motion: reduce\`.
 
 ## 4. Prohibited Modifications
-- Do **not** alter, interpolate, or regenerate any of the 360 canonical color values in \`tokens.json\` or \`globals.css\`.
+- Do **not** alter, interpolate, or regenerate any of the 288 canonical color values in \`tokens.json\` or \`globals.css\`.
 - Do **not** modify \`assets/logo.svg\`, invent unapproved logo variants, or add new brand color families.
 - Do **not** publish a new npm version for documentation-only changes.
 

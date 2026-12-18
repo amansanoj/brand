@@ -40,11 +40,9 @@ const requiredFiles = [
   "reference/tokens/index.html",
   "reference/contrast/index.html",
   "reference/exports-changelog/index.html",
-  "reference/migration/index.html",
   // Legacy redirects
   "foundations/layout/index.html",
   "foundations/elevation-motion/index.html",
-  "getting-started/migration/index.html",
   "resources/components/index.html",
   "resources/accessibility/index.html",
   "resources/tokens/index.html",

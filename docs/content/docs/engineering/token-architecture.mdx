@@ -15,7 +15,7 @@ icon: "FileText"
       type: "{ name: string; tagline: string; version: string }",
     },
     color: {
-      description: "360 explicit color values across OKLCH (light/dark), HEX (color.hex.*), and RGB (color.rgb.*).",
+      description: "288 explicit color values across OKLCH (light/dark), HEX (color.hex.*), and RGB (color.rgb.*).",
       type: "{ light: ThemePalette; dark: ThemePalette; hex: ThemePair; rgb: ThemePair }",
     },
     typography: {
@@ -31,8 +31,8 @@ icon: "FileText"
       type: "Record<'none'|'sm'|'md'|'lg'|'xl'|'2xl'|'full', string>",
     },
     shadow: {
-      description: "6 elevation shadow tokens (sm, md, lg, xl, primary, accent).",
-      type: "Record<'sm'|'md'|'lg'|'xl'|'primary'|'accent', string>",
+      description: "5 elevation shadow tokens (sm, md, lg, xl, primary).",
+      type: "Record<'sm'|'md'|'lg'|'xl'|'primary', string>",
     },
     breakpoint: {
       description: "5 responsive min-width breakpoints (sm through 2xl).",
@@ -51,5 +51,5 @@ icon: "FileText"
 
 ## Non-Aliasing & Non-Inversion Guarantees
 
-- **Zero `var()` aliasing:** Every family (`text`, `background`, `primary`, `secondary`, `accent`) in `globals.css` declares literal `oklch(...)` values independently—even where `accent` matches `primary` or `text`/`background` share `50–950` neutral values.
+- **Zero `var()` aliasing:** Every family (`text`, `background`, `primary`, `secondary`) in `globals.css` declares literal `oklch(...)` values independently—even where `text` and `background` share `50–950` neutral values.
 - **Identical `50–950` scales:** Shade scales are never inverted between `:root` and `.dark`.

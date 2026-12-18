@@ -63,19 +63,6 @@ const AUTHORITATIVE_SCALES = {
     '900': { hex: '#2f1d04', rgb: 'rgb(47, 29, 4)',     oklch: 'oklch(24.84% 0.047 72.09)' },
     '950': { hex: '#180f02', rgb: 'rgb(24, 15, 2)',     oklch: 'oklch(17.64% 0.031 79.40)' },
   },
-  accent: {
-    '50':  { hex: '#eef1f7', rgb: 'rgb(238, 241, 247)', oklch: 'oklch(95.76% 0.009 264.52)' },
-    '100': { hex: '#dce2ef', rgb: 'rgb(220, 226, 239)', oklch: 'oklch(91.21% 0.019 265.98)' },
-    '200': { hex: '#bac6de', rgb: 'rgb(186, 198, 222)', oklch: 'oklch(82.50% 0.036 264.36)' },
-    '300': { hex: '#97a9ce', rgb: 'rgb(151, 169, 206)', oklch: 'oklch(73.38% 0.058 264.62)' },
-    '400': { hex: '#748dbe', rgb: 'rgb(116, 141, 190)', oklch: 'oklch(64.32% 0.079 263.42)' },
-    '500': { hex: '#5270ad', rgb: 'rgb(82, 112, 173)',  oklch: 'oklch(54.96% 0.102 263.50)' },
-    '600': { hex: '#415a8b', rgb: 'rgb(65, 90, 139)',   oklch: 'oklch(47.05% 0.086 262.94)' },
-    '700': { hex: '#314368', rgb: 'rgb(49, 67, 104)',   oklch: 'oklch(38.55% 0.068 263.77)' },
-    '800': { hex: '#212d45', rgb: 'rgb(33, 45, 69)',    oklch: 'oklch(29.82% 0.047 263.48)' },
-    '900': { hex: '#101623', rgb: 'rgb(16, 22, 35)',    oklch: 'oklch(20.10% 0.028 264.97)' },
-    '950': { hex: '#080b11', rgb: 'rgb(8, 11, 17)',     oklch: 'oklch(14.92% 0.014 263.23)' },
-  },
 } as const;
 
 const AUTHORITATIVE_BASE = {
@@ -84,14 +71,12 @@ const AUTHORITATIVE_BASE = {
     background: { hex: '#fafafa', rgb: 'rgb(250, 250, 250)', oklch: 'oklch(98.51% 0.000 89.88)' },
     primary:    { hex: '#263450', rgb: 'rgb(38, 52, 80)',    oklch: 'oklch(32.65% 0.053 263.43)' },
     secondary:  { hex: '#f0a133', rgb: 'rgb(240, 161, 51)',  oklch: 'oklch(76.97% 0.150 70.06)' },
-    accent:     { hex: '#263450', rgb: 'rgb(38, 52, 80)',    oklch: 'oklch(32.65% 0.053 263.43)' },
   },
   dark: {
     text:       { hex: '#e6e6e6', rgb: 'rgb(230, 230, 230)', oklch: 'oklch(92.49% 0.000 89.88)' },
     background: { hex: '#050505', rgb: 'rgb(5, 5, 5)',       oklch: 'oklch(11.49% 0.000 89.88)' },
     primary:    { hex: '#afbdd9', rgb: 'rgb(175, 189, 217)', oklch: 'oklch(79.67% 0.043 264.30)' },
     secondary:  { hex: '#f0a133', rgb: 'rgb(240, 161, 51)',  oklch: 'oklch(76.97% 0.150 70.06)' },
-    accent:     { hex: '#afbdd9', rgb: 'rgb(175, 189, 217)', oklch: 'oklch(79.67% 0.043 264.30)' },
   },
 } as const;
 
@@ -107,11 +92,11 @@ function getCssVar(block: string, name: string): string {
   return match[1].trim();
 }
 
-describe('tokens.json & globals.css — exact 360-value verification', () => {
+describe('tokens.json & globals.css — exact 288-value verification', () => {
   for (const theme of ['light', 'dark'] as const) {
-    test(`${theme}: all 5 base tokens match exact HEX, RGB, OKLCH in tokens.json and globals.css`, () => {
+    test(`${theme}: all 4 base tokens match exact HEX, RGB, OKLCH in tokens.json and globals.css`, () => {
       const cssBlock = getCssBlock(theme);
-      for (const family of ['text', 'background', 'primary', 'secondary', 'accent'] as const) {
+      for (const family of ['text', 'background', 'primary', 'secondary'] as const) {
         const expected = AUTHORITATIVE_BASE[theme][family];
         expect(tokens.color.hex[theme].base[family]).toBe(expected.hex);
         expect(tokens.color.rgb[theme].base[family]).toBe(expected.rgb);
@@ -120,9 +105,9 @@ describe('tokens.json & globals.css — exact 360-value verification', () => {
       }
     });
 
-    test(`${theme}: all 55 shade tokens (5 families x 11 shades) match exact HEX, RGB, OKLCH`, () => {
+    test(`${theme}: all 44 shade tokens (4 families x 11 shades) match exact HEX, RGB, OKLCH`, () => {
       const cssBlock = getCssBlock(theme);
-      for (const family of ['text', 'background', 'primary', 'secondary', 'accent'] as const) {
+      for (const family of ['text', 'background', 'primary', 'secondary'] as const) {
         const shades = AUTHORITATIVE_SCALES[family];
         for (const [shade, expected] of Object.entries(shades)) {
           const shadeKey = shade as keyof typeof shades;
@@ -140,7 +125,7 @@ describe('Token independence, non-aliasing & non-inversion', () => {
   test('globals.css defines every core token explicitly without var() aliasing', () => {
     for (const theme of ['light', 'dark'] as const) {
       const block = getCssBlock(theme);
-      for (const family of ['text', 'background', 'primary', 'secondary', 'accent']) {
+      for (const family of ['text', 'background', 'primary', 'secondary']) {
         const baseVal = getCssVar(block, family);
         expect(baseVal.startsWith('oklch(')).toBe(true);
         expect(baseVal.includes('var(')).toBe(false);
@@ -151,7 +136,7 @@ describe('Token independence, non-aliasing & non-inversion', () => {
         }
       }
       // Also verify semantic/status/chart tokens don't alias between families
-      for (const sem of ['foreground', 'card', 'primary-foreground', 'secondary-foreground', 'accent-foreground', 'success', 'warning', 'destructive', 'info', 'chart-1', 'chart-2']) {
+      for (const sem of ['foreground', 'card', 'primary-foreground', 'secondary-foreground', 'success', 'warning', 'destructive', 'info', 'chart-1', 'chart-2']) {
         const val = getCssVar(block, sem);
         expect(val.includes('var(')).toBe(false);
       }
@@ -161,7 +146,7 @@ describe('Token independence, non-aliasing & non-inversion', () => {
   test('50-950 shade scales are identical (not inverted) between light and dark themes', () => {
     const lightBlock = getCssBlock('light');
     const darkBlock = getCssBlock('dark');
-    for (const family of ['text', 'background', 'primary', 'secondary', 'accent'] as const) {
+    for (const family of ['text', 'background', 'primary', 'secondary'] as const) {
       for (const shade of ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'] as const) {
         expect(getCssVar(lightBlock, `${family}-${shade}`)).toBe(getCssVar(darkBlock, `${family}-${shade}`));
         expect(tokens.color.hex.light[family][shade]).toBe(tokens.color.hex.dark[family][shade]);
@@ -207,16 +192,21 @@ describe('Package exports & Tailwind config integrity', () => {
     expect(existsSync(join(rootDir, 'assets/logo.svg'))).toBe(true);
   });
 
-  test('tailwind.config.ts exposes all 5 color families and semantic status colors', () => {
+  test('tailwind.config.ts exposes all 4 color families and semantic status colors without accent', () => {
     const colors = tailwindConfig.theme?.extend?.colors as Record<string, any>;
-    for (const key of ['background', 'foreground', 'text', 'primary', 'secondary', 'accent', 'success', 'warning', 'destructive', 'info', 'muted', 'card', 'popover', 'border', 'input', 'ring']) {
+    for (const key of ['background', 'foreground', 'text', 'primary', 'secondary', 'success', 'warning', 'destructive', 'info', 'muted', 'card', 'popover', 'border', 'input', 'ring']) {
       expect(colors[key]).toBeDefined();
     }
     expect(colors.background.DEFAULT).toBe('var(--background)');
     expect(colors.background['50']).toBe('var(--background-50)');
     expect(colors.text.DEFAULT).toBe('var(--text)');
     expect(colors.text['500']).toBe('var(--text-500)');
-    expect(colors.accent.DEFAULT).toBe('var(--accent)');
-    expect(colors.accent['500']).toBe('var(--accent-500)');
+    expect(colors.accent).toBeUndefined();
+    expect((tokens.color.light as Record<string, unknown>).accent).toBeUndefined();
+    expect((tokens.color.dark as Record<string, unknown>).accent).toBeUndefined();
+    expect((tokens.color.light.base as Record<string, unknown>).accent).toBeUndefined();
+    expect((tokens.color.dark.base as Record<string, unknown>).accent).toBeUndefined();
+    expect((tokens.shadow as Record<string, unknown>).accent).toBeUndefined();
+    expect(globalsCss).not.toMatch(/^\s*--accent(?:-\w+)?:/m);
   });
 });

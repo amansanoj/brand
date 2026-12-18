@@ -1,6 +1,6 @@
 {
   "name": "@amansanoj/brand",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "Personal brand system \u2014 shadcn/ui-compatible CSS tokens, Tailwind config, logos, fonts, headshots, and shared assets used across all my projects.",
   "repository": {
     "type": "git",

@@ -44,7 +44,7 @@ const STATUS_ITEMS = [
     bg: "var(--success)",
     fg: "var(--success-foreground)",
     Icon: CheckCircle,
-    note: "Token validation passed across all 360 canonical values.",
+    note: "Token validation passed across all 288 canonical color values.",
   },
   {
     label: "Warning",

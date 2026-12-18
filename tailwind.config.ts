@@ -128,21 +128,6 @@ const config: Config = {
           '900': 'var(--secondary-900)',
           '950': 'var(--secondary-950)',
         },
-        accent: {
-          DEFAULT: 'var(--accent)',
-          foreground: 'var(--accent-foreground)',
-          '50':  'var(--accent-50)',
-          '100': 'var(--accent-100)',
-          '200': 'var(--accent-200)',
-          '300': 'var(--accent-300)',
-          '400': 'var(--accent-400)',
-          '500': 'var(--accent-500)',
-          '600': 'var(--accent-600)',
-          '700': 'var(--accent-700)',
-          '800': 'var(--accent-800)',
-          '900': 'var(--accent-900)',
-          '950': 'var(--accent-950)',
-        },
       },
 
       // ── Typography ──────────────────────────────────────────
@@ -204,7 +189,6 @@ const config: Config = {
         lg:      '0 8px 24px rgba(0,0,0,0.12)',
         xl:      '0 16px 48px rgba(0,0,0,0.14)',
         primary: '0 4px 20px rgba(38,52,80,0.25)',
-        accent:  '0 4px 20px rgba(38,52,80,0.25)',
         none:    'none',
       },
 
