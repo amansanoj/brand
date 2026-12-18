@@ -1,87 +1,148 @@
-import { useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ChevronDown, RotateCcw } from "lucide-react";
 import { tokens } from "@/lib/tokens";
 import { copyToClipboard } from "@/lib/clipboard";
+import {
+  SegmentedControl,
+  SpecimenFigure,
+} from "@/components/specimens/ui";
+
+const SHADOW_THEMES = [
+  { value: "light", label: "Light surface" },
+  { value: "dark", label: "Dark surface" },
+] as const;
 
 export function ElevationMotionSpecimens() {
-  const [activeMotion, setActiveMotion] = useState<string | null>(null);
+  const [shadowTheme, setShadowTheme] = useState<"light" | "dark">("light");
+  const [replaying, setReplaying] = useState(false);
+  const [disclosureOpen, setDisclosureOpen] = useState(false);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setShadowTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
+    };
+    syncTheme();
+    const obs = new MutationObserver(syncTheme);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
+  }, []);
 
   if (!tokens?.shadow || !tokens?.transition) {
     return null;
   }
 
-  function triggerMotion(key: string) {
-    setActiveMotion(key);
-    setTimeout(() => setActiveMotion((prev) => (prev === key ? null : prev)), 700);
+  function triggerReplay() {
+    setReplaying((prev) => !prev);
   }
 
   return (
     <div className="not-prose my-6 space-y-8">
+      {/* Shadow Elevation Gallery */}
       <section className="space-y-3">
-        <h3 className="font-display text-sm font-semibold text-fd-foreground">Shadows</h3>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {Object.entries(tokens.shadow).map(([key, value]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={(e) => copyToClipboard(value, e.currentTarget)}
-              className="flex flex-col justify-between gap-4 rounded-lg border border-fd-border bg-fd-background p-4 text-left transition-colors hover:border-fd-primary"
-              style={{ boxShadow: value }}
-            >
-              <div className="font-mono text-xs font-semibold text-fd-foreground">
-                shadow.{key}
-              </div>
-              <div className="line-clamp-2 font-mono text-[11px] text-fd-muted-foreground">
-                {value}
-              </div>
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-display text-sm font-semibold text-fd-foreground">
+            Elevation Shadows (shadow.*)
+          </h3>
+          <SegmentedControl
+            ariaLabel="Shadow preview surface"
+            options={SHADOW_THEMES}
+            value={shadowTheme}
+            onChange={setShadowTheme}
+          />
         </div>
+
+        <SpecimenFigure
+          themeOverride={shadowTheme}
+          code="box-shadow: 0 4px 12px rgba(0,0,0,0.10); /* shadow.md */"
+        >
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {Object.entries(tokens.shadow).map(([key, value]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={(e) => copyToClipboard(value, e.currentTarget)}
+                className="flex h-24 flex-col items-start justify-between rounded-lg p-4 text-left transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-fd-ring"
+                style={{
+                  backgroundColor: shadowTheme === "dark" ? "#141414" : "#ffffff",
+                  color: shadowTheme === "dark" ? "#e6e6e6" : "#1a1a1a",
+                  boxShadow: value,
+                }}
+                title={`Copy shadow.${key}: ${value}`}
+              >
+                <span className="font-mono text-xs font-semibold">shadow.{key}</span>
+                <span className="font-mono text-[11px] opacity-60">Click to copy</span>
+              </button>
+            ))}
+          </div>
+        </SpecimenFigure>
       </section>
 
+      {/* Motion & Real Interface Interactions */}
       <section className="space-y-3">
-        <h3 className="font-display text-sm font-semibold text-fd-foreground">
-          Transitions & Reduced Motion
-        </h3>
-        <div className="space-y-2.5">
-          {Object.entries(tokens.transition).map(([key, value]) => {
-            const isMoved = activeMotion === key;
-            return (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-display text-sm font-semibold text-fd-foreground">
+            Transitions &amp; Reduced Motion (transition.*)
+          </h3>
+          <button
+            type="button"
+            onClick={triggerReplay}
+            className="inline-flex items-center gap-1.5 rounded-md border border-fd-border bg-fd-background px-2.5 py-1 text-xs font-medium text-fd-foreground transition-colors hover:border-fd-primary/50"
+          >
+            <RotateCcw className="h-3 w-3" />
+            Toggle state
+          </button>
+        </div>
+
+        <SpecimenFigure
+          code={`transition: transform ${tokens.transition.fast};`}
+          stageClassName="space-y-4"
+        >
+          <div className="space-y-3">
+            {Object.entries(tokens.transition).map(([key, value]) => (
               <div
                 key={key}
-                className="flex flex-col gap-2 rounded-lg border border-fd-border bg-fd-card p-3 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-2 rounded-lg border border-fd-border/70 p-3 sm:flex-row sm:items-center sm:justify-between"
               >
-                <div className="min-w-0">
-                  <div className="font-mono text-xs font-semibold text-fd-foreground">
-                    transition.{key}
-                  </div>
-                  <div className="truncate font-mono text-[11px] text-fd-muted-foreground">
-                    {value}
-                  </div>
+                <div className="flex items-baseline gap-2.5 font-mono text-xs">
+                  <span className="font-semibold text-fd-foreground">transition.{key}</span>
+                  <span className="text-fd-muted-foreground">{value}</span>
                 </div>
-                <div className="flex items-center gap-3">
-                  <div className="relative h-7 w-36 overflow-hidden rounded border border-fd-border bg-fd-background p-1">
-                    <div
-                      className="h-full w-5 rounded-xs bg-fd-primary"
-                      style={{
-                        transition: `transform ${value}`,
-                        transform: isMoved ? "translateX(114px)" : "translateX(0px)",
-                      }}
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => triggerMotion(key)}
-                    className="inline-flex items-center gap-1 rounded-md border border-fd-border bg-fd-background px-2.5 py-1 text-xs font-medium text-fd-foreground hover:border-fd-primary"
-                  >
-                    <RotateCcw className="h-3 w-3" />
-                    Play
-                  </button>
+                <div className="relative h-7 w-full overflow-hidden rounded-md bg-fd-muted p-1 sm:w-48">
+                  <div
+                    className="h-full w-6 rounded-sm bg-[var(--primary)]"
+                    style={{
+                      transition: `transform ${value}`,
+                      transform: replaying ? "translateX(calc(100% + 9rem))" : "translateX(0px)",
+                    }}
+                  />
                 </div>
               </div>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+
+          {/* Realistic Disclosure Interaction */}
+          <div className="border-t border-fd-border/60 pt-4">
+            <button
+              type="button"
+              aria-expanded={disclosureOpen}
+              onClick={() => setDisclosureOpen((o) => !o)}
+              className="flex w-full items-center justify-between rounded-lg border border-fd-border bg-fd-background px-3.5 py-2.5 text-left text-xs font-medium text-fd-foreground transition-colors duration-150 hover:border-fd-primary/50"
+            >
+              <span>Disclosure transition ({tokens.transition.normal})</span>
+              <ChevronDown
+                className={`h-4 w-4 text-fd-muted-foreground transition-transform duration-250 ease-in-out ${
+                  disclosureOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+            {disclosureOpen && (
+              <div className="mt-2 rounded-lg border border-fd-border/70 bg-fd-muted/40 px-3.5 py-2.5 text-xs text-fd-muted-foreground">
+                Transitions collapse automatically to 0.01ms when{" "}
+                <code className="font-mono">prefers-reduced-motion: reduce</code> is active.
+              </div>
+            )}
+          </div>
+        </SpecimenFigure>
       </section>
     </div>
   );

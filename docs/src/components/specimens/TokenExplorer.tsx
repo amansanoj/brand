@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { copyToClipboard } from "@/lib/clipboard";
 import { getAllExplorerTokens, type ColorFormat } from "@/lib/tokens";
+import { SegmentedControl } from "@/components/specimens/ui";
 
 const CATEGORIES = [
   { id: "all", label: "All" },
@@ -60,22 +61,17 @@ export function TokenExplorer() {
           />
         </div>
 
-        <div className="flex items-center gap-1" role="group" aria-label="Color value format">
-          {(["hex", "rgb", "oklch", "css"] as const).map((f) => (
-            <button
-              key={f}
-              type="button"
-              onClick={() => setFormat(f)}
-              className={`rounded-md px-2.5 py-1.5 font-mono text-xs transition-colors ${
-                format === f
-                  ? "bg-fd-primary text-fd-primary-foreground"
-                  : "border border-fd-border bg-fd-background text-fd-muted-foreground hover:text-fd-foreground"
-              }`}
-            >
-              {f === "css" ? "CSS" : f.toUpperCase()}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          ariaLabel="Color value format"
+          options={[
+            { value: "hex", label: "HEX" },
+            { value: "rgb", label: "RGB" },
+            { value: "oklch", label: "OKLCH" },
+            { value: "css", label: "CSS" },
+          ]}
+          value={format}
+          onChange={setFormat}
+        />
       </div>
 
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Token category">

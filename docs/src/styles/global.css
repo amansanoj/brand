@@ -89,6 +89,28 @@ kbd,
   font-weight: 500;
 }
 
+/* Tailwind-style hatched measurement region for spacing & clear-space diagrams */
+.ds-hatch {
+  background-image: repeating-linear-gradient(
+    315deg,
+    color-mix(in oklch, var(--primary) 14%, transparent) 0,
+    color-mix(in oklch, var(--primary) 14%, transparent) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 10px 10px;
+}
+
+.dark .ds-hatch {
+  background-image: repeating-linear-gradient(
+    315deg,
+    color-mix(in oklch, var(--primary) 18%, transparent) 0,
+    color-mix(in oklch, var(--primary) 18%, transparent) 1px,
+    transparent 0,
+    transparent 50%
+  );
+}
+
 /* Global clipboard toast */
 .ds-toast {
   position: fixed;

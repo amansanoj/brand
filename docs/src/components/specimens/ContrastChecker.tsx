@@ -1,6 +1,10 @@
 import { useMemo, useState } from "react";
 import { ArrowLeftRight } from "lucide-react";
 import {
+  SegmentedControl,
+  SpecimenFigure,
+} from "@/components/specimens/ui";
+import {
   COLOR_FAMILIES,
   COLOR_STEPS,
   classifyContrast,
@@ -59,27 +63,20 @@ export function ContrastChecker() {
 
   return (
     <div className="not-prose my-6 space-y-8">
-      <section className="rounded-xl border border-fd-border bg-fd-card/50 p-4 space-y-4">
+      <SpecimenFigure stageClassName="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fd-border pb-3">
           <span className="font-display text-sm font-semibold text-fd-foreground">
             Interactive Contrast Calculator
           </span>
-          <div className="flex gap-1" role="group" aria-label="Theme tokens">
-            {(["light", "dark"] as const).map((t) => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setTheme(t)}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium capitalize transition-colors ${
-                  theme === t
-                    ? "bg-fd-primary text-fd-primary-foreground"
-                    : "border border-fd-border bg-fd-background text-fd-muted-foreground"
-                }`}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            ariaLabel="Theme tokens"
+            options={[
+              { value: "light", label: "Light" },
+              { value: "dark", label: "Dark" },
+            ]}
+            value={theme}
+            onChange={setTheme}
+          />
         </div>
 
         <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
@@ -143,7 +140,7 @@ export function ContrastChecker() {
             14pt bold) requires 4.50:1 for AAA and 3.00:1 for AA.
           </p>
         </div>
-      </section>
+      </SpecimenFigure>
 
       <section className="space-y-3">
         <h3 className="font-display text-sm font-semibold text-fd-foreground">
