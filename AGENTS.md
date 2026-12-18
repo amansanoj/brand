@@ -1,9 +1,9 @@
-# @amansanoj/brand — Agent Instructions (v4.0.2)
+# @amansanoj/brand — Agent Instructions
 
 Authoritative design-system instructions for AI coding and design agents building Aman Sanoj's digital products.
 
 ## 1. Canonical Package & Files
-- Package: `@amansanoj/brand` (version `4.0.2`, framework-independent, zero runtime dependencies)
+- Package: `@amansanoj/brand` (framework-independent, zero runtime dependencies)
 - Exports:
   - `@amansanoj/brand/globals.css` — CSS custom properties (`:root` light, `.dark` dark) in OKLCH + Google Fonts `@import` + `--radius` + functional status tokens
   - `@amansanoj/brand/tailwind` — Tailwind CSS v3 `Config` preset (`darkMode: 'class'`)

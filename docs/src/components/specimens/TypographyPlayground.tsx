@@ -223,7 +223,7 @@ export function TypographyPlayground() {
                 letterSpacing: tokens.typography.letterSpacing.wider,
               }}
             >
-              Release Note · v4.0.0
+              Release note
             </div>
             <h4
               className="text-2xl font-semibold text-fd-foreground"

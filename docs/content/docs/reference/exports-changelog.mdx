@@ -29,7 +29,7 @@ icon: "Package"
       type: "./assets/*",
     },
     "./images/*": {
-      description: "Reserved subpath for shared media assets (empty in v4.0.2).",
+      description: "Reserved subpath for shared media assets (currently empty).",
       type: "./images/*",
     },
   }}
@@ -37,16 +37,16 @@ icon: "Package"
 
 ## Changelog
 
-### `4.0.2` (Canonical Distributed Logo Color)
+### Canonical Distributed Logo Color
 - Updated both paths in the distributed `assets/logo.svg` from the legacy blue to the canonical light-theme primary (`#263450`); the existing `300:167` viewBox and path geometry are unchanged.
 - Updated the documentation site's generated light and dark favicons to derive their fills from the canonical theme primary tokens.
 
-### `4.0.1` (Four-Family Color Architecture)
+### Four-Family Color Architecture
 - Removed the redundant `accent` color family (`--accent`, `--accent-foreground`, `--accent-50`..`--accent-950`) and `shadow.accent` from `tokens.json`, `globals.css`, and `tailwind.config.ts`.
 - Standardized the public API on four canonical color families: `text`, `background`, `primary`, and `secondary` (288 explicit color values across OKLCH, HEX, and RGB).
 - Preserved functional semantic status tokens (`success`, `warning`, `destructive`, `info`) and all existing `text`, `background`, `primary`, and `secondary` values unchanged.
 
-### `4.0.0` (Major Identity Release)
+### Major Identity Release
 - Simplified visual identity to two chromatic brand colors: **Primary (blue)** (`#263450` light / `#afbdd9` dark) and **Secondary (gold)** (`#f0a133`).
 - Retired the v3 burgundy/rose palette across all tokens, CSS variables, shadows, and documentation.
 - Preserved all public `package.json` export paths.

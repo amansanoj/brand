@@ -2,7 +2,6 @@ import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
 import { BracketsCurly } from "@phosphor-icons/react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { GitHubIcon, NpmIcon } from "@/components/icons/BrandIcons";
-import pkg from "../../../package.json";
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -11,9 +10,6 @@ export function baseOptions(): BaseLayoutProps {
         <span className="inline-flex items-center gap-2 font-display font-semibold tracking-tight text-fd-foreground">
           <BrandLogo className="h-3.5 w-auto text-fd-primary" />
           <span className="truncate">@amansanoj/brand</span>
-          <span className="text-[11px] font-normal tabular-nums text-fd-muted-foreground">
-            {pkg.version}
-          </span>
         </span>
       ),
       url: "/",
