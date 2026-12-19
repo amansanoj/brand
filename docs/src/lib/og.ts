@@ -658,7 +658,7 @@ export async function renderCoverPng({
               boxSizing: "border-box",
             },
             children: [
-              // Identical upper-left brand lockup: AS @amansanoj/brand
+              // Upper-left brand lockup: AS monogram
               {
                 type: "div",
                 props: {
@@ -675,21 +675,6 @@ export async function renderCoverPng({
                         width: OG_CONFIG.lockup.logoWidth,
                         height: OG_CONFIG.lockup.logoHeight,
                         alt: "AS",
-                      },
-                    },
-                    {
-                      type: "span",
-                      props: {
-                        style: {
-                          fontFamily: "Geist",
-                          fontSize: `${OG_CONFIG.lockup.packageFontSize}px`,
-                          lineHeight: OG_CONFIG.lockup.packageLineHeight,
-                          whiteSpace: "nowrap",
-                          fontWeight: OG_CONFIG.lockup.packageFontWeight,
-                          color: fg,
-                          letterSpacing: OG_CONFIG.lockup.packageLetterSpacing,
-                        },
-                        children: OG_CONFIG.lockup.packageName,
                       },
                     },
                   ],
