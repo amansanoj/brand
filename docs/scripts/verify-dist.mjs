@@ -509,8 +509,12 @@ if (getMeta(notFound, "name", "robots") !== "noindex, follow") {
   throw new Error("404.html missing noindex, follow");
 }
 if (getLink(notFound, "canonical") || getMeta(notFound, "property", "og:title") ||
-    getMeta(notFound, "name", "twitter:card") || getLink(notFound, "alternate", "text/markdown")) {
+    getLink(notFound, "alternate", "text/markdown")) {
   throw new Error("404.html must not advertise indexable documentation metadata");
+}
+if (getMeta(notFound, "property", "og:image") !== "https://brand.amansanoj.com/og.png" ||
+    getMeta(notFound, "name", "twitter:image") !== "https://brand.amansanoj.com/og.png") {
+  throw new Error("404.html must serve https://brand.amansanoj.com/og.png as og:image/twitter:image");
 }
 if (!notFound.includes("Page not found") || !notFound.includes("Back to Overview") ||
     !notFound.includes("Search documentation") || !notFound.includes('href="/"') ||
