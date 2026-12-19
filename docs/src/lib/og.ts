@@ -507,8 +507,9 @@ export async function selectTitleLayout(
   ])];
   const texts = [...new Set(arrangements.flat())];
   let best: (TitleLayout & { score: number }) | undefined;
+  const minCandidate = titleCandidates[titleCandidates.length - 1] ?? 0;
   const candidates = [...new Set([maxSize, ...titleCandidates.filter(size => size <= maxSize)])]
-    .filter(size => size >= titleCandidates[titleCandidates.length - 1]);
+    .filter(size => size >= minCandidate);
   for (const size of candidates) {
     // No smaller candidate can beat a score equal to its own font size.
     if (best && size < best.score) break;

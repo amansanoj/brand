@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
   CONTENT_WIDTH,
   GENERATOR_VERSION,
+  METADATA_SCHEMA_VERSION,
   OG_CONFIG,
   renderCoverPng,
   renderGithubSocialPreviewPng,
@@ -9,6 +10,21 @@ import {
   renderRepoBannerPng,
   selectTitleLayout,
 } from "../docs/src/lib/og";
+
+function readPngChunks(buf: Buffer): Array<{ type: string; data: Buffer }> {
+  const sig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  expect(buf.subarray(0, 8).equals(sig)).toBe(true);
+  const chunks: Array<{ type: string; data: Buffer }> = [];
+  let offset = 8;
+  while (offset < buf.length) {
+    const length = buf.readUInt32BE(offset);
+    const type = buf.subarray(offset + 4, offset + 8).toString("ascii");
+    const data = buf.subarray(offset + 8, offset + 8 + length);
+    chunks.push({ type, data });
+    offset += 12 + length;
+  }
+  return chunks;
+}
 
 const maxHeight = 320;
 
@@ -57,5 +73,30 @@ describe("OG precision typography", () => {
       expect(first.equals(second)).toBe(true);
       expect(first.includes(Buffer.from(`@amansanoj/brand og-generator/${GENERATOR_VERSION}`))).toBe(true);
     }
+  });
+
+  test("places tEXt metadata chunks before IDAT with valid schema JSON", async () => {
+    const png = await renderOgPng({ title: "Agent Instructions", section: "AI agents" });
+    const chunks = readPngChunks(png);
+    const firstIdat = chunks.findIndex((c) => c.type === "IDAT");
+    const textIndices = chunks
+      .map((c, idx) => (c.type === "tEXt" ? idx : -1))
+      .filter((idx) => idx !== -1);
+
+    expect(chunks[0]?.type).toBe("IHDR");
+    expect(chunks[chunks.length - 1]?.type).toBe("IEND");
+    expect(firstIdat).toBeGreaterThan(0);
+    expect(textIndices.length).toBeGreaterThanOrEqual(2);
+    for (const idx of textIndices) {
+      expect(idx).toBeLessThan(firstIdat);
+    }
+
+    const descriptionChunk = chunks.find(
+      (c) => c.type === "tEXt" && c.data.subarray(0, 12).toString("latin1") === "Description\0",
+    );
+    expect(descriptionChunk).toBeDefined();
+    const spec = JSON.parse(descriptionChunk!.data.subarray(12).toString("utf8"));
+    expect(spec.schemaVersion).toBe(METADATA_SCHEMA_VERSION);
+    expect(spec.generatorVersion).toBe(GENERATOR_VERSION);
   });
 });

@@ -11,12 +11,13 @@ The repository enforces canonical token integrity, WCAG 2.2 AAA contrast, and do
 | Test Suite | Coverage |
 | --- | --- |
 | `tests/tokens.test.ts` | Verifies all 288 HEX/RGB/OKLCH values in `tokens.json` and `globals.css`, non-aliasing, non-inversion, absence of removed `accent` and retired v3 tokens, and `index.ts`/`tailwind.config.ts` exports |
-| `tests/contrast.test.ts` | Verifies all 21 light-mode and 28 dark-mode approved foreground/background pairings meet `>= 7.0:1` WCAG 2.2 AAA |
+| `tests/contrast.test.ts` | Verifies all 19 light-mode and 26 dark-mode approved foreground/background pairings meet `>= 7.0:1` WCAG 2.2 AAA |
+| `tests/og.test.ts` | Verifies OG typography fitting, canonical logo/5:3 proportions, PNG `tEXt` chunk ordering before `IDAT`, metadata schema version, and byte-for-byte reproducibility |
 | `tests/docs.test.ts` | Verifies built `docs/dist` routes, `/` search index URLs, `tokens.json` byte parity, `llms.txt` internal links, contrast claim accuracy, and `AGENTS.md` parity |
 
 ## Package Isolation
 
-`package.json` uses a strict `"files"` allowlist (`index.ts`, `tailwind.config.ts`, `tokens.json`, `globals.css`, `assets/`, `images/`) so `docs/` dependencies (`astro`, `fumadocs-ui`, `react`, `tailwindcss`) never enter the published `@amansanoj/brand` npm tarball (`9.3 kB` packed / `47.6 kB` unpacked).
+`package.json` uses a strict `"files"` allowlist (`index.ts`, `tailwind.config.ts`, `tokens.json`, `globals.css`, `assets/`, `images/`) so `docs/` dependencies (`astro`, `fumadocs-ui`, `react`, `tailwindcss`) never enter the published `@amansanoj/brand` npm tarball (`8.0 kB` packed / `39.8 kB` unpacked).
 
 ## Local Commands
 
@@ -77,3 +78,16 @@ pngcheck -v instructions.png
 
 shasum -a 256 instructions.png
 ```
+
+## Maintenance Reference
+
+Minimal operating guide for maintaining this repository from a clean clone:
+
+- **Install dependencies:** `bun install --frozen-lockfile` at the root and `cd docs && bun install --frozen-lockfile` for documentation. Use `npm ci` at the root only when testing the npm publish workflow.
+- **Typecheck & test:** `bun x tsc --noEmit` and `bun test` (after building docs so `docs/dist` exists for `tests/docs.test.ts`).
+- **Build & verify docs:** `cd docs && bun run build && node scripts/verify-dist.mjs`. This syncs canonical assets from the repo root, generates all 34 OG PNGs deterministically, builds static HTML, and verifies routes, links, SEO metadata, and sitemap output.
+- **Regenerate repository publication assets:** `.github/assets/banner.png` (`1200 × 400`) and `.github/assets/github-social-preview.png` (`1280 × 640`) are rendered via `renderRepoBannerPng()` and `renderGithubSocialPreviewPng()` in `docs/src/lib/og.ts`.
+- **Inspect package tarball:** `npm pack --dry-run --json` from the repo root (expected: 7 files, `index.ts`, `globals.css`, `tailwind.config.ts`, `tokens.json`, `assets/logo.svg`, `README.md`, `package.json`).
+- **Publish a future release:** Do not bump `package.json` version for docs-only changes. When distributed package files change, bump the semantic version in `package.json` (and sync `package-lock.json`), commit, and push to `main`. The `npm-publish.yml` workflow publishes with provenance if the version is not yet on npm.
+- **Recover from a failed deployment:** Re-run the `Deploy Documentation` workflow via `workflow_dispatch` on `main`, or revert the offending commit and push. Docs are purely static with no server state or database.
+- **Update dependencies safely:** Update one group at a time inside `docs/` (`bun update`), run `bun x tsc --noEmit`, `cd docs && bun run build && node scripts/verify-dist.mjs`, and `bun test`, then confirm OG PNG determinism.

@@ -1,7 +1,7 @@
 {
   "name": "@amansanoj/brand",
   "version": "4.0.2",
-  "description": "Personal brand system \u2014 shadcn/ui-compatible CSS tokens, Tailwind config, logos, fonts, headshots, and shared assets used across all my projects.",
+  "description": "Personal brand design system — OKLCH CSS tokens, Tailwind preset, canonical JSON tokens, and official AS monogram SVG for Aman Sanoj's digital products.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/amansanoj/brand.git"

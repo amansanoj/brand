@@ -3,7 +3,17 @@ name: Publish Package to npmjs
 on:
   push:
     branches:
-      - main 
+      - main
+    paths-ignore:
+      - 'docs/**'
+      - '.github/assets/**'
+      - '.github/workflows/deploy-docs.yml'
+      - 'README.md'
+      - 'AGENTS.md'
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -22,7 +32,7 @@ jobs:
           
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.4
+          bun-version: 1.4.5
 
       - run: npm ci
       - run: bun test tests/tokens.test.ts tests/contrast.test.ts
