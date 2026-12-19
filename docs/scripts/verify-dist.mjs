@@ -175,34 +175,89 @@ function verifyCoverPng(filePath, label, expectedWidth, expectedHeight, maxBytes
       throw new Error(`Non-exact canonical graphic geometry in ${label}`);
     }
   }
-  // Verify deterministic non-visible PNG tEXt construction metadata by reading chunk headers
-  const textMeta = {};
+  // Verify deterministic non-visible PNG tEXt construction metadata, placement before IDAT, and CRC-32
+  const textEntries = [];
+  let seenIdat = false;
   let chunkOffset = 8;
-  while (chunkOffset < buf.length) {
+  const crcTable = (() => {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+  const calcCrc = (data) => {
+    let c = 0xffffffff;
+    for (let i = 0; i < data.length; i++) c = crcTable[(c ^ data[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  };
+  while (chunkOffset + 12 <= buf.length) {
     const len = buf.readUInt32BE(chunkOffset);
-    const type = buf.subarray(chunkOffset + 4, chunkOffset + 8).toString("ascii");
+    const typeBuf = buf.subarray(chunkOffset + 4, chunkOffset + 8);
+    const type = typeBuf.toString("ascii");
+    const payload = buf.subarray(chunkOffset + 8, chunkOffset + 8 + len);
+    const storedCrc = buf.readUInt32BE(chunkOffset + 8 + len);
+    const computedCrc = calcCrc(buf.subarray(chunkOffset + 4, chunkOffset + 8 + len));
+    if (storedCrc !== computedCrc) {
+      throw new Error(`PNG CRC-32 mismatch in ${label} chunk ${type} at offset ${chunkOffset}`);
+    }
+    if (type === "IDAT") seenIdat = true;
     if (type === "tEXt") {
-      const payload = buf.subarray(chunkOffset + 8, chunkOffset + 8 + len);
-      const nul = payload.indexOf(0);
-      if (nul !== -1) {
-        textMeta[payload.subarray(0, nul).toString("latin1")] = payload.subarray(nul + 1).toString("latin1");
+      if (seenIdat) {
+        throw new Error(`tEXt chunk appears after IDAT in ${label} (offset ${chunkOffset})`);
       }
+      const nul = payload.indexOf(0);
+      if (nul === -1) throw new Error(`Malformed tEXt chunk in ${label}`);
+      textEntries.push([
+        payload.subarray(0, nul).toString("latin1"),
+        payload.subarray(nul + 1).toString("latin1"),
+      ]);
     }
     if (type === "IEND") break;
     chunkOffset += 12 + len;
   }
-  if (!textMeta.Software?.startsWith("@amansanoj/brand og-generator/")) {
-    throw new Error(`Missing deterministic tEXt Software chunk in ${label}`);
+  const softwareEntries = textEntries.filter(([k]) => k === "Software");
+  const descEntries = textEntries.filter(([k]) => k === "Description");
+  if (softwareEntries.length !== 1 || descEntries.length !== 1) {
+    throw new Error(
+      `Expected exactly 1 Software and 1 Description tEXt chunk in ${label}, got ${softwareEntries.length} and ${descEntries.length}`,
+    );
   }
-  if (!textMeta.Description) {
-    throw new Error(`Missing deterministic tEXt Description chunk in ${label}`);
+  if (!softwareEntries[0][1].startsWith("@amansanoj/brand og-generator/2.1.1")) {
+    throw new Error(`Unexpected tEXt Software value in ${label}: ${softwareEntries[0][1]}`);
   }
-  const parsedSpec = JSON.parse(textMeta.Description);
+  const parsedSpec = JSON.parse(descEntries[0][1]);
+  if (parsedSpec.schemaVersion !== "1.0.0") {
+    throw new Error(`Unexpected metadata schemaVersion in ${label}: ${parsedSpec.schemaVersion}`);
+  }
+  if (parsedSpec.generatorVersion !== "2.1.1" || parsedSpec.packageVersion !== "4.0.2") {
+    throw new Error(`Unexpected version identifiers in ${label}`);
+  }
+  if (parsedSpec.canvas?.[0] !== expectedWidth || parsedSpec.canvas?.[1] !== expectedHeight) {
+    throw new Error(`Metadata canvas mismatch in ${label}`);
+  }
+  if (parsedSpec.artwork?.rectangles?.length !== 5) {
+    throw new Error(`Expected 5 artwork rectangles in ${label}`);
+  }
+  const rectAreaSum = parsedSpec.artwork.rectangles.reduce((s, r) => s + r.area, 0);
+  if (Math.abs(rectAreaSum - parsedSpec.regions.graphic.area) > 0.1) {
+    throw new Error(`Artwork rectangle area sum mismatch in ${label}: ${rectAreaSum} vs ${parsedSpec.regions.graphic.area}`);
+  }
   if (parsedSpec.ratios?.contentToGraphic !== "5:3" || parsedSpec.ratios?.chromaticDistribution !== "5:3:2") {
     throw new Error(`Unexpected tEXt construction spec in ${label}`);
   }
-  if (parsedSpec.colorsOklch?.lightPrimary !== canonicalTokens.color.light.base.primary) {
-    throw new Error(`Canonical OKLCH mismatch in tEXt metadata for ${label}`);
+  if (parsedSpec.colorsOklch?.lightPrimary !== canonicalTokens.color.light.base.primary ||
+      parsedSpec.colors?.lightPrimary?.hex !== canonicalTokens.color.hex.light.base.primary) {
+    throw new Error(`Canonical color mismatch in tEXt metadata for ${label}`);
+  }
+  if (!parsedSpec.principles?.contentToGraphic || !parsedSpec.safeArea || !parsedSpec.text?.title) {
+    throw new Error(`Missing required schema sections in ${label}`);
+  }
+  if (parsedSpec.text.title.availableWidth !== editorialWidth - 128 ||
+      parsedSpec.text.title.bottomAnchorY !== expectedHeight - (expectedHeight === 400 ? 48 : 64)) {
+    throw new Error(`Text anchor mismatch in ${label}`);
   }
   const layout = parsedSpec.typography;
   if (![1, 2].includes(layout?.titleLineCount) ||

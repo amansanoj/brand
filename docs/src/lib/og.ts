@@ -9,7 +9,8 @@ import pkg from "../../../package.json";
 
 const require = createRequire(import.meta.url);
 
-export const GENERATOR_VERSION = "2.1.0";
+export const GENERATOR_VERSION = "2.1.1";
+export const METADATA_SCHEMA_VERSION = "1.0.0";
 
 /**
  * Finds a canonical repository asset by walking upward from import.meta.url.
@@ -170,17 +171,228 @@ function createTextChunk(keyword: string, text: string): Buffer {
   return Buffer.concat([length, type, data, crc]);
 }
 
+export interface RectSpec {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  area: number;
+}
+
+export interface ArtworkRectangle extends RectSpec {
+  id: string;
+  role: "primary" | "secondary" | "neutral";
+  colorKey: "lightPrimary" | "darkPrimary" | "secondary" | "darkBackground" | "darkText";
+}
+
+export interface ColorEntry {
+  oklch: string;
+  hex: string;
+  rgb: readonly [number, number, number];
+}
+
+export interface PublicationMetadata {
+  schemaVersion: string;
+  package: string;
+  packageVersion: string;
+  generatorVersion: string;
+  format: PublicationFormat;
+  canvas: readonly [number, number];
+  aspectRatio: string;
+  coordinateSystem: {
+    origin: "top-left";
+    units: "px";
+    xAxis: "right";
+    yAxis: "down";
+  };
+  regions: {
+    content: RectSpec;
+    graphic: RectSpec;
+  };
+  safeArea: RectSpec & {
+    paddingX: number;
+    paddingY: number;
+    opticalClearance: number;
+  };
+  artwork: {
+    exactIntegerGeometry: boolean;
+    rectangles: ArtworkRectangle[];
+    areas: {
+      chromatic: number;
+      neutral: number;
+      primary: number;
+      secondary: number;
+      navy: number;
+      lightBlue: number;
+      gold: number;
+      neutralDark: number;
+      neutralLight: number;
+    };
+    intendedRatios: {
+      contentToGraphic: string;
+      graphicRows: string;
+      middleNeutral: string;
+      bottomChromatic: string;
+      chromaticDistribution: string;
+      primaryToSecondary: string;
+      chromaticToNeutral: string;
+    };
+    resolvedRatios: {
+      contentToGraphic: number;
+      primaryShare: number;
+      secondaryShare: number;
+      navyShare: number;
+      lightBlueShare: number;
+      chromaticToNeutral: number;
+      neutralDarkToLight: number;
+    };
+  };
+  lockup: {
+    logo: {
+      x: number;
+      y: number;
+      width: number;
+      height: number;
+      nativeViewBox: readonly [number, number];
+      nativeAspectRatio: string;
+      aspectDeltaPct: number;
+    };
+    packageName: {
+      text: string;
+      x: number;
+      y: number;
+      width: number;
+      height: number;
+      fontSize: number;
+      lineHeight: number;
+      gapFromLogo: number;
+    };
+  };
+  text: {
+    subtitle: {
+      text: string;
+      x: number;
+      y: number;
+      width: number;
+      height: number;
+      fontSize: number;
+      lineHeight: number;
+      gapToTitle: number;
+    } | null;
+    title: {
+      lines: readonly string[];
+      lineCount: number;
+      lineWidths: readonly number[];
+      availableWidth: number;
+      maxLineWidth: number;
+      widthUtilizationPct: number;
+      size: number;
+      fontWeight: number;
+      lineHeight: number;
+      letterSpacing: string;
+      blockHeight: number;
+      x: number;
+      y: number;
+      bottomAnchorY: number;
+      secondLineCost: string;
+    };
+  };
+  principles: {
+    contentToGraphic: string;
+    spacing: string;
+    chromaticDistribution: string;
+    secondLineCost: string;
+    monogram: string;
+    geometry: string;
+  };
+  // Legacy v2.0/v2.1 top-level fields retained for backward compatibility
+  ratios: {
+    contentToGraphic: string;
+    graphicRows: string;
+    middleNeutral: string;
+    bottomChromatic: string;
+    chromaticDistribution: string;
+    primaryToSecondary: string;
+    chromaticToNeutral: string;
+  };
+  ratioPrecision: string;
+  spacingScale: readonly number[];
+  typography: {
+    display: string;
+    ui: string;
+    packageSize: number;
+    subtitleSize: number;
+    titleSize: number;
+    titleLineCount: number;
+    titleLineWidths: readonly number[];
+    titleCandidates: readonly number[];
+    secondLineCost: string;
+    logoSize: readonly [number, number];
+  };
+  colors: Record<"lightPrimary" | "darkPrimary" | "secondary" | "darkBackground" | "darkText", ColorEntry>;
+  colorsOklch: Record<"lightPrimary" | "darkPrimary" | "secondary" | "darkBackground" | "darkText", string>;
+}
+
+const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+function gcd(a: number, b: number): number {
+  let x = Math.abs(Math.round(a));
+  let y = Math.abs(Math.round(b));
+  while (y !== 0) {
+    const t = y;
+    y = x % y;
+    x = t;
+  }
+  return x || 1;
+}
+
+function round(value: number, digits = 2): number {
+  const factor = 10 ** digits;
+  return Math.round(value * factor) / factor;
+}
+
+function hexToRgbTuple(hex: string): readonly [number, number, number] {
+  const h = hex.replace("#", "");
+  return [
+    parseInt(h.slice(0, 2), 16),
+    parseInt(h.slice(2, 4), 16),
+    parseInt(h.slice(4, 6), 16),
+  ] as const;
+}
+
 /**
  * Inserts deterministic, non-visible PNG tEXt metadata chunks immediately before
- * IEND. Contains zero timestamps so repeated builds produce identical SHA-256 hashes.
+ * the first IDAT chunk for maximum compatibility with ExifTool and strict PNG readers.
+ * Leaves IDAT and IEND bytes untouched — zero re-encoding.
  */
 function embedConstructionMetadata(png: Buffer, entries: Record<string, string>): Buffer {
-  const iendOffset = png.length - 12; // 4 length + 4 "IEND" + 0 data + 4 CRC
-  if (png.subarray(iendOffset + 4, iendOffset + 8).toString("ascii") !== "IEND") {
-    throw new Error("Invalid PNG structure: missing trailing IEND chunk");
+  if (!png.subarray(0, 8).equals(PNG_MAGIC)) {
+    throw new Error("Invalid PNG structure: bad signature");
+  }
+  let offset = 8;
+  let firstIdatOffset = -1;
+  while (offset + 12 <= png.length) {
+    const len = png.readUInt32BE(offset);
+    const type = png.subarray(offset + 4, offset + 8).toString("ascii");
+    if (offset === 8 && type !== "IHDR") {
+      throw new Error("Invalid PNG structure: IHDR must be first chunk");
+    }
+    if (type === "IDAT") {
+      firstIdatOffset = offset;
+      break;
+    }
+    if (type === "IEND") break;
+    offset += 12 + len;
+  }
+  if (firstIdatOffset === -1) {
+    throw new Error("Invalid PNG structure: missing IDAT chunk");
   }
   const chunks = Object.entries(entries).map(([k, v]) => createTextChunk(k, v));
-  return Buffer.concat([png.subarray(0, iendOffset), ...chunks, png.subarray(iendOffset)]);
+  return Buffer.concat([
+    png.subarray(0, firstIdatOffset),
+    ...chunks,
+    png.subarray(firstIdatOffset),
+  ]);
 }
 
 function loadFonts(): LoadedFont[] {
@@ -359,10 +571,20 @@ export async function renderCoverPng({
     explicitTitleSize,
   );
   const titleSize = titleLayout.size;
+  const pkgMetric = (
+    await measureLines(
+      [OG_CONFIG.lockup.packageName],
+      fonts[1]!,
+      OG_CONFIG.lockup.packageFontSize,
+      OG_CONFIG.lockup.packageLineHeight,
+      OG_CONFIG.lockup.packageLetterSpacing,
+    )
+  ).get(OG_CONFIG.lockup.packageName)!;
+  let subtitleMetric: { width: number; height: number } | undefined;
   if (section) {
     const { subtitleFontSize, subtitleLineHeight, subtitleLetterSpacing } = OG_CONFIG.typography;
-    const subtitle = (await measureLines([section], fonts[1]!, subtitleFontSize, subtitleLineHeight, subtitleLetterSpacing)).get(section);
-    if (!subtitle || subtitle.width > maxContentWidth - OG_CONFIG.typography.opticalClearance) {
+    subtitleMetric = (await measureLines([section], fonts[1]!, subtitleFontSize, subtitleLineHeight, subtitleLetterSpacing)).get(section);
+    if (!subtitleMetric || subtitleMetric.width > maxContentWidth - OG_CONFIG.typography.opticalClearance) {
       throw new Error(`OG subtitle cannot fit safely: ${section}`);
     }
   }
@@ -572,23 +794,209 @@ export async function renderCoverPng({
     .render()
     .asPng();
 
-  const constructionSpec = {
+  // Derive exact artwork rectangle coordinates and areas from the rendering configuration
+  const rowH1 = height / 3;
+  const rowHeights = [rowH1, rowH1, rowH1];
+  const rowY = [0, rowH1, rowH1 * 2];
+  const midLeftW = artworkWidth * OG_CONFIG.middleNeutralSplit;
+  const midRightW = artworkWidth - midLeftW;
+  const botLeftW = artworkWidth * OG_CONFIG.bottomPrimarySplit;
+  const botRightW = artworkWidth - botLeftW;
+
+  const exactIntegerGeometry =
+    height % 3 === 0 &&
+    artworkWidth % 10 === 0 &&
+    (width * OG_CONFIG.editorialRatio) % 1 === 0;
+
+  const makeRect = (
+    id: string,
+    role: ArtworkRectangle["role"],
+    colorKey: ArtworkRectangle["colorKey"],
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+  ): ArtworkRectangle => ({
+    id,
+    role,
+    colorKey,
+    x: round(x, 2),
+    y: round(y, 2),
+    width: round(w, 2),
+    height: round(h, 2),
+    area: round(w * h, 2),
+  });
+
+  const rectangles: ArtworkRectangle[] = [
+    makeRect("navy", "primary", "lightPrimary", editorialWidth, rowY[0]!, artworkWidth, rowHeights[0]!),
+    makeRect("neutral-dark", "neutral", "darkBackground", editorialWidth, rowY[1]!, midLeftW, rowHeights[1]!),
+    makeRect("neutral-light", "neutral", "darkText", editorialWidth + midLeftW, rowY[1]!, midRightW, rowHeights[1]!),
+    makeRect("light-blue", "primary", "darkPrimary", editorialWidth, rowY[2]!, botLeftW, rowHeights[2]!),
+    makeRect("gold", "secondary", "secondary", editorialWidth + botLeftW, rowY[2]!, botRightW, rowHeights[2]!),
+  ];
+
+  const navyArea = rectangles[0]!.area;
+  const neutralDarkArea = rectangles[1]!.area;
+  const neutralLightArea = rectangles[2]!.area;
+  const lightBlueArea = rectangles[3]!.area;
+  const goldArea = rectangles[4]!.area;
+  const primaryArea = round(navyArea + lightBlueArea, 2);
+  const secondaryArea = goldArea;
+  const chromaticArea = round(primaryArea + secondaryArea, 2);
+  const neutralArea = round(neutralDarkArea + neutralLightArea, 2);
+
+  const intendedRatios = {
+    contentToGraphic: "5:3",
+    graphicRows: "1:1:1",
+    middleNeutral: "1:1",
+    bottomChromatic: "3:2",
+    chromaticDistribution: "5:3:2",
+    primaryToSecondary: "4:1",
+    chromaticToNeutral: "2:1",
+  };
+
+  const titleBlockHeight = round(
+    titleLayout.lines.length * titleSize * OG_CONFIG.typography.titleLineHeight,
+    2,
+  );
+  const titleBottomY = height - paddingY;
+  const titleY = round(titleBottomY - titleBlockHeight, 2);
+  const logoH = OG_CONFIG.lockup.logoHeight;
+  const logoY = round(paddingY + Math.max(0, (headerHeight - logoH) / 2), 2);
+  const pkgY = round(paddingY + Math.max(0, (headerHeight - pkgMetric.height) / 2), 2);
+  const lineWidthsRounded = titleLayout.widths.map((w) => round(w, 2));
+  const maxLineWidth = Math.max(...lineWidthsRounded);
+  const divisor = gcd(width, height);
+
+  const colors: PublicationMetadata["colors"] = {
+    lightPrimary: { oklch: tokens.color.light.base.primary, hex: pBase, rgb: hexToRgbTuple(pBase) },
+    darkPrimary: { oklch: tokens.color.dark.base.primary, hex: pDark, rgb: hexToRgbTuple(pDark) },
+    secondary: { oklch: tokens.color.dark.base.secondary, hex: gold, rgb: hexToRgbTuple(gold) },
+    darkBackground: { oklch: tokens.color.dark.base.background, hex: bg, rgb: hexToRgbTuple(bg) },
+    darkText: { oklch: tokens.color.dark.base.text, hex: fg, rgb: hexToRgbTuple(fg) },
+  };
+
+  const constructionSpec: PublicationMetadata = {
+    schemaVersion: METADATA_SCHEMA_VERSION,
     package: pkg.name,
     packageVersion: pkg.version,
     generatorVersion: GENERATOR_VERSION,
     format,
     canvas: [width, height],
-    ratios: {
-      contentToGraphic: "5:3",
-      graphicRows: "1:1:1",
-      middleNeutral: "1:1",
-      bottomChromatic: "3:2",
-      chromaticDistribution: "5:3:2",
-      primaryToSecondary: "4:1",
-      chromaticToNeutral: "2:1",
+    aspectRatio: `${width / divisor}:${height / divisor}`,
+    coordinateSystem: {
+      origin: "top-left",
+      units: "px",
+      xAxis: "right",
+      yAxis: "down",
     },
-    ratioPrecision: height % 3 === 0 && artworkWidth % 10 === 0
-      ? "exact integer geometry" : "ideal geometry; rasterized row boundaries rounded",
+    regions: {
+      content: { x: 0, y: 0, width: editorialWidth, height, area: editorialWidth * height },
+      graphic: { x: editorialWidth, y: 0, width: artworkWidth, height, area: artworkWidth * height },
+    },
+    safeArea: {
+      x: OG_CONFIG.paddingX,
+      y: paddingY,
+      width: maxContentWidth,
+      height: height - 2 * paddingY,
+      area: maxContentWidth * (height - 2 * paddingY),
+      paddingX: OG_CONFIG.paddingX,
+      paddingY,
+      opticalClearance: OG_CONFIG.typography.opticalClearance,
+    },
+    artwork: {
+      exactIntegerGeometry,
+      rectangles,
+      areas: {
+        chromatic: chromaticArea,
+        neutral: neutralArea,
+        primary: primaryArea,
+        secondary: secondaryArea,
+        navy: navyArea,
+        lightBlue: lightBlueArea,
+        gold: goldArea,
+        neutralDark: neutralDarkArea,
+        neutralLight: neutralLightArea,
+      },
+      intendedRatios,
+      resolvedRatios: {
+        contentToGraphic: round(editorialWidth / artworkWidth, 4),
+        primaryShare: round(primaryArea / chromaticArea, 4),
+        secondaryShare: round(secondaryArea / chromaticArea, 4),
+        navyShare: round(navyArea / chromaticArea, 4),
+        lightBlueShare: round(lightBlueArea / chromaticArea, 4),
+        chromaticToNeutral: round(chromaticArea / neutralArea, 4),
+        neutralDarkToLight: round(neutralDarkArea / neutralLightArea, 4),
+      },
+    },
+    lockup: {
+      logo: {
+        x: OG_CONFIG.paddingX,
+        y: logoY,
+        width: OG_CONFIG.lockup.logoWidth,
+        height: round(logoH, 4),
+        nativeViewBox: [300, 167],
+        nativeAspectRatio: "300:167",
+        aspectDeltaPct: 0,
+      },
+      packageName: {
+        text: OG_CONFIG.lockup.packageName,
+        x: OG_CONFIG.paddingX + OG_CONFIG.lockup.logoWidth + OG_CONFIG.lockup.gap,
+        y: pkgY,
+        width: round(pkgMetric.width, 2),
+        height: round(pkgMetric.height, 2),
+        fontSize: OG_CONFIG.lockup.packageFontSize,
+        lineHeight: OG_CONFIG.lockup.packageLineHeight,
+        gapFromLogo: OG_CONFIG.lockup.gap,
+      },
+    },
+    text: {
+      subtitle:
+        section && subtitleMetric
+          ? {
+              text: section,
+              x: OG_CONFIG.paddingX,
+              y: round(titleY - OG_CONFIG.typography.subtitleToTitleGap - subtitleMetric.height, 2),
+              width: round(subtitleMetric.width, 2),
+              height: round(subtitleMetric.height, 2),
+              fontSize: OG_CONFIG.typography.subtitleFontSize,
+              lineHeight: OG_CONFIG.typography.subtitleLineHeight,
+              gapToTitle: OG_CONFIG.typography.subtitleToTitleGap,
+            }
+          : null,
+      title: {
+        lines: titleLayout.lines,
+        lineCount: titleLayout.lines.length,
+        lineWidths: lineWidthsRounded,
+        availableWidth: maxContentWidth,
+        maxLineWidth,
+        widthUtilizationPct: round((maxLineWidth / maxContentWidth) * 100, 2),
+        size: titleSize,
+        fontWeight: OG_CONFIG.typography.titleFontWeight,
+        lineHeight: OG_CONFIG.typography.titleLineHeight,
+        letterSpacing: OG_CONFIG.typography.titleLetterSpacing,
+        blockHeight: titleBlockHeight,
+        x: OG_CONFIG.paddingX,
+        y: titleY,
+        bottomAnchorY: titleBottomY,
+        secondLineCost: "4:3",
+      },
+    },
+    principles: {
+      contentToGraphic: "Fibonacci 5:3 rational approximation of phi",
+      spacing: "8 * [1, 2, 3, 5, 8, 13, 21, 34]",
+      chromaticDistribution: "Pareto 80:20 primary:secondary (5:3:2 navy:lightBlue:gold)",
+      secondLineCost: "Perfect fourth (4:3)",
+      monogram: "Native 300:167 AS viewBox",
+      geometry: exactIntegerGeometry
+        ? "Exact integer pixel boundaries"
+        : "Rational proportions; row heights rounded during rasterization",
+    },
+    // Legacy v2.0/v2.1 top-level fields retained for backward compatibility
+    ratios: intendedRatios,
+    ratioPrecision: exactIntegerGeometry
+      ? "exact integer geometry"
+      : "ideal geometry; rasterized row boundaries rounded",
     spacingScale: OG_CONFIG.spacingScale,
     typography: {
       display: "Instrument Sans 600",
@@ -597,17 +1005,18 @@ export async function renderCoverPng({
       subtitleSize: OG_CONFIG.typography.subtitleFontSize,
       titleSize,
       titleLineCount: titleLayout.lines.length,
-      titleLineWidths: titleLayout.widths,
+      titleLineWidths: lineWidthsRounded,
       titleCandidates: OG_CONFIG.typography.titleCandidates,
       secondLineCost: "4:3",
-      logoSize: [OG_CONFIG.lockup.logoWidth, OG_CONFIG.lockup.logoHeight],
+      logoSize: [OG_CONFIG.lockup.logoWidth, round(logoH, 4)],
     },
+    colors,
     colorsOklch: {
-      lightPrimary: tokens.color.light.base.primary,
-      darkPrimary: tokens.color.dark.base.primary,
-      secondary: tokens.color.dark.base.secondary,
-      darkBackground: tokens.color.dark.base.background,
-      darkText: tokens.color.dark.base.text,
+      lightPrimary: colors.lightPrimary.oklch,
+      darkPrimary: colors.darkPrimary.oklch,
+      secondary: colors.secondary.oklch,
+      darkBackground: colors.darkBackground.oklch,
+      darkText: colors.darkText.oklch,
     },
   };
 

@@ -33,3 +33,47 @@ cd docs && bun run build && node scripts/verify-dist.mjs
 # Verify npm tarball isolation
 npm pack --dry-run
 ```
+
+## Publication Assets & Embedded Construction Metadata
+
+Documentation Open Graph images (`1200 × 630`), the README banner (`1200 × 400`), and the GitHub social preview (`1280 × 640`) are generated deterministically from one shared pipeline (`docs/src/lib/og.ts`).
+
+### Independent Versioning
+
+Three version identifiers evolve independently:
+
+| Identifier | Current Value | Scope |
+| --- | --- | --- |
+| Package version | `4.0.2` | `@amansanoj/brand` npm distribution |
+| Generator version | `2.1.1` | Rendering implementation and chunk placement |
+| Metadata schema version | `1.0.0` | Structure of the embedded `Description` JSON specification |
+
+### Mathematical Foundations
+
+- **Content-to-graphic split:** Fibonacci `5:3` rational approximation of φ (`750:450` on `1200 × 630`, `800:480` on `1280 × 640`).
+- **Spacing scale:** Fibonacci multiples of `8px` (`8, 16, 24, 40, 64, 104, 168, 272`).
+- **Graphic subdivisions:** `1:1:1` equal-height rows, `1:1` middle neutral split, `3:2` bottom chromatic split (`5:3:2` navy:light-blue:gold, `4:1` / `80:20` Pareto primary:secondary, `2:1` chromatic:neutral).
+- **Typography fitting:** `8px` display tiers (`[96, 88, 80, 72, 64, 56, 48]`) with a Perfect Fourth (`4:3`) second-line cost.
+- **Monogram:** Native `300:167` `assets/logo.svg` viewBox preserved directly (`80 × 44.5333px` optical placement).
+
+Alternative canvas heights not divisible by `3` (such as `1200 × 400` and `1280 × 640`) report `exactIntegerGeometry: false` and include both intended and resolved ratios.
+
+### PNG Metadata Compatibility & Determinism
+
+Both `tEXt` chunks (`Software` and `Description`) are written immediately before the first `IDAT` chunk (`IHDR` → `tEXt` → `IDAT` → `IEND`) without re-encoding image data, preserving CRC-32 integrity and eliminating ExifTool post-`IDAT` warnings. No timestamps, random IDs, or machine-specific paths are embedded, so repeated builds with identical inputs, fonts, and dependencies produce identical SHA-256 hashes.
+
+Third-party social platforms and messaging apps may strip PNG metadata chunks when recompressing or transcoding uploaded images.
+
+### Inspecting Embedded Metadata
+
+```bash
+exiftool instructions.png
+
+exiftool -Description -b instructions.png | python3 -m json.tool
+
+exiftool -Description -b instructions.png | jq .
+
+pngcheck -v instructions.png
+
+shasum -a 256 instructions.png
+```
