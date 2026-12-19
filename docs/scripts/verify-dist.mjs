@@ -112,7 +112,7 @@ function verifyCoverPng(filePath, label, expectedWidth, expectedHeight, maxBytes
       `Unexpected PNG dimensions for ${label}: ${img.width}x${img.height} (expected ${expectedWidth}x${expectedHeight})`,
     );
   }
-  const editorialWidth = Math.round(expectedWidth * 0.64);
+  const editorialWidth = Math.round(expectedWidth * (5 / 8));
   const rowH = expectedHeight / 3;
   const artW = expectedWidth - editorialWidth;
   const checks = [
@@ -130,23 +130,70 @@ function verifyCoverPng(filePath, label, expectedWidth, expectedHeight, maxBytes
       );
     }
   }
-  let primaryPx = 0;
+  let navyPx = 0;
+  let lightBluePx = 0;
   let secondaryPx = 0;
+  let neutralDarkPx = 0;
+  let neutralLightPx = 0;
   for (let y = 0; y < img.height; y++) {
     for (let x = editorialWidth; x < img.width; x++) {
       const c = img.rgb(x, y);
-      if (colorClose(c, OG_COLORS.pBase, 4) || colorClose(c, OG_COLORS.pDark, 4)) {
-        primaryPx++;
-      } else if (colorClose(c, OG_COLORS.gold, 4)) {
-        secondaryPx++;
-      }
+      if (colorClose(c, OG_COLORS.pBase, 4)) navyPx++;
+      else if (colorClose(c, OG_COLORS.pDark, 4)) lightBluePx++;
+      else if (colorClose(c, OG_COLORS.gold, 4)) secondaryPx++;
+      else if (colorClose(c, OG_COLORS.bg, 4)) neutralDarkPx++;
+      else if (colorClose(c, OG_COLORS.fg, 4)) neutralLightPx++;
     }
   }
-  const primaryShare = primaryPx / (primaryPx + secondaryPx);
+  const chromaticTotal = navyPx + lightBluePx + secondaryPx;
+  const primaryShare = (navyPx + lightBluePx) / chromaticTotal;
+  const navyShare = navyPx / chromaticTotal;
+  const lightBlueShare = lightBluePx / chromaticTotal;
+  const neutralTotal = neutralDarkPx + neutralLightPx;
+  const chromaticToNeutral = chromaticTotal / neutralTotal;
   if (Math.abs(primaryShare - 0.8) > 0.005) {
     throw new Error(
       `Chromatic 80:20 ratio drift in ${label}: primary=${(primaryShare * 100).toFixed(2)}%`,
     );
+  }
+  if (Math.abs(navyShare - 0.5) > 0.008 || Math.abs(lightBlueShare - 0.3) > 0.008) {
+    throw new Error(
+      `Chromatic 5:3:2 ratio drift in ${label}: navy=${(navyShare * 100).toFixed(2)}%, lightBlue=${(lightBlueShare * 100).toFixed(2)}%`,
+    );
+  }
+  if (Math.abs(chromaticToNeutral - 2) > 0.05) {
+    throw new Error(
+      `Chromatic:neutral 2:1 ratio drift in ${label}: got ${chromaticToNeutral.toFixed(3)}`,
+    );
+  }
+  // Verify deterministic non-visible PNG tEXt construction metadata by reading chunk headers
+  const textMeta = {};
+  let chunkOffset = 8;
+  while (chunkOffset < buf.length) {
+    const len = buf.readUInt32BE(chunkOffset);
+    const type = buf.subarray(chunkOffset + 4, chunkOffset + 8).toString("ascii");
+    if (type === "tEXt") {
+      const payload = buf.subarray(chunkOffset + 8, chunkOffset + 8 + len);
+      const nul = payload.indexOf(0);
+      if (nul !== -1) {
+        textMeta[payload.subarray(0, nul).toString("latin1")] = payload.subarray(nul + 1).toString("latin1");
+      }
+    }
+    if (type === "IEND") break;
+    chunkOffset += 12 + len;
+  }
+  if (!textMeta.Software?.startsWith("@amansanoj/brand og-generator/")) {
+    throw new Error(`Missing deterministic tEXt Software chunk in ${label}`);
+  }
+  if (!textMeta.Description) {
+    throw new Error(`Missing deterministic tEXt Description chunk in ${label}`);
+  }
+  const parsedSpec = JSON.parse(textMeta.Description);
+  if (parsedSpec.ratios?.contentToGraphic !== "5:3" || parsedSpec.ratios?.chromaticDistribution !== "5:3:2") {
+    throw new Error(`Unexpected tEXt construction spec in ${label}`);
+  }
+  if (parsedSpec.colorsOklch?.lightPrimary !== canonicalTokens.color.light.base.primary) {
+    throw new Error(`Canonical OKLCH mismatch in tEXt metadata for ${label}`);
   }
   for (let x = 0; x < editorialWidth; x++) {
     if (!colorClose(img.rgb(x, 4), OG_COLORS.bg) || !colorClose(img.rgb(x, expectedHeight - 5), OG_COLORS.bg)) {
