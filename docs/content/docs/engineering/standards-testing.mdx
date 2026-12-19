@@ -39,15 +39,9 @@ npm pack --dry-run
 
 Documentation Open Graph images (`1200 × 630`), the README banner (`1200 × 400`), and the GitHub social preview (`1280 × 640`) are generated deterministically from one shared pipeline (`docs/src/lib/og.ts`).
 
-### Independent Versioning
+### Canonical Versioning
 
-Three version identifiers evolve independently:
-
-| Identifier | Current Value | Scope |
-| --- | --- | --- |
-| Package version | `4.0.2` | `@amansanoj/brand` npm distribution |
-| Generator version | `2.1.1` | Rendering implementation and chunk placement |
-| Metadata schema version | `1.0.0` | Structure of the embedded `Description` JSON specification |
+`package.json` (and npm) is the sole canonical source of semantic versioning for `@amansanoj/brand`. Implementation history for the generator and metadata structure is tracked in Git; embedded PNG metadata contains mathematical construction data only, with no version identifiers or timestamps.
 
 ### Mathematical Foundations
 
@@ -98,3 +92,4 @@ Minimal operating guide for maintaining this repository from a clean clone:
   - **Fonts:** Web typography loads from Google Fonts CDN via `globals.css`; `@fontsource/instrument-sans` and `@fontsource/geist-sans` remain `devDependencies` for deterministic offline OG PNG generation.
   - **GitHub Actions runtimes:** Periodically bump `actions/checkout`, `actions/setup-node`, `oven-sh/setup-bun`, `actions/upload-pages-artifact`, `actions/deploy-pages`, and pinned Node/Bun versions as GitHub retires runner runtimes.
   - **GitHub repository social preview:** Upload `.github/assets/github-social-preview.png` manually in GitHub repository **Settings → General → Social preview** whenever the publication artwork changes.
+  - **Known upstream advisory (`css-what@7.0.0`):** `bun audit` in `docs/` reports 3 moderate build-time advisories via `astro` → `svgo@4.1.0` → `css-select@6.0.0` → `css-what@7.0.0` (patched in `>=8.1.0`). No compatible in-range fix exists because both `svgo` and `css-select` require `^7.0.0`; `svgo` only processes local static SVGs during build time and never handles untrusted input. Re-check when upgrading Astro/SVGO.

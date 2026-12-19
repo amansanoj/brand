@@ -9,9 +9,6 @@ import pkg from "../../../package.json";
 
 const require = createRequire(import.meta.url);
 
-export const GENERATOR_VERSION = "2.1.1";
-export const METADATA_SCHEMA_VERSION = "1.0.0";
-
 /**
  * Finds a canonical repository asset by walking upward from import.meta.url.
  * Works regardless of process.cwd() and after Vite/Astro moves chunks into dist/.
@@ -33,7 +30,7 @@ function findRepoAsset(relativePath: string): string {
 const LOGO_PATH = findRepoAsset("assets/logo.svg");
 
 /**
- * Mathematical foundation for @amansanoj/brand publication covers (v2.1.0):
+ * Mathematical foundation for @amansanoj/brand publication covers:
  * - Content : Graphic width ratio = 5:3 (Fibonacci)
  *   - 1200×630 → 750px : 450px (exact integer pixels)
  *   - 1280×640 → 800px : 480px (exact integer pixels)
@@ -51,7 +48,6 @@ const LOGO_PATH = findRepoAsset("assets/logo.svg");
  *   using 8px grid-aligned display tiers and a 4:3 line-cost for title fitting.
  */
 export const OG_CONFIG = {
-  generatorVersion: GENERATOR_VERSION,
   width: 1200,
   height: 630,
   // Exact Fibonacci 5:3 content-to-graphic ratio (5 / (5 + 3) = 0.625)
@@ -192,10 +188,7 @@ export interface ColorEntry {
 }
 
 export interface PublicationMetadata {
-  schemaVersion: string;
   package: string;
-  packageVersion: string;
-  generatorVersion: string;
   format: PublicationFormat;
   canvas: readonly [number, number];
   aspectRatio: string;
@@ -878,10 +871,7 @@ export async function renderCoverPng({
   };
 
   const constructionSpec: PublicationMetadata = {
-    schemaVersion: METADATA_SCHEMA_VERSION,
     package: pkg.name,
-    packageVersion: pkg.version,
-    generatorVersion: GENERATOR_VERSION,
     format,
     canvas: [width, height],
     aspectRatio: `${width / divisor}:${height / divisor}`,
@@ -1022,7 +1012,7 @@ export async function renderCoverPng({
   };
 
   return embedConstructionMetadata(rawPng, {
-    Software: `${pkg.name} og-generator/${GENERATOR_VERSION}`,
+    Software: pkg.name,
     Description: JSON.stringify(constructionSpec),
   });
 }

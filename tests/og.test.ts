@@ -1,8 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import {
   CONTENT_WIDTH,
-  GENERATOR_VERSION,
-  METADATA_SCHEMA_VERSION,
   OG_CONFIG,
   renderCoverPng,
   renderGithubSocialPreviewPng,
@@ -71,7 +69,7 @@ describe("OG precision typography", () => {
       const first = await render();
       const second = await render();
       expect(first.equals(second)).toBe(true);
-      expect(first.includes(Buffer.from(`@amansanoj/brand og-generator/${GENERATOR_VERSION}`))).toBe(true);
+      expect(first.includes(Buffer.from("Software\0@amansanoj/brand"))).toBe(true);
     }
   });
 
@@ -96,7 +94,9 @@ describe("OG precision typography", () => {
     );
     expect(descriptionChunk).toBeDefined();
     const spec = JSON.parse(descriptionChunk!.data.subarray(12).toString("utf8"));
-    expect(spec.schemaVersion).toBe(METADATA_SCHEMA_VERSION);
-    expect(spec.generatorVersion).toBe(GENERATOR_VERSION);
+    expect(spec.package).toBe("@amansanoj/brand");
+    expect("schemaVersion" in spec).toBe(false);
+    expect("generatorVersion" in spec).toBe(false);
+    expect("packageVersion" in spec).toBe(false);
   });
 });

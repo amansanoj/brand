@@ -225,15 +225,12 @@ function verifyCoverPng(filePath, label, expectedWidth, expectedHeight, maxBytes
       `Expected exactly 1 Software and 1 Description tEXt chunk in ${label}, got ${softwareEntries.length} and ${descEntries.length}`,
     );
   }
-  if (!softwareEntries[0][1].startsWith("@amansanoj/brand og-generator/2.1.1")) {
+  if (softwareEntries[0][1] !== "@amansanoj/brand") {
     throw new Error(`Unexpected tEXt Software value in ${label}: ${softwareEntries[0][1]}`);
   }
   const parsedSpec = JSON.parse(descEntries[0][1]);
-  if (parsedSpec.schemaVersion !== "1.0.0") {
-    throw new Error(`Unexpected metadata schemaVersion in ${label}: ${parsedSpec.schemaVersion}`);
-  }
-  if (parsedSpec.generatorVersion !== "2.1.1" || parsedSpec.packageVersion !== "4.0.2") {
-    throw new Error(`Unexpected version identifiers in ${label}`);
+  if ("schemaVersion" in parsedSpec || "generatorVersion" in parsedSpec || "packageVersion" in parsedSpec) {
+    throw new Error(`Unexpected version fields in tEXt metadata for ${label}`);
   }
   if (parsedSpec.canvas?.[0] !== expectedWidth || parsedSpec.canvas?.[1] !== expectedHeight) {
     throw new Error(`Metadata canvas mismatch in ${label}`);
