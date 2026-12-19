@@ -166,6 +166,15 @@ function verifyCoverPng(filePath, label, expectedWidth, expectedHeight, maxBytes
       `Chromatic:neutral 2:1 ratio drift in ${label}: got ${chromaticToNeutral.toFixed(3)}`,
     );
   }
+  // The canonical OG canvas has integral boundaries: its area ratios must be exact.
+  // Shorter banners and the GitHub card retain the existing rasterization tolerance.
+  if (expectedHeight % 3 === 0 && artW % 10 === 0) {
+    const rowArea = artW * rowH;
+    if (navyPx !== rowArea || lightBluePx !== rowArea * 0.6 || secondaryPx !== rowArea * 0.4 ||
+        neutralDarkPx !== rowArea / 2 || neutralLightPx !== rowArea / 2) {
+      throw new Error(`Non-exact canonical graphic geometry in ${label}`);
+    }
+  }
   // Verify deterministic non-visible PNG tEXt construction metadata by reading chunk headers
   const textMeta = {};
   let chunkOffset = 8;
@@ -195,14 +204,22 @@ function verifyCoverPng(filePath, label, expectedWidth, expectedHeight, maxBytes
   if (parsedSpec.colorsOklch?.lightPrimary !== canonicalTokens.color.light.base.primary) {
     throw new Error(`Canonical OKLCH mismatch in tEXt metadata for ${label}`);
   }
-  for (let x = 0; x < editorialWidth; x++) {
-    if (!colorClose(img.rgb(x, 4), OG_COLORS.bg) || !colorClose(img.rgb(x, expectedHeight - 5), OG_COLORS.bg)) {
-      throw new Error(`Vertical margin overflow in ${label} at x=${x}`);
-    }
+  const layout = parsedSpec.typography;
+  if (![1, 2].includes(layout?.titleLineCount) ||
+      layout.titleLineWidths?.length !== layout.titleLineCount ||
+      layout.titleLineWidths.some(w => !Number.isFinite(w) || w <= 0 || w > editorialWidth - 128 - 4)) {
+    throw new Error(`Invalid measured title layout in ${label}`);
   }
+  // The 64px frame (48px vertical in the short banner) allows up to one 8px
+  // grid unit of optical glyph overhang. Verify the complete perimeter, not just a scanline.
+  const minX = 56;
+  const minY = (expectedHeight === 400 ? 48 : 64) - 8;
   for (let y = 0; y < expectedHeight; y++) {
-    if (!colorClose(img.rgb(4, y), OG_COLORS.bg) || !colorClose(img.rgb(editorialWidth - 5, y), OG_COLORS.bg)) {
-      throw new Error(`Horizontal margin overflow in ${label} at y=${y}`);
+    for (let x = 0; x < editorialWidth; x++) {
+      if (x >= minX && x < editorialWidth - minX && y >= minY && y < expectedHeight - minY) continue;
+      if (!colorClose(img.rgb(x, y), OG_COLORS.bg)) {
+        throw new Error(`Editorial safe-margin overflow in ${label} at (${x}, ${y})`);
+      }
     }
   }
 }
