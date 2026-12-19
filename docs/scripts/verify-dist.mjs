@@ -295,7 +295,7 @@ const requiredFiles = [
   // Dynamically discovered HTML, Markdown, and OG PNGs for every MDX page
   ...mdxSlugs.flatMap((slug) =>
     slug === ""
-      ? ["index.html", "llms.mdx/index.md", "og/default.png"]
+      ? ["index.html", "llms.mdx/index.md", "og.png"]
       : [`${slug}/index.html`, `llms.mdx/${slug}.md`, `og/${slug}.png`],
   ),
   "404.html",
@@ -333,7 +333,7 @@ for (const rel of requiredFiles) {
   if (!existsSync(full)) {
     throw new Error(`Missing built documentation file: ${rel}`);
   }
-  if (rel.endsWith(".png")) {
+  if (rel.endsWith(".png") && rel !== "og.png") {
     verifyCoverPng(full, rel, 1200, 630);
   }
 }

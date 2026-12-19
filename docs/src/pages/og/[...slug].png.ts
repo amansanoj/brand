@@ -1,6 +1,5 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { DOC_SECTIONS, source } from "@/lib/source";
-import { HOME_METADATA } from "@/lib/seo";
 import { renderOgPng } from "@/lib/og";
 
 export const prerender = true;
@@ -30,23 +29,18 @@ function sectionLabelFor(slugs: string[]): string {
 }
 
 export const getStaticPaths = (() => {
-  return source.getPages().map((page) => {
-    const isHome = page.slugs.length === 0;
-    return {
+  return source
+    .getPages()
+    .filter((page) => page.slugs.length > 0)
+    .map((page) => ({
       params: {
-        slug: isHome ? "default" : page.slugs.join("/"),
+        slug: page.slugs.join("/"),
       },
-      props: isHome
-        ? {
-            title: HOME_METADATA.ogImageTitle,
-            section: HOME_METADATA.ogImageSubtitle,
-          }
-        : {
-            title: page.data.title,
-            section: sectionLabelFor(page.slugs),
-          },
-    };
-  });
+      props: {
+        title: page.data.title,
+        section: sectionLabelFor(page.slugs),
+      },
+    }));
 }) satisfies GetStaticPaths;
 
 export const GET: APIRoute<OgProps> = async ({ props }) => {
