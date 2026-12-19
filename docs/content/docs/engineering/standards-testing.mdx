@@ -83,7 +83,8 @@ shasum -a 256 instructions.png
 
 Minimal operating guide for maintaining this repository from a clean clone:
 
-- **Install dependencies:** `bun install --frozen-lockfile` at the root and `cd docs && bun install --frozen-lockfile` for documentation. Use `npm ci` at the root only when testing the npm publish workflow.
+- **Required tools:** Node.js `24.x` (CI), Bun `1.4.5` (pinned in both workflows), and `exiftool` / `pngcheck` (optional, for manual PNG metadata inspection).
+- **Install dependencies:** `bun install --frozen-lockfile` at the root and `cd docs && bun install --frozen-lockfile` for documentation. Both root lockfiles are retained: `bun.lock` serves local development, tests, and `deploy-docs.yml`; `package-lock.json` serves `npm ci` in `npm-publish.yml`.
 - **Typecheck & test:** `bun x tsc --noEmit` and `bun test` (after building docs so `docs/dist` exists for `tests/docs.test.ts`).
 - **Build & verify docs:** `cd docs && bun run build && node scripts/verify-dist.mjs`. This syncs canonical assets from the repo root, generates all 34 OG PNGs deterministically, builds static HTML, and verifies routes, links, SEO metadata, and sitemap output.
 - **Regenerate repository publication assets:** `.github/assets/banner.png` (`1200 × 400`) and `.github/assets/github-social-preview.png` (`1280 × 640`) are rendered via `renderRepoBannerPng()` and `renderGithubSocialPreviewPng()` in `docs/src/lib/og.ts`.
@@ -91,3 +92,9 @@ Minimal operating guide for maintaining this repository from a clean clone:
 - **Publish a future release:** Do not bump `package.json` version for docs-only changes. When distributed package files change, bump the semantic version in `package.json` (and sync `package-lock.json`), commit, and push to `main`. The `npm-publish.yml` workflow publishes with provenance if the version is not yet on npm.
 - **Recover from a failed deployment:** Re-run the `Deploy Documentation` workflow via `workflow_dispatch` on `main`, or revert the offending commit and push. Docs are purely static with no server state or database.
 - **Update dependencies safely:** Update one group at a time inside `docs/` (`bun update`), run `bun x tsc --noEmit`, `cd docs && bun run build && node scripts/verify-dist.mjs`, and `bun test`, then confirm OG PNG determinism.
+- **External infrastructure & recurring obligations:**
+  - **Custom domain & DNS:** `brand.amansanoj.com` (`docs/public/CNAME`) routed to GitHub Pages.
+  - **npm publishing credential:** `NPM_TOKEN` repository secret in GitHub (or migrate to npm Trusted Publishing / OIDC to remove long-lived token rotation).
+  - **Fonts:** Web typography loads from Google Fonts CDN via `globals.css`; `@fontsource/instrument-sans` and `@fontsource/geist-sans` remain `devDependencies` for deterministic offline OG PNG generation.
+  - **GitHub Actions runtimes:** Periodically bump `actions/checkout`, `actions/setup-node`, `oven-sh/setup-bun`, `actions/upload-pages-artifact`, `actions/deploy-pages`, and pinned Node/Bun versions as GitHub retires runner runtimes.
+  - **GitHub repository social preview:** Upload `.github/assets/github-social-preview.png` manually in GitHub repository **Settings → General → Social preview** whenever the publication artwork changes.
