@@ -78,12 +78,12 @@ shasum -a 256 instructions.png
 Minimal operating guide for maintaining this repository from a clean clone:
 
 - **Required tools:** Node.js `24.x` (CI), Bun `1.4.5` (pinned in both workflows), and `exiftool` / `pngcheck` (optional, for manual PNG metadata inspection).
-- **Install dependencies:** `bun install --frozen-lockfile` at the root and `cd docs && bun install --frozen-lockfile` for documentation. Both root lockfiles are retained: `bun.lock` serves local development, tests, and `deploy-docs.yml`; `package-lock.json` serves `npm ci` in `npm-publish.yml`.
+- **Install dependencies:** `bun install --frozen-lockfile` at the root (`bun.lock`) and `cd docs && bun install --frozen-lockfile` for documentation (`docs/bun.lock`). Both workflows use Bun for installs; Node.js and npm are retained in `npm-publish.yml` for OIDC Trusted Publishing.
 - **Typecheck & test:** `bun x tsc --noEmit` and `bun test` (after building docs so `docs/dist` exists for `tests/docs.test.ts`).
 - **Build & verify docs:** `cd docs && bun run build && node scripts/verify-dist.mjs`. This syncs canonical assets from the repo root, generates all 34 OG PNGs deterministically, builds static HTML, and verifies routes, links, SEO metadata, and sitemap output.
 - **Regenerate repository publication assets:** `.github/assets/banner.png` (`1200 × 400`) and `.github/assets/github-social-preview.png` (`1280 × 640`) are rendered via `renderRepoBannerPng()` and `renderGithubSocialPreviewPng()` in `docs/src/lib/og.ts`.
 - **Inspect package tarball:** `npm pack --dry-run --json` from the repo root (expected: 7 files, `index.ts`, `globals.css`, `tailwind.config.ts`, `tokens.json`, `assets/logo.svg`, `README.md`, `package.json`).
-- **Publish a future release:** Do not bump `package.json` version for docs-only changes. When distributed package files change, bump the semantic version in `package.json` (and sync `package-lock.json`), commit, and push to `main`. The `npm-publish.yml` workflow publishes with provenance if the version is not yet on npm.
+- **Publish a future release:** Do not bump `package.json` version for docs-only changes. When distributed package files change, bump the semantic version in `package.json`, commit, and push to `main`. The `npm-publish.yml` workflow publishes with provenance if the version is not yet on npm.
 - **Recover from a failed deployment:** Re-run the `Deploy Documentation` workflow via `workflow_dispatch` on `main`, or revert the offending commit and push. Docs are purely static with no server state or database.
 - **Update dependencies safely:** Update one group at a time inside `docs/` (`bun update`), run `bun x tsc --noEmit`, `cd docs && bun run build && node scripts/verify-dist.mjs`, and `bun test`, then confirm OG PNG determinism.
 - **External infrastructure & recurring obligations:**
