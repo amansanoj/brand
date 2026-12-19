@@ -9,7 +9,7 @@ export function baseOptions(): BaseLayoutProps {
       title: (
         <span className="inline-flex items-center gap-2 font-display font-semibold tracking-tight text-fd-foreground">
           <BrandLogo className="h-3.5 w-auto text-fd-primary" />
-          <span className="truncate">@amansanoj/brand</span>
+          <span className="truncate">Brand</span>
         </span>
       ),
       url: "/",

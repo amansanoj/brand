@@ -436,9 +436,12 @@ for (const slug of mdxSlugs) {
     throw new Error(`Canonical mismatch in ${htmlRel}: got "${canonical}", expected "${expectedCanonical}"`);
   }
   if (ogUrl !== canonical) throw new Error(`og:url != canonical in ${htmlRel}`);
-  if (ogSite !== "@amansanoj/brand") throw new Error(`Unexpected og:site_name "${ogSite}" in ${htmlRel}`);
+  if (ogSite !== "Aman Sanoj Brand") throw new Error(`Unexpected og:site_name "${ogSite}" in ${htmlRel}`);
   if (!ogType || !ogTitle || !ogDesc || !ogImage || !ogImageAlt) {
     throw new Error(`Incomplete Open Graph metadata in ${htmlRel}`);
+  }
+  if (ogDesc !== desc || twDesc !== desc) {
+    throw new Error(`Description mismatch (meta/og/twitter) in ${htmlRel}`);
   }
   const expectedOgImage =
     slug === ""
@@ -469,6 +472,9 @@ for (const slug of mdxSlugs) {
   if (ld["@context"] !== "https://schema.org" || !Array.isArray(ld["@graph"]) || ld["@graph"].length < 2) {
     throw new Error(`Invalid JSON-LD @graph in ${htmlRel}`);
   }
+  if (ld["@graph"][0]?.name !== "Aman Sanoj Brand" || ld["@graph"][0]?.alternateName !== "@amansanoj/brand") {
+    throw new Error(`Unexpected JSON-LD WebSite name/alternateName in ${htmlRel}`);
+  }
 
   if (slug === "") {
     if (title !== "Overview | Aman Sanoj Brand") {
@@ -483,7 +489,7 @@ for (const slug of mdxSlugs) {
     if (ogImageAlt !== "Design system, @amansanoj/brand" || twImageAlt !== ogImageAlt) {
       throw new Error("Homepage image alt must describe the Design system artwork");
     }
-    if (ogSite !== "@amansanoj/brand") {
+    if (ogSite !== "Aman Sanoj Brand") {
       throw new Error(`Unexpected homepage og:site_name: ${ogSite}`);
     }
     if (desc !== "Design tokens, visual identity, interface patterns and engineering standards for Aman Sanoj&#39;s digital products." &&
