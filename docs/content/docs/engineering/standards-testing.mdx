@@ -88,7 +88,7 @@ Minimal operating guide for maintaining this repository from a clean clone:
 - **Update dependencies safely:** Update one group at a time inside `docs/` (`bun update`), run `bun x tsc --noEmit`, `cd docs && bun run build && node scripts/verify-dist.mjs`, and `bun test`, then confirm OG PNG determinism.
 - **External infrastructure & recurring obligations:**
   - **Custom domain & DNS:** `brand.amansanoj.com` (`docs/public/CNAME`) routed to GitHub Pages.
-  - **npm publishing credential:** `NPM_TOKEN` repository secret in GitHub (or migrate to npm Trusted Publishing / OIDC to remove long-lived token rotation).
+  - **npm publishing authentication:** Uses npm Trusted Publishing (GitHub Actions OIDC with `id-token: write` and automatic provenance). No long-lived `NPM_TOKEN` secret or token rotation is required.
   - **Fonts:** Web typography loads from Google Fonts CDN via `globals.css`; `@fontsource/instrument-sans` and `@fontsource/geist-sans` remain `devDependencies` for deterministic offline OG PNG generation.
   - **GitHub Actions runtimes:** Periodically bump `actions/checkout`, `actions/setup-node`, `oven-sh/setup-bun`, `actions/upload-pages-artifact`, `actions/deploy-pages`, and pinned Node/Bun versions as GitHub retires runner runtimes.
   - **GitHub repository social preview:** Upload `.github/assets/github-social-preview.png` manually in GitHub repository **Settings → General → Social preview** whenever the publication artwork changes.

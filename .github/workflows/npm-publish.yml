@@ -24,19 +24,17 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       
-      # Setup .npmrc file to publish to npm
       - uses: actions/setup-node@v4
         with:
           node-version: '24.x'
-          registry-url: 'https://registry.npmjs.org'
-          
+
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
 
       - run: npm ci
       - run: bun test tests/tokens.test.ts tests/contrast.test.ts
-      
+
       - name: Publish if version not yet on npm
         run: |
           PKG_NAME=$(node -p "require('./package.json').name")
@@ -46,5 +44,3 @@ jobs:
           else
             npm publish --provenance --access public
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

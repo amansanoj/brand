@@ -1,6 +1,4 @@
-![@amansanoj/brand design system](https://raw.githubusercontent.com/amansanoj/brand/main/.github/assets/banner.png)
-
-# @amansanoj/brand
+# ![@amansanoj/brand — Design system](https://raw.githubusercontent.com/amansanoj/brand/main/.github/assets/banner.png)
 
 Design tokens, typography definitions, Tailwind preset, and official monogram assets for Aman Sanoj's digital products. Framework-independent with zero runtime dependencies.
 
