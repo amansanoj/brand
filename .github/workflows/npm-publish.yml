@@ -6,7 +6,6 @@ on:
       - main
     paths-ignore:
       - 'docs/**'
-      - '.github/assets/**'
       - '.github/workflows/deploy-docs.yml'
       - 'README.md'
       - 'AGENTS.md'

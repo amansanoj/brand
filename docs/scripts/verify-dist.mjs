@@ -338,16 +338,20 @@ for (const rel of requiredFiles) {
   }
 }
 
-// Verify repository publication assets (README banner + GitHub social preview)
-const repoAssets = [
-  { path: join(rootDir, ".github/assets/banner.png"), label: ".github/assets/banner.png", width: 1200, height: 400 },
-  { path: join(rootDir, ".github/assets/github-social-preview.png"), label: ".github/assets/github-social-preview.png", width: 1280, height: 640, maxBytes: 1_000_000 },
-];
-for (const asset of repoAssets) {
-  if (!existsSync(asset.path)) {
-    throw new Error(`Missing repository publication asset: ${asset.label}`);
-  }
-  verifyCoverPng(asset.path, asset.label, asset.width, asset.height, asset.maxBytes);
+// Verify repository OG image (served at /og.png)
+const repoOgPath = join(distDir, "og.png");
+if (!existsSync(repoOgPath)) {
+  throw new Error("Missing repository OG image: og.png");
+}
+const repoOgBuf = readFileSync(repoOgPath);
+const pngSig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+if (!repoOgBuf.subarray(0, 8).equals(pngSig)) {
+  throw new Error("Invalid PNG signature in og.png");
+}
+const repoOgWidth = repoOgBuf.readUInt32BE(16);
+const repoOgHeight = repoOgBuf.readUInt32BE(20);
+if (repoOgWidth !== 1200 || repoOgHeight !== 630 || repoOgBuf.length > 1_000_000) {
+  throw new Error(`Unexpected og.png dimensions/size: ${repoOgWidth}x${repoOgHeight} (${repoOgBuf.length} bytes)`);
 }
 
 const searchRaw = readFileSync(join(distDir, "api/search.json"), "utf8");
