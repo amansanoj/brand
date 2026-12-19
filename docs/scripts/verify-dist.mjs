@@ -449,7 +449,7 @@ for (const slug of mdxSlugs) {
   }
   const expectedOgImage =
     slug === ""
-      ? "https://brand.amansanoj.com/og/default.png"
+      ? "https://brand.amansanoj.com/og.png"
       : `https://brand.amansanoj.com/og/${slug}.png`;
   if (ogImage !== expectedOgImage) {
     throw new Error(`og:image mismatch in ${htmlRel}: got "${ogImage}", expected "${expectedOgImage}"`);

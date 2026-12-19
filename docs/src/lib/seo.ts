@@ -14,7 +14,7 @@ export const HOME_METADATA = {
   ogImageTitle: "Design system",
   ogImageSubtitle: undefined as string | undefined,
 } as const;
-export const DEFAULT_OG_IMAGE_PATH = `${SITE_BASE}/og/default.png`;
+export const DEFAULT_OG_IMAGE_PATH = `${SITE_BASE}/og.png`;
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 export const LLMS_INDEX_URL = `${SITE_ORIGIN}${SITE_BASE}/llms.txt`;
