@@ -8,7 +8,7 @@ import {
 
 const PRODUCTS = [
   { slug: "brand", name: "Brand", lines: "1 line", note: "Short single word" },
-  { slug: "og-studio", name: "OG Studio", lines: "2 lines", note: "Multiword product name" },
+  { slug: "asset-studio", name: "Asset Studio", lines: "2 lines", note: "Multiword product name" },
   { slug: "portfolio", name: "Portfolio", lines: "1 line", note: "Longer single word (790 / 816px)" },
   { slug: "design-notes", name: "Design Notes", lines: "2 lines", note: "Balanced multiline name" },
 ] as const;

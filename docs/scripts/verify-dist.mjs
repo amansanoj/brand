@@ -327,7 +327,7 @@ const requiredFiles = [
   "api/search.json",
   "apple-touch-icon.png",
   "manifest.webmanifest",
-  ...["brand", "og-studio", "portfolio", "design-notes"].flatMap((slug) =>
+  ...["brand", "asset-studio", "portfolio", "design-notes"].flatMap((slug) =>
     ["dark", "light"].flatMap((theme) => [
       `icons/${slug}-${theme}.svg`,
       `icons/${slug}-${theme}-1024.png`,
@@ -571,6 +571,22 @@ if (!notFound.includes("Page not found") || !notFound.includes("Back to overview
 }
 if (existsSync(join(distDir, "llms.mdx"))) {
   throw new Error("Retired /llms.mdx/ directory must not exist in docs/dist");
+}
+
+// Guard against retired OG Studio / og.amansanoj.com / repo-og-generator references
+const retiredPattern = /og\.amansanoj\.com|\bog[-_ ]studio\b|repo[-_ ]og/i;
+if (existsSync(join(distDir, "icons"))) {
+  for (const file of readdirSync(join(distDir, "icons"))) {
+    if (retiredPattern.test(file)) {
+      throw new Error(`Retired icon filename found in docs/dist/icons: ${file}`);
+    }
+  }
+}
+for (const rel of ["llms.txt", "llms-full.txt", "api/search.json", "404.html", "index.html", "identity/application-icons/index.html", "identity/application-icons.md", "guidelines/documentation-design/index.html", "guidelines/documentation-design.md"]) {
+  const full = join(distDir, rel);
+  if (existsSync(full) && retiredPattern.test(readFileSync(full, "utf8"))) {
+    throw new Error(`Retired identifier leaked into docs/dist/${rel}`);
+  }
 }
 
 if (/\/404(?:\.html|\/)?<\/loc>/.test(sitemapXml) ||

@@ -30,7 +30,7 @@ function findRepoAsset(relativePath: string): string {
 const LOGO_PATH = findRepoAsset("assets/logo.svg");
 
 /**
- * Mathematical foundation matching amansanoj/og-studio (Repo OG Generator):
+ * Mathematical foundation matching amansanoj/asset-studio (Asset Studio):
  * - Content : Graphic width ratio = 5:3 (Fibonacci)
  *   - 1200×630 → 750px : 450px (exact integer pixels)
  *   - 1280×640 → 800px : 480px (exact integer pixels)
@@ -655,7 +655,7 @@ export interface TitleLayout {
 
 /**
  * Compare every feasible one- and two-line word-boundary arrangement using
- * OG Studio's exact 4:3 second-line cost and optical balance penalty.
+ * Asset Studio's exact 4:3 second-line cost and optical balance penalty.
  */
 export async function selectTitleLayout(
   title: string,

@@ -50,7 +50,7 @@ describe("OG precision typography", () => {
     await expect(selectTitleLayout("  ", CONTENT_WIDTH, maxHeight)).rejects.toThrow("Invalid OG title");
   });
 
-  test("renders OG Studio parity layout with monogram only, description, and brand URL", async () => {
+  test("renders Asset Studio parity layout with monogram only, description, and brand URL", async () => {
     const png = await renderOgPng({
       title: "Colors",
       description: "Semantic roles, 80/20 blue-to-gold hierarchy, light/dark behavior, formats, and the interactive palette.",

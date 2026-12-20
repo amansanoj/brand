@@ -126,7 +126,7 @@ describe("Canonical application icon system (Editorial Signature Grid 1:2:2)", (
 
     // Verify expected canonical line breaks for the reference family
     expect(layouts[0]!.spec.text.lines).toEqual(["Brand"]);
-    expect(layouts[1]!.spec.text.lines).toEqual(["OG", "Studio"]);
+    expect(layouts[1]!.spec.text.lines).toEqual(["Asset", "Studio"]);
     expect(layouts[2]!.spec.text.lines).toEqual(["Portfolio"]);
     expect(layouts[3]!.spec.text.lines).toEqual(["Design", "Notes"]);
   });
@@ -153,8 +153,8 @@ describe("Canonical application icon system (Editorial Signature Grid 1:2:2)", (
   });
 
   test("SVG and PNG outputs are byte-for-byte deterministic with exact dimensions", async () => {
-    const s1 = await renderAppIconSvg({ title: "OG Studio", theme: "light" });
-    const s2 = await renderAppIconSvg({ title: "OG Studio", theme: "light" });
+    const s1 = await renderAppIconSvg({ title: "Asset Studio", theme: "light" });
+    const s2 = await renderAppIconSvg({ title: "Asset Studio", theme: "light" });
     expect(s1).toBe(s2);
 
     const p1 = await renderAppIconPng({ title: "Brand", theme: "dark", size: 180 });

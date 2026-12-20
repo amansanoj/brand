@@ -92,7 +92,7 @@ export interface AppIconReference {
 
 export const REFERENCE_APP_ICONS: readonly AppIconReference[] = [
   { slug: "brand", name: "Brand", note: "Short single word" },
-  { slug: "og-studio", name: "OG Studio", note: "Multiword product name" },
+  { slug: "asset-studio", name: "Asset Studio", note: "Multiword product name" },
   { slug: "portfolio", name: "Portfolio", note: "Longer single word" },
   { slug: "design-notes", name: "Design Notes", note: "Balanced multiline composition" },
 ] as const;
