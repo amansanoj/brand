@@ -31,9 +31,9 @@ const LOGO_PATH = findRepoAsset("assets/logo.svg");
  * Distinct spatial concepts on the 1024 × 1024 master canvas:
  * 1. Shared layout inset (padding): 104px (13 × 8 Fibonacci) on all four sides,
  *    defining the 816 × 816 content layout box.
- * 2. Glyph descender allowance: lowercase descenders (e.g. "y" in "Big Bad Barry")
- *    may extend ~10px below the 920px line-box bottom (to y ≈ 930px), leaving 94px
- *    clear above the bottom canvas edge while keeping all products on one baseline.
+ * 2. Glyph descender allowance: lowercase descenders (e.g. "g", "j", "p", "q", "y")
+ *    on the final line may extend ~10px below the 920px line-box bottom (to y ≈ 930px),
+ *    leaving 94px clear above the bottom canvas edge while keeping all products on one baseline.
  * 3. Platform maskable safe zone: W3C / Android centered 80% diameter circle
  *    (radius = 409.6px). A single shared transform (scale 0.72, shift +9, -4 about
  *    canvas center 512, 512) keeps every visible monogram and glyph pixel inside
@@ -94,7 +94,7 @@ export const REFERENCE_APP_ICONS: readonly AppIconReference[] = [
   { slug: "brand", name: "Brand", note: "Short single word" },
   { slug: "og-studio", name: "OG Studio", note: "Multiword product name" },
   { slug: "portfolio", name: "Portfolio", note: "Longer single word" },
-  { slug: "big-bad-barry", name: "Big Bad Barry", note: "Balanced multiline composition" },
+  { slug: "design-notes", name: "Design Notes", note: "Balanced multiline composition" },
 ] as const;
 
 export function getAppIconColors(theme: AppIconTheme) {

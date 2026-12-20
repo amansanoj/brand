@@ -37,7 +37,7 @@ On `1200 × 630` publication covers (matching OG Studio), the `80px` monogram si
 Keep these three distinct spatial concepts separate:
 
 1. **Shared layout inset (`104px`):** The outer structural margin placing the monogram and text inside the `816 × 816` layout box on all four sides.
-2. **Glyph descender allowance (`y = 920 → ~930px`):** Lowercase descenders (such as `y` in `Big Bad Barry`) extend roughly `10px` below the `920px` line-box bottom while leaving `94px` clear above the `1024px` canvas edge. Keeping every product anchored to the same line-box baseline prevents vertical jumping when icons sit side by side.
+2. **Glyph descender allowance (`y = 920 → ~930px`):** Lowercase descenders (such as `g`, `j`, `p`, `q` and `y`) on the final line may extend roughly `10px` below the `920px` line-box bottom while leaving `94px` clear above the `1024px` canvas edge. Keeping every product anchored to the same line-box baseline prevents vertical jumping when icons sit side by side.
 3. **Platform maskable safe zone (`80%` centered circle):** Per the W3C Web App Manifest and Android adaptive icon standard, circular masks guarantee visibility inside a centered circle of diameter `80%` (`radius = 409.6px` at `1024px`, `204.8px` at `512px`). One shared transform (`scale = 0.72`, `offsetX = +9`, `offsetY = -4`) keeps every visible monogram and glyph pixel across the reference family within `r ≤ 391.5px`.
 
 Rounded-corner previews in this documentation are illustrative visual approximations only, not an official Apple masking specification. Always ship full-bleed opaque square masters.
@@ -49,7 +49,7 @@ Rounded-corner previews in this documentation are illustrative visual approximat
 | `Brand` | `Brand` | `208px` | `[105, 645] × [105, 889]` | `276px` |
 | `OG Studio` | `OG` / `Studio` | `208px` | `[105, 708] × [105, 889]` | `213px` |
 | `Portfolio` | `Portfolio` | `208px` | `[105, 896] × [105, 889]` | `25px` |
-| `Big Bad Barry` | `Big Bad` / `Barry` | `208px` | `[105, 779] × [105, 930]` | `142px` |
+| `Design Notes` | `Design` / `Notes` | `208px` | `[105, 744] × [105, 889]` | `177px` |
 
 Fallback tiers (`[184, 168, 152, 136, 120, 112]`) apply **only** when an exceptional future product name genuinely cannot fit inside two `816px` lines at the shared `208px` size. None of the four reference products use a fallback tier.
 

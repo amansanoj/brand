@@ -327,7 +327,7 @@ const requiredFiles = [
   "api/search.json",
   "apple-touch-icon.png",
   "manifest.webmanifest",
-  ...["brand", "og-studio", "portfolio", "big-bad-barry"].flatMap((slug) =>
+  ...["brand", "og-studio", "portfolio", "design-notes"].flatMap((slug) =>
     ["dark", "light"].flatMap((theme) => [
       `icons/${slug}-${theme}.svg`,
       `icons/${slug}-${theme}-1024.png`,

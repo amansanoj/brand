@@ -128,7 +128,7 @@ describe("Canonical application icon system (Editorial Signature Grid 1:2:2)", (
     expect(layouts[0]!.spec.text.lines).toEqual(["Brand"]);
     expect(layouts[1]!.spec.text.lines).toEqual(["OG", "Studio"]);
     expect(layouts[2]!.spec.text.lines).toEqual(["Portfolio"]);
-    expect(layouts[3]!.spec.text.lines).toEqual(["Big Bad", "Barry"]);
+    expect(layouts[3]!.spec.text.lines).toEqual(["Design", "Notes"]);
   });
 
   test("preserves identical geometry and typography between dark and light variants", async () => {
