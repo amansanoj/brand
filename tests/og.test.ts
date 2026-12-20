@@ -48,7 +48,24 @@ describe("OG precision typography", () => {
     await expect(selectTitleLayout("W".repeat(100), CONTENT_WIDTH, maxHeight)).rejects.toThrow("cannot fit safely");
     await expect(selectTitleLayout("Colors", CONTENT_WIDTH, 20)).rejects.toThrow("cannot fit safely");
     await expect(selectTitleLayout("  ", CONTENT_WIDTH, maxHeight)).rejects.toThrow("Invalid OG title");
-    await expect(renderCoverPng({ width: 1200, height: 400, title: "Colors", section: "W".repeat(100) })).rejects.toThrow("OG subtitle cannot fit safely");
+  });
+
+  test("renders OG Studio parity layout with monogram only, description, and brand URL", async () => {
+    const png = await renderOgPng({
+      title: "Colors",
+      description: "Semantic roles, 80/20 blue-to-gold hierarchy, light/dark behavior, formats, and the interactive palette.",
+      url: "brand.amansanoj.com",
+    });
+    const chunks = readPngChunks(png);
+    const descChunk = chunks.find(
+      (c) => c.type === "tEXt" && c.data.subarray(0, 12).toString("latin1") === "Description\0",
+    );
+    const spec = JSON.parse(descChunk!.data.subarray(12).toString("utf8"));
+    expect(spec.lockup.packageName).toBeNull();
+    expect(spec.text.description.lines.length).toBeGreaterThan(0);
+    expect(spec.text.description.truncated).toBe(false);
+    expect(spec.text.url.lines).toEqual(["brand.amansanoj.com"]);
+    expect(Math.abs(spec.text.url.y + spec.text.url.blockHeight - (630 - 64))).toBeLessThanOrEqual(0.5);
   });
 
   test("preserves canonical logo proportions and the 5:3 split", () => {
@@ -61,8 +78,8 @@ describe("OG precision typography", () => {
   test("all publication formats are byte-for-byte reproducible", async () => {
     for (const render of [
       () => renderOgPng({ title: "Design system" }),
-      () => renderOgPng({ title: "Agent Instructions", section: "AI agents" }),
-      () => renderOgPng({ title: "Design Philosophy & Governance", section: "Getting started" }),
+      () => renderOgPng({ title: "Agent instructions", description: "Authoritative, copy-ready instructions for AI coding and design agents implementing @amansanoj/brand." }),
+      () => renderOgPng({ title: "Design philosophy and governance", description: "Core brand principles, specification tiers, product autonomy boundaries, and release governance for @amansanoj/brand." }),
       renderRepoBannerPng,
       renderGithubSocialPreviewPng,
     ]) {

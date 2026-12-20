@@ -30,7 +30,7 @@ function findRepoAsset(relativePath: string): string {
 const LOGO_PATH = findRepoAsset("assets/logo.svg");
 
 /**
- * Mathematical foundation for @amansanoj/brand publication covers:
+ * Mathematical foundation matching amansanoj/og-studio (Repo OG Generator):
  * - Content : Graphic width ratio = 5:3 (Fibonacci)
  *   - 1200×630 → 750px : 450px (exact integer pixels)
  *   - 1280×640 → 800px : 480px (exact integer pixels)
@@ -44,27 +44,27 @@ const LOGO_PATH = findRepoAsset("assets/logo.svg");
  *   - Chromatic : Neutral = 2 : 1
  *   - Dark neutral : Light neutral = 1 : 1
  * - Spacing system = Fibonacci multiples of 8px: [8, 16, 24, 40, 64, 104, 168, 272]
- * - Typography = Instrument Sans Semibold (display) & Geist Medium (identity/subtitle)
- *   using 8px grid-aligned display tiers and a 4:3 line-cost for title fitting.
+ * - Editorial stack: top-left AS monogram only; bottom-anchored title,
+ *   concise page-specific description, and domain URL (brand.amansanoj.com).
+ * - Typography = Instrument Sans Semibold (title) & Geist Medium (description/URL)
+ *   using 8px grid-aligned title tiers and a 4:3 line-cost for title fitting.
  */
 export const OG_CONFIG = {
   width: 1200,
   height: 630,
-  // Exact Fibonacci 5:3 content-to-graphic ratio (5 / (5 + 3) = 0.625)
   editorialRatio: 5 / 8,
   spacingScale: [8, 16, 24, 40, 64, 104, 168, 272] as const,
-  paddingX: 64, // 8 × 8 (Fibonacci 8)
-  paddingY: 64, // 8 × 8 (Fibonacci 8)
+  paddingX: 64,
+  paddingY: 64,
   artworkRows: 3,
-  middleNeutralSplit: 0.5, // 1:1
-  bottomPrimarySplit: 0.6, // 3:2
+  middleNeutralSplit: 0.5,
+  bottomPrimarySplit: 0.6,
   lockup: {
-    // Width is 5/4 of the perimeter padding; preserve the native 300:167 geometry.
     logoWidth: 80,
-    logoHeight: 80 * 167 / 300,
-    gap: 16, // 2 × 8
+    logoHeight: (80 * 167) / 300,
+    gap: 16,
     packageName: "@amansanoj/brand",
-    packageFontSize: 40, // 5 × 8
+    packageFontSize: 40,
     packageLineHeight: 1.12,
     packageFontWeight: 500 as const,
     packageLetterSpacing: "-0.02em",
@@ -74,22 +74,25 @@ export const OG_CONFIG = {
     subtitleLineHeight: 1.2,
     subtitleFontWeight: 500 as const,
     subtitleLetterSpacing: "-0.015em",
-    subtitleToTitleGap: 16, // 2 × 8
-    titleCandidates: [96, 88, 80, 72, 64, 56, 48] as const, // 8px grid-aligned tiers
+    subtitleToTitleGap: 16,
+    descriptionLineHeight: 1.2,
+    descriptionLetterSpacing: "-0.015em",
+    titleCandidates: [96, 88, 80, 72, 64, 56, 48] as const,
     titleFontWeight: 600 as const,
     titleLineHeight: 1.02,
     titleLetterSpacing: "-0.035em",
-    secondLineCost: 4 / 3, // Perfect fourth: two lines must earn their additional complexity.
-    opticalClearance: 4, // Allow glyphs to overhang their measured advance.
-    minHeaderGap: 40, // 5 × 8; protects short publication formats.
+    secondLineCost: 4 / 3,
+    opticalClearance: 4,
+    minHeaderGap: 40,
   },
 } as const;
 
 export const OG_WIDTH = OG_CONFIG.width;
 export const OG_HEIGHT = OG_CONFIG.height;
+export const SITE_DISPLAY_URL = "brand.amansanoj.com";
 
 const EDITORIAL_WIDTH = Math.round(OG_CONFIG.width * OG_CONFIG.editorialRatio); // 750
-const CONTENT_WIDTH = EDITORIAL_WIDTH - OG_CONFIG.paddingX * 2; // 622
+export const CONTENT_WIDTH = EDITORIAL_WIDTH - OG_CONFIG.paddingX * 2; // 622
 
 export type PublicationFormat =
   | "readme-banner"
@@ -103,12 +106,15 @@ export const PUBLICATION_FORMATS: Record<
 > = {
   "readme-banner": { width: 1200, height: 400, paddingY: 48, defaultTitleSize: 80 },
   "github-social": { width: 1280, height: 640, paddingY: 64, defaultTitleSize: 80 },
-  "docs-home-og": { width: 1200, height: 630, paddingY: 64, defaultTitleSize: 80 },
+  "docs-home-og": { width: 1200, height: 630, paddingY: 64 },
   "docs-page-og": { width: 1200, height: 630, paddingY: 64 },
 };
 
 export interface OgImageOptions {
   title: string;
+  description?: string;
+  url?: string;
+  /** @deprecated Legacy section label kept only for backward compatibility with older callers. */
   section?: string;
 }
 
@@ -116,6 +122,8 @@ export interface CoverRenderOptions {
   width: number;
   height: number;
   title: string;
+  description?: string;
+  url?: string;
   section?: string;
   paddingY?: number;
   titleSize?: number;
@@ -127,6 +135,21 @@ type LoadedFont = {
   data: Buffer;
   weight: 500 | 600;
   style: "normal";
+};
+
+type Style = { font: number; lineHeight: number; letterSpacing: string };
+type Line = { text: string; width: number; height: number };
+
+const titleStyle: Style = {
+  font: 0,
+  lineHeight: OG_CONFIG.typography.titleLineHeight,
+  letterSpacing: OG_CONFIG.typography.titleLetterSpacing,
+};
+
+const bodyStyle: Style = {
+  font: 1,
+  lineHeight: OG_CONFIG.typography.descriptionLineHeight,
+  letterSpacing: OG_CONFIG.typography.descriptionLetterSpacing,
 };
 
 let cachedFonts: LoadedFont[] | null = null;
@@ -185,6 +208,16 @@ export interface ColorEntry {
   oklch: string;
   hex: string;
   rgb: readonly [number, number, number];
+}
+
+export interface TextBlockMeta {
+  lines: readonly string[];
+  lineWidths: readonly number[];
+  x: number;
+  y: number;
+  size: number;
+  blockHeight: number;
+  truncated: boolean;
 }
 
 export interface PublicationMetadata {
@@ -250,28 +283,11 @@ export interface PublicationMetadata {
       nativeAspectRatio: string;
       aspectDeltaPct: number;
     };
-    packageName: {
-      text: string;
-      x: number;
-      y: number;
-      width: number;
-      height: number;
-      fontSize: number;
-      lineHeight: number;
-      gapFromLogo: number;
-    };
+    packageName: null;
   };
   text: {
-    subtitle: {
-      text: string;
-      x: number;
-      y: number;
-      width: number;
-      height: number;
-      fontSize: number;
-      lineHeight: number;
-      gapToTitle: number;
-    } | null;
+    description: TextBlockMeta | null;
+    url: TextBlockMeta | null;
     title: {
       lines: readonly string[];
       lineCount: number;
@@ -288,6 +304,7 @@ export interface PublicationMetadata {
       y: number;
       bottomAnchorY: number;
       secondLineCost: string;
+      truncated: boolean;
     };
   };
   principles: {
@@ -298,7 +315,6 @@ export interface PublicationMetadata {
     monogram: string;
     geometry: string;
   };
-  // Legacy v2.0/v2.1 top-level fields retained for backward compatibility
   ratios: {
     contentToGraphic: string;
     graphicRows: string;
@@ -313,8 +329,8 @@ export interface PublicationMetadata {
   typography: {
     display: string;
     ui: string;
-    packageSize: number;
-    subtitleSize: number;
+    descriptionSize: number;
+    websiteSize: number;
     titleSize: number;
     titleLineCount: number;
     titleLineWidths: readonly number[];
@@ -322,8 +338,14 @@ export interface PublicationMetadata {
     secondLineCost: string;
     logoSize: readonly [number, number];
   };
-  colors: Record<"lightPrimary" | "darkPrimary" | "secondary" | "darkBackground" | "darkText", ColorEntry>;
-  colorsOklch: Record<"lightPrimary" | "darkPrimary" | "secondary" | "darkBackground" | "darkText", string>;
+  colors: Record<
+    "lightPrimary" | "darkPrimary" | "secondary" | "darkBackground" | "darkText",
+    ColorEntry
+  >;
+  colorsOklch: Record<
+    "lightPrimary" | "darkPrimary" | "secondary" | "darkBackground" | "darkText",
+    string
+  >;
 }
 
 const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -404,9 +426,7 @@ function loadFonts(): LoadedFont[] {
     {
       name: "Geist",
       data: fs.readFileSync(
-        require.resolve(
-          "@fontsource/geist-sans/files/geist-sans-latin-500-normal.woff",
-        ),
+        require.resolve("@fontsource/geist-sans/files/geist-sans-latin-500-normal.woff"),
       ),
       weight: 500,
       style: "normal",
@@ -415,11 +435,6 @@ function loadFonts(): LoadedFont[] {
   return cachedFonts;
 }
 
-/**
- * Loads the canonical assets/logo.svg and returns a base64 data URI with the
- * requested canonical fill color applied, preserving viewBox, paths, transforms,
- * and fill rules intact.
- */
 function loadLogoDataUri(fillColor: string): string {
   const existing = cachedLogoDataUris.get(fillColor);
   if (existing) return existing;
@@ -430,6 +445,25 @@ function loadLogoDataUri(fillColor: string): string {
   return uri;
 }
 
+const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" });
+
+function printable(value: string): string {
+  const normalized = value.slice(0, 1024).normalize("NFC").replace(/\s+/g, " ").trim();
+  return Array.from(segmenter.segment(normalized), ({ segment }) =>
+    /^[ -~¡-¬®-ÿ–—‘’“”…]$/u.test(segment) ? segment : "·",
+  ).join("");
+}
+
+function splitGraphemes(text: string): string[] {
+  return Array.from(segmenter.segment(text), ({ segment }) => segment);
+}
+
+function cleanTruncatedEnd(text: string): string {
+  return text.trimEnd().replace(/[,;:\-–—]+$/u, "").trimEnd();
+}
+
+const danglingWord = /(?:^|\s)(?:&|a|an|and|at|by|for|in|of|on|or|the|to|with)$/i;
+
 /** Measure unwrapped line boxes using the same renderer, font and tracking as the final image. */
 async function measureLines(
   texts: readonly string[],
@@ -439,7 +473,7 @@ async function measureLines(
   letterSpacing: string,
 ): Promise<Map<string, { width: number; height: number }>> {
   const measurements = new Map<string, { width: number; height: number }>();
-  const width = 4096; // Measurement surface only; never part of the publication canvas.
+  const width = 4096;
   await satori(
     {
       type: "div",
@@ -449,9 +483,14 @@ async function measureLines(
           type: "div",
           props: {
             style: {
-              display: "flex", whiteSpace: "nowrap", flexShrink: 0,
-              fontFamily: font.name, fontWeight: font.weight, fontSize: size,
-              lineHeight, letterSpacing,
+              display: "flex",
+              whiteSpace: "nowrap",
+              flexShrink: 0,
+              fontFamily: font.name,
+              fontWeight: font.weight,
+              fontSize: size,
+              lineHeight,
+              letterSpacing,
             },
             children: text,
           },
@@ -461,6 +500,7 @@ async function measureLines(
     {
       width,
       fonts: [font],
+      embedFont: false,
       onNodeDetected(node) {
         if (node.textContent !== undefined) {
           measurements.set(node.textContent, { width: node.width, height: node.height });
@@ -471,18 +511,151 @@ async function measureLines(
   return measurements;
 }
 
+async function measure(texts: string[], size: number, style: Style) {
+  const fonts = loadFonts();
+  const metrics = await measureLines(
+    [...new Set(texts)],
+    fonts[style.font]!,
+    size,
+    style.lineHeight,
+    style.letterSpacing,
+  );
+  return (text: string): Line => {
+    const metric = metrics.get(text);
+    if (!metric) throw new Error("Missing text measurement");
+    return { text, ...metric };
+  };
+}
+
+async function wrap(
+  value: string,
+  width: number,
+  size: number,
+  style: Style,
+  count: number,
+): Promise<{ lines: Line[]; truncated: boolean }> {
+  const lines: Line[] = [];
+  let remaining = value;
+  let truncated = false;
+  while (remaining && lines.length < count) {
+    const last = lines.length === count - 1;
+    const graphemes = splitGraphemes(remaining);
+    const prefix = graphemes.slice(0, 224).join("").trimEnd();
+    const isEnd = prefix.length === remaining.length;
+    const full = (await measure([prefix], size, style))(prefix);
+    if (isEnd && full.width <= width) {
+      lines.push(full);
+      remaining = "";
+      break;
+    }
+    const suffix = last ? "…" : "";
+    let lo = 0;
+    let hi = prefix.length;
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      const rawCandidate = prefix.slice(0, mid);
+      const candidate = (last ? cleanTruncatedEnd(rawCandidate) : rawCandidate.trimEnd()) + suffix;
+      const line = (await measure([candidate], size, style))(candidate);
+      if (line.width <= width) lo = mid;
+      else hi = mid - 1;
+    }
+    let end = lo;
+    const split = prefix.lastIndexOf(" ", lo);
+    if (!last) {
+      if (split >= lo * 0.55) {
+        let chosen = split;
+        const head = prefix.slice(0, split);
+        if (danglingWord.test(head)) {
+          const prev = head.trimEnd().lastIndexOf(" ");
+          if (prev >= lo * 0.45) chosen = prev;
+        }
+        end = chosen;
+      }
+    } else if (split >= lo * 0.5) {
+      end = split;
+    }
+    if (end > 0 && end < prefix.length && /[\ud800-\udbff]/.test(prefix[end - 1]!)) {
+      end--;
+    }
+    if (end === 0 && lo > 0) end = lo;
+    if (end === 0) {
+      end = splitGraphemes(prefix)[0]?.length ?? 1;
+    }
+    const piece = prefix.slice(0, end);
+    const text = (last ? cleanTruncatedEnd(piece) : piece.trimEnd()) + suffix;
+    lines.push((await measure([text], size, style))(text));
+    remaining = remaining.slice(end).trimStart();
+    if (last && remaining.length > 0) {
+      truncated = true;
+    } else if (last) {
+      truncated = !isEnd || end < prefix.length;
+    }
+  }
+  return { lines, truncated };
+}
+
+type DescriptionCandidate = { size: number; maxLines: number };
+const OG_DESCRIPTION_CANDIDATES: readonly DescriptionCandidate[] = [
+  { size: 32, maxLines: 2 },
+  { size: 32, maxLines: 3 },
+  { size: 28, maxLines: 2 },
+  { size: 28, maxLines: 3 },
+  { size: 24, maxLines: 3 },
+];
+const BANNER_DESCRIPTION_CANDIDATES: readonly DescriptionCandidate[] = [
+  { size: 24, maxLines: 1 },
+  { size: 24, maxLines: 2 },
+  { size: 22, maxLines: 2 },
+  { size: 20, maxLines: 2 },
+];
+
+async function fitDescription(
+  value: string,
+  width: number,
+  compact: boolean,
+  availableHeight: (descriptionHeight: number) => number,
+  minTitleHeight: number,
+): Promise<{ lines: Line[]; size: number; truncated: boolean }> {
+  const candidates = compact ? BANNER_DESCRIPTION_CANDIDATES : OG_DESCRIPTION_CANDIDATES;
+  const primary = candidates[0]!;
+  if (!value) {
+    return { lines: [], size: primary.size, truncated: false };
+  }
+  const primaryFit = await wrap(value, width, primary.size, bodyStyle, primary.maxLines);
+  if (!primaryFit.truncated) {
+    return { ...primaryFit, size: primary.size };
+  }
+  let best = {
+    ...primaryFit,
+    size: primary.size,
+    kept: primaryFit.lines.reduce((n, l) => n + l.text.length, 0),
+  };
+  for (let i = 1; i < candidates.length; i++) {
+    const candidate = candidates[i]!;
+    const fit = await wrap(value, width, candidate.size, bodyStyle, candidate.maxLines);
+    const height = fit.lines.reduce((h, l) => h + l.height, 0);
+    if (availableHeight(height) < minTitleHeight) continue;
+    if (!fit.truncated) {
+      return { ...fit, size: candidate.size };
+    }
+    const kept = fit.lines.reduce((n, l) => n + l.text.length, 0);
+    if (kept > best.kept) {
+      best = { ...fit, size: candidate.size, kept };
+    }
+  }
+  return { lines: best.lines, size: best.size, truncated: best.truncated };
+}
+
 export interface TitleLayout {
   size: number;
   lines: readonly string[];
   widths: readonly number[];
+  truncated: boolean;
 }
 
 /**
- * Compare every feasible one- and two-line word-boundary arrangement.
- * A perfect-fourth line cost favors a comfortable single line; a small
- * imbalance penalty prefers well-proportioned lines of the same size.
- * Keep punctuation and conjunctions attached when an alternative exists.
- * Fail explicitly rather than silently clipping or abbreviating a title.
+ * Compare every feasible one- and two-line word-boundary arrangement using
+ * OG Studio's exact 4:3 second-line cost and optical balance penalty.
  */
 export async function selectTitleLayout(
   title: string,
@@ -495,291 +668,58 @@ export async function selectTitleLayout(
   const normalized = title.trim().replace(/\s+/g, " ");
   if (!normalized || normalized.length > 256) throw new Error(`Invalid OG title: ${title}`);
   const words = normalized.split(" ");
-  const arrangements = [[normalized], ...words.slice(1).map((_, i) => [
-    words.slice(0, i + 1).join(" "), words.slice(i + 1).join(" "),
-  ])];
+  const arrangements = [
+    [normalized],
+    ...words.slice(1).map((_, i) => [words.slice(0, i + 1).join(" "), words.slice(i + 1).join(" ")]),
+  ];
   const texts = [...new Set(arrangements.flat())];
   let best: (TitleLayout & { score: number }) | undefined;
   const minCandidate = titleCandidates[titleCandidates.length - 1] ?? 0;
-  const candidates = [...new Set([maxSize, ...titleCandidates.filter(size => size <= maxSize)])]
-    .filter(size => size >= minCandidate);
+  const candidates = [...new Set([maxSize, ...titleCandidates.filter((size) => size <= maxSize)])]
+    .filter((size) => size >= minCandidate);
   for (const size of candidates) {
-    // No smaller candidate can beat a score equal to its own font size.
     if (best && size < best.score) break;
-    const measured = await measureLines(texts, loadFonts()[0]!, size, titleLineHeight, titleLetterSpacing);
+    const measured = await measureLines(
+      texts,
+      loadFonts()[0]!,
+      size,
+      titleLineHeight,
+      titleLetterSpacing,
+    );
     for (const lines of arrangements) {
-      const metrics = lines.map(line => measured.get(line));
-      if (metrics.some(m => !m || m.width > maxWidth - opticalClearance)) continue;
-      const widths = metrics.map(m => m!.width);
+      const metrics = lines.map((line) => measured.get(line));
+      if (metrics.some((m) => !m || m.width > maxWidth - opticalClearance)) continue;
+      const widths = metrics.map((m) => m!.width);
       const height = metrics.reduce((sum, m) => sum + m!.height, 0);
       if (height > maxHeight - opticalClearance) continue;
       const balance = Math.min(...widths) / Math.max(...widths);
-      const awkward = lines.length === 2 && (
-        /(?:^|\s)(?:&|and|or|the|of|for|to|with)$/i.test(lines[0]!) ||
-        /^[,.;:!?)]/.test(lines[1]!)
-      );
-      const score = lines.length === 1 ? size :
-        size / secondLineCost * (0.85 + 0.15 * balance) * (awkward ? 0.9 : 1);
+      const awkward =
+        lines.length === 2 &&
+        (/(?:^|\s)(?:&|and|or|the|of|for|to|with)$/i.test(lines[0]!) ||
+          /^[,.;:!?)]/.test(lines[1]!));
+      const score =
+        lines.length === 1
+          ? size
+          : (size / secondLineCost) * (0.85 + 0.15 * balance) * (awkward ? 0.9 : 1);
       if (!best || score > best.score || (score === best.score && lines.length < best.lines.length)) {
-        best = { size, lines, widths, score };
+        best = { size, lines, widths, score, truncated: false };
       }
     }
   }
   if (!best) throw new Error(`OG title cannot fit safely: ${title} (${maxWidth}×${maxHeight}px)`);
-  return { size: best.size, lines: best.lines, widths: best.widths };
+  return { size: best.size, lines: best.lines, widths: best.widths, truncated: false };
 }
 
-export async function renderCoverPng({
-  width,
-  height,
-  title,
-  section,
-  paddingY = OG_CONFIG.paddingY,
-  titleSize: explicitTitleSize,
-  format = "docs-page-og",
-}: CoverRenderOptions): Promise<Buffer> {
-  const fonts = loadFonts();
-
+function computeArtwork(width: number, height: number) {
   const editorialWidth = Math.round(width * OG_CONFIG.editorialRatio);
   const artworkWidth = width - editorialWidth;
-  const maxContentWidth = editorialWidth - OG_CONFIG.paddingX * 2;
-
-  const bg = tokens.color.hex.dark.base.background;
-  const fg = tokens.color.hex.dark.base.text;
-  const muted = tokens.color.hex.dark.text["300"];
-  const pBase = tokens.color.hex.light.base.primary;
-  const pDark = tokens.color.hex.dark.base.primary;
-  const gold = tokens.color.hex.dark.base.secondary;
-
-  const logoSrc = loadLogoDataUri(pDark);
-  const headerHeight = Math.max(
-    OG_CONFIG.lockup.logoHeight,
-    OG_CONFIG.lockup.packageFontSize * OG_CONFIG.lockup.packageLineHeight,
-  );
-  const subtitleHeight = section
-    ? OG_CONFIG.typography.subtitleFontSize * OG_CONFIG.typography.subtitleLineHeight + OG_CONFIG.typography.subtitleToTitleGap
-    : 0;
-  const titleLayout = await selectTitleLayout(
-    title, maxContentWidth,
-    height - 2 * paddingY - headerHeight - OG_CONFIG.typography.minHeaderGap - subtitleHeight,
-    explicitTitleSize,
-  );
-  const titleSize = titleLayout.size;
-  const pkgMetric = (
-    await measureLines(
-      [OG_CONFIG.lockup.packageName],
-      fonts[1]!,
-      OG_CONFIG.lockup.packageFontSize,
-      OG_CONFIG.lockup.packageLineHeight,
-      OG_CONFIG.lockup.packageLetterSpacing,
-    )
-  ).get(OG_CONFIG.lockup.packageName)!;
-  let subtitleMetric: { width: number; height: number } | undefined;
-  if (section) {
-    const { subtitleFontSize, subtitleLineHeight, subtitleLetterSpacing } = OG_CONFIG.typography;
-    subtitleMetric = (await measureLines([section], fonts[1]!, subtitleFontSize, subtitleLineHeight, subtitleLetterSpacing)).get(section);
-    if (!subtitleMetric || subtitleMetric.width > maxContentWidth - OG_CONFIG.typography.opticalClearance) {
-      throw new Error(`OG subtitle cannot fit safely: ${section}`);
-    }
-  }
-
-  const lockupChildren = [
-    ...(section
-      ? [
-          {
-            type: "div",
-            props: {
-              style: {
-                fontFamily: "Geist",
-                fontSize: `${OG_CONFIG.typography.subtitleFontSize}px`,
-                lineHeight: OG_CONFIG.typography.subtitleLineHeight,
-                whiteSpace: "nowrap",
-                fontWeight: OG_CONFIG.typography.subtitleFontWeight,
-                color: muted,
-                letterSpacing: OG_CONFIG.typography.subtitleLetterSpacing,
-              },
-              children: section,
-            },
-          },
-        ]
-      : []),
-    {
-      type: "div",
-      props: {
-        style: { display: "flex", flexDirection: "column", alignItems: "flex-start" },
-        children: titleLayout.lines.map(line => ({
-          type: "div",
-          props: {
-            style: {
-              display: "flex",
-              whiteSpace: "nowrap",
-              fontFamily: "Instrument Sans",
-              fontSize: `${titleSize}px`,
-              fontWeight: OG_CONFIG.typography.titleFontWeight,
-              lineHeight: OG_CONFIG.typography.titleLineHeight,
-              letterSpacing: OG_CONFIG.typography.titleLetterSpacing,
-              color: fg,
-            },
-            children: line,
-          },
-        })),
-      },
-    },
-  ];
-
-  // Exact integer subdivisions when height is divisible by 3 (e.g. 630→210, flex:1 handles 400/640)
-  const middleLeftPct = `${OG_CONFIG.middleNeutralSplit * 100}%`;
-  const middleRightPct = `${(1 - OG_CONFIG.middleNeutralSplit) * 100}%`;
-  const bottomLeftPct = `${OG_CONFIG.bottomPrimarySplit * 100}%`;
-  const bottomRightPct = `${(1 - OG_CONFIG.bottomPrimarySplit) * 100}%`;
-
-  const tree = {
-    type: "div",
-    props: {
-      style: {
-        width: `${width}px`,
-        height: `${height}px`,
-        display: "flex",
-        backgroundColor: bg,
-        fontFamily: "Geist",
-      },
-      children: [
-        // Left editorial column (5/8 = 62.5%)
-        {
-          type: "div",
-          props: {
-            style: {
-              width: `${editorialWidth}px`,
-              height: `${height}px`,
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              padding: `${paddingY}px ${OG_CONFIG.paddingX}px`,
-              boxSizing: "border-box",
-            },
-            children: [
-              // Upper-left brand lockup: AS monogram
-              {
-                type: "div",
-                props: {
-                  style: {
-                    display: "flex",
-                    alignItems: "center",
-                    gap: `${OG_CONFIG.lockup.gap}px`,
-                  },
-                  children: [
-                    {
-                      type: "img",
-                      props: {
-                        src: logoSrc,
-                        width: OG_CONFIG.lockup.logoWidth,
-                        height: OG_CONFIG.lockup.logoHeight,
-                        alt: "AS",
-                      },
-                    },
-                  ],
-                },
-              },
-
-              // Cohesive typographic lockup: optional supporting label + main title
-              {
-                type: "div",
-                props: {
-                  style: {
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: `${OG_CONFIG.typography.subtitleToTitleGap}px`,
-                  },
-                  children: lockupChildren,
-                },
-              },
-            ],
-          },
-        },
-
-        // Right geometric artwork (3/8 = 37.5%, 3 equal rows, 5:3:2 chromatic / 4:1 Pareto)
-        {
-          type: "div",
-          props: {
-            style: {
-              width: `${artworkWidth}px`,
-              height: `${height}px`,
-              display: "flex",
-              flexDirection: "column",
-            },
-            children: [
-              {
-                type: "div",
-                props: {
-                  style: { flex: 1, width: "100%", backgroundColor: pBase },
-                },
-              },
-              {
-                type: "div",
-                props: {
-                  style: { flex: 1, display: "flex", width: "100%" },
-                  children: [
-                    {
-                      type: "div",
-                      props: {
-                        style: { width: middleLeftPct, height: "100%", backgroundColor: bg },
-                      },
-                    },
-                    {
-                      type: "div",
-                      props: {
-                        style: { width: middleRightPct, height: "100%", backgroundColor: fg },
-                      },
-                    },
-                  ],
-                },
-              },
-              {
-                type: "div",
-                props: {
-                  style: { flex: 1, display: "flex", width: "100%" },
-                  children: [
-                    {
-                      type: "div",
-                      props: {
-                        style: { width: bottomLeftPct, height: "100%", backgroundColor: pDark },
-                      },
-                    },
-                    {
-                      type: "div",
-                      props: {
-                        style: { width: bottomRightPct, height: "100%", backgroundColor: gold },
-                      },
-                    },
-                  ],
-                },
-              },
-            ],
-          },
-        },
-      ],
-    },
-  };
-
-  const svg = await satori(tree as Parameters<typeof satori>[0], {
-    width,
-    height,
-    fonts,
-  });
-
-  const rawPng = new Resvg(svg, {
-    fitTo: { mode: "width", value: width },
-  })
-    .render()
-    .asPng();
-
-  // Derive exact artwork rectangle coordinates and areas from the rendering configuration
-  const rowH1 = height / 3;
-  const rowHeights = [rowH1, rowH1, rowH1];
-  const rowY = [0, rowH1, rowH1 * 2];
-  const midLeftW = artworkWidth * OG_CONFIG.middleNeutralSplit;
+  const first = Math.round(height / OG_CONFIG.artworkRows);
+  const second = Math.round((height * 2) / OG_CONFIG.artworkRows);
+  const rowHeights = [first, second - first, height - second];
+  const rowY = [0, first, second];
+  const midLeftW = Math.round(artworkWidth * OG_CONFIG.middleNeutralSplit);
   const midRightW = artworkWidth - midLeftW;
-  const botLeftW = artworkWidth * OG_CONFIG.bottomPrimarySplit;
+  const botLeftW = Math.round(artworkWidth * OG_CONFIG.bottomPrimarySplit);
   const botRightW = artworkWidth - botLeftW;
 
   const exactIntegerGeometry =
@@ -824,29 +764,184 @@ export async function renderCoverPng({
   const chromaticArea = round(primaryArea + secondaryArea, 2);
   const neutralArea = round(neutralDarkArea + neutralLightArea, 2);
 
-  const intendedRatios = {
-    contentToGraphic: "5:3",
-    graphicRows: "1:1:1",
-    middleNeutral: "1:1",
-    bottomChromatic: "3:2",
-    chromaticDistribution: "5:3:2",
-    primaryToSecondary: "4:1",
-    chromaticToNeutral: "2:1",
+  return {
+    exactIntegerGeometry,
+    rectangles,
+    editorialWidth,
+    artworkWidth,
+    areas: {
+      chromatic: chromaticArea,
+      neutral: neutralArea,
+      primary: primaryArea,
+      secondary: secondaryArea,
+      navy: navyArea,
+      lightBlue: lightBlueArea,
+      gold: goldArea,
+      neutralDark: neutralDarkArea,
+      neutralLight: neutralLightArea,
+    },
+    intendedRatios: {
+      contentToGraphic: "5:3",
+      graphicRows: "1:1:1",
+      middleNeutral: "1:1",
+      bottomChromatic: "3:2",
+      chromaticDistribution: "5:3:2",
+      primaryToSecondary: "4:1",
+      chromaticToNeutral: "2:1",
+    },
+    resolvedRatios: {
+      contentToGraphic: round(editorialWidth / artworkWidth, 4),
+      primaryShare: round(primaryArea / chromaticArea, 4),
+      secondaryShare: round(secondaryArea / chromaticArea, 4),
+      navyShare: round(navyArea / chromaticArea, 4),
+      lightBlueShare: round(lightBlueArea / chromaticArea, 4),
+      chromaticToNeutral: round(chromaticArea / neutralArea, 4),
+      neutralDarkToLight: round(neutralDarkArea / neutralLightArea, 4),
+    },
+  };
+}
+
+export async function renderCoverPng({
+  width,
+  height,
+  title,
+  description,
+  url,
+  section,
+  paddingY = OG_CONFIG.paddingY,
+  titleSize: explicitTitleSize,
+  format = "docs-page-og",
+}: CoverRenderOptions): Promise<Buffer> {
+  const fonts = loadFonts();
+  const compact = height <= 420;
+  const editorialWidth = Math.round(width * OG_CONFIG.editorialRatio);
+  const maxContentWidth = editorialWidth - OG_CONFIG.paddingX * 2;
+  const limit = maxContentWidth - OG_CONFIG.typography.opticalClearance;
+
+  const bg = tokens.color.hex.dark.base.background;
+  const fg = tokens.color.hex.dark.base.text;
+  const muted = tokens.color.hex.dark.text["300"];
+  const pBase = tokens.color.hex.light.base.primary;
+  const pDark = tokens.color.hex.dark.base.primary;
+  const gold = tokens.color.hex.dark.base.secondary;
+
+  const logoSrc = loadLogoDataUri(pDark);
+  const headerHeight = OG_CONFIG.lockup.logoHeight;
+  const logoY = paddingY;
+  const gap = compact ? 8 : 16;
+  const websiteSize = compact ? 20 : 24;
+
+  // Use description when supplied; otherwise fall back cleanly to legacy section text.
+  const rawDescription = description ?? section ?? "";
+  const displayUrl = url
+    ? printable(url)
+        .replace(/^https?:\/\//i, "")
+        .replace(/^([^/]+)\/$/, "$1")
+    : "";
+
+  const stackHeight = (lines: Line[]) => lines.reduce((h, l) => h + l.height, 0);
+
+  const websiteResult = displayUrl
+    ? await wrap(displayUrl, limit, websiteSize, bodyStyle, 1)
+    : { lines: [] as Line[], truncated: false };
+  const website = websiteResult.lines;
+  const websiteY = height - paddingY - stackHeight(website);
+
+  const titleTopMin =
+    paddingY + headerHeight + OG_CONFIG.typography.minHeaderGap + OG_CONFIG.typography.opticalClearance;
+  const minTitleHeight = Math.ceil(
+    OG_CONFIG.typography.titleCandidates[OG_CONFIG.typography.titleCandidates.length - 1]! *
+      OG_CONFIG.typography.titleLineHeight,
+  );
+
+  const descriptionFit = await fitDescription(
+    printable(rawDescription),
+    limit,
+    compact,
+    (descHeight) =>
+      websiteY - (website.length ? gap : 0) - descHeight - (descHeight ? gap : 0) - titleTopMin,
+    minTitleHeight,
+  );
+  const descriptionLines = descriptionFit.lines;
+  const descriptionSize = descriptionFit.size;
+  const descriptionY = websiteY - (website.length ? gap : 0) - stackHeight(descriptionLines);
+  const titleBottomY = descriptionY - (descriptionLines.length ? gap : 0);
+
+  const titleLayout = await selectTitleLayout(
+    printable(title),
+    maxContentWidth,
+    titleBottomY - titleTopMin,
+    explicitTitleSize ?? (compact ? 80 : 96),
+  );
+  const titleSize = titleLayout.size;
+  const titleMeasured = await measure(titleLayout.lines as string[], titleSize, titleStyle);
+  const titleLines: Line[] = titleLayout.lines.map(titleMeasured);
+  const titleBlockHeight = stackHeight(titleLines);
+  const titleY = titleBottomY - titleBlockHeight;
+  const lineWidthsRounded = titleLines.map((l) => round(l.width, 2));
+  const maxLineWidth = Math.max(...lineWidthsRounded);
+
+  function typeset(lines: Line[], top: number, fontSize: number, style: Style, color: string) {
+    const font = fonts[style.font]!;
+    return lines.map((line) => {
+      const y = top;
+      top += line.height;
+      return {
+        type: "div",
+        props: {
+          children: line.text,
+          style: {
+            position: "absolute",
+            left: OG_CONFIG.paddingX,
+            top: y,
+            display: "flex",
+            whiteSpace: "nowrap",
+            color,
+            fontFamily: font.name,
+            fontWeight: font.weight,
+            fontSize,
+            lineHeight: style.lineHeight,
+            letterSpacing: style.letterSpacing,
+          },
+        },
+      };
+    });
+  }
+
+  const tree = {
+    type: "div",
+    props: {
+      style: {
+        display: "flex",
+        width,
+        height,
+        backgroundColor: bg,
+      },
+      children: [
+        {
+          type: "img",
+          props: {
+            src: logoSrc,
+            width: OG_CONFIG.lockup.logoWidth,
+            height: OG_CONFIG.lockup.logoHeight,
+            alt: "AS",
+            style: { position: "absolute", left: OG_CONFIG.paddingX, top: logoY },
+          },
+        },
+        ...typeset(titleLines, titleY, titleSize, titleStyle, fg),
+        ...typeset(descriptionLines, descriptionY, descriptionSize, bodyStyle, fg),
+        ...typeset(website, websiteY, websiteSize, bodyStyle, muted),
+      ],
+    },
   };
 
-  const titleBlockHeight = round(
-    titleLayout.lines.length * titleSize * OG_CONFIG.typography.titleLineHeight,
-    2,
-  );
-  const titleBottomY = height - paddingY;
-  const titleY = round(titleBottomY - titleBlockHeight, 2);
-  const logoH = OG_CONFIG.lockup.logoHeight;
-  const logoY = round(paddingY + Math.max(0, (headerHeight - logoH) / 2), 2);
-  const pkgY = round(paddingY + Math.max(0, (headerHeight - pkgMetric.height) / 2), 2);
-  const lineWidthsRounded = titleLayout.widths.map((w) => round(w, 2));
-  const maxLineWidth = Math.max(...lineWidthsRounded);
-  const divisor = gcd(width, height);
+  const svg = await satori(tree as Parameters<typeof satori>[0], {
+    width,
+    height,
+    fonts,
+  });
 
+  const { editorialWidth: _e, artworkWidth: _a, ...graphic } = computeArtwork(width, height);
   const colors: PublicationMetadata["colors"] = {
     lightPrimary: { oklch: tokens.color.light.base.primary, hex: pBase, rgb: hexToRgbTuple(pBase) },
     darkPrimary: { oklch: tokens.color.dark.base.primary, hex: pDark, rgb: hexToRgbTuple(pDark) },
@@ -854,6 +949,40 @@ export async function renderCoverPng({
     darkBackground: { oklch: tokens.color.dark.base.background, hex: bg, rgb: hexToRgbTuple(bg) },
     darkText: { oklch: tokens.color.dark.base.text, hex: fg, rgb: hexToRgbTuple(fg) },
   };
+
+  // Draw the same exact integer rectangles reported in the PNG metadata,
+  // avoiding anti-aliased seams at fractional or non-divisible row heights.
+  const blocks = graphic.rectangles
+    .map(
+      (r) =>
+        `<rect x="${r.x}" y="${r.y}" width="${r.width}" height="${r.height}" fill="${colors[r.colorKey].hex}"/>`,
+    )
+    .join("");
+  const innerSvg = svg.slice(svg.indexOf(">") + 1, svg.lastIndexOf("</svg>"));
+  const composite = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}">${innerSvg}${blocks}</svg>`;
+
+  const rawPng = new Resvg(composite, {
+    fitTo: { mode: "width", value: width },
+  })
+    .render()
+    .asPng();
+
+  const divisor = gcd(width, height);
+  const artworkWidth = width - editorialWidth;
+
+  function support(lines: Line[], y: number, size: number, truncated: boolean): TextBlockMeta | null {
+    return lines.length
+      ? {
+          lines: lines.map((l) => l.text),
+          lineWidths: lines.map((l) => round(l.width, 2)),
+          x: OG_CONFIG.paddingX,
+          y: round(y, 2),
+          size,
+          blockHeight: round(stackHeight(lines), 2),
+          truncated,
+        }
+      : null;
+  }
 
   const constructionSpec: PublicationMetadata = {
     package: pkg.name,
@@ -880,66 +1009,22 @@ export async function renderCoverPng({
       paddingY,
       opticalClearance: OG_CONFIG.typography.opticalClearance,
     },
-    artwork: {
-      exactIntegerGeometry,
-      rectangles,
-      areas: {
-        chromatic: chromaticArea,
-        neutral: neutralArea,
-        primary: primaryArea,
-        secondary: secondaryArea,
-        navy: navyArea,
-        lightBlue: lightBlueArea,
-        gold: goldArea,
-        neutralDark: neutralDarkArea,
-        neutralLight: neutralLightArea,
-      },
-      intendedRatios,
-      resolvedRatios: {
-        contentToGraphic: round(editorialWidth / artworkWidth, 4),
-        primaryShare: round(primaryArea / chromaticArea, 4),
-        secondaryShare: round(secondaryArea / chromaticArea, 4),
-        navyShare: round(navyArea / chromaticArea, 4),
-        lightBlueShare: round(lightBlueArea / chromaticArea, 4),
-        chromaticToNeutral: round(chromaticArea / neutralArea, 4),
-        neutralDarkToLight: round(neutralDarkArea / neutralLightArea, 4),
-      },
-    },
+    artwork: graphic,
     lockup: {
       logo: {
         x: OG_CONFIG.paddingX,
         y: logoY,
         width: OG_CONFIG.lockup.logoWidth,
-        height: round(logoH, 4),
+        height: round(OG_CONFIG.lockup.logoHeight, 4),
         nativeViewBox: [300, 167],
         nativeAspectRatio: "300:167",
         aspectDeltaPct: 0,
       },
-      packageName: {
-        text: OG_CONFIG.lockup.packageName,
-        x: OG_CONFIG.paddingX + OG_CONFIG.lockup.logoWidth + OG_CONFIG.lockup.gap,
-        y: pkgY,
-        width: round(pkgMetric.width, 2),
-        height: round(pkgMetric.height, 2),
-        fontSize: OG_CONFIG.lockup.packageFontSize,
-        lineHeight: OG_CONFIG.lockup.packageLineHeight,
-        gapFromLogo: OG_CONFIG.lockup.gap,
-      },
+      packageName: null,
     },
     text: {
-      subtitle:
-        section && subtitleMetric
-          ? {
-              text: section,
-              x: OG_CONFIG.paddingX,
-              y: round(titleY - OG_CONFIG.typography.subtitleToTitleGap - subtitleMetric.height, 2),
-              width: round(subtitleMetric.width, 2),
-              height: round(subtitleMetric.height, 2),
-              fontSize: OG_CONFIG.typography.subtitleFontSize,
-              lineHeight: OG_CONFIG.typography.subtitleLineHeight,
-              gapToTitle: OG_CONFIG.typography.subtitleToTitleGap,
-            }
-          : null,
+      description: support(descriptionLines, descriptionY, descriptionSize, descriptionFit.truncated),
+      url: support(website, websiteY, websiteSize, websiteResult.truncated),
       title: {
         lines: titleLayout.lines,
         lineCount: titleLayout.lines.length,
@@ -951,11 +1036,12 @@ export async function renderCoverPng({
         fontWeight: OG_CONFIG.typography.titleFontWeight,
         lineHeight: OG_CONFIG.typography.titleLineHeight,
         letterSpacing: OG_CONFIG.typography.titleLetterSpacing,
-        blockHeight: titleBlockHeight,
+        blockHeight: round(titleBlockHeight, 2),
         x: OG_CONFIG.paddingX,
-        y: titleY,
-        bottomAnchorY: titleBottomY,
+        y: round(titleY, 2),
+        bottomAnchorY: round(titleBottomY, 2),
         secondLineCost: "4:3",
+        truncated: titleLayout.truncated,
       },
     },
     principles: {
@@ -964,27 +1050,26 @@ export async function renderCoverPng({
       chromaticDistribution: "Pareto 80:20 primary:secondary (5:3:2 navy:lightBlue:gold)",
       secondLineCost: "Perfect fourth (4:3)",
       monogram: "Native 300:167 AS viewBox",
-      geometry: exactIntegerGeometry
+      geometry: graphic.exactIntegerGeometry
         ? "Exact integer pixel boundaries"
         : "Rational proportions; row heights rounded during rasterization",
     },
-    // Legacy v2.0/v2.1 top-level fields retained for backward compatibility
-    ratios: intendedRatios,
-    ratioPrecision: exactIntegerGeometry
+    ratios: graphic.intendedRatios,
+    ratioPrecision: graphic.exactIntegerGeometry
       ? "exact integer geometry"
       : "ideal geometry; rasterized row boundaries rounded",
     spacingScale: OG_CONFIG.spacingScale,
     typography: {
       display: "Instrument Sans 600",
       ui: "Geist 500",
-      packageSize: OG_CONFIG.lockup.packageFontSize,
-      subtitleSize: OG_CONFIG.typography.subtitleFontSize,
+      descriptionSize,
+      websiteSize,
       titleSize,
       titleLineCount: titleLayout.lines.length,
       titleLineWidths: lineWidthsRounded,
       titleCandidates: OG_CONFIG.typography.titleCandidates,
       secondLineCost: "4:3",
-      logoSize: [OG_CONFIG.lockup.logoWidth, round(logoH, 4)],
+      logoSize: [OG_CONFIG.lockup.logoWidth, round(OG_CONFIG.lockup.logoHeight, 4)],
     },
     colors,
     colorsOklch: {
@@ -996,19 +1081,26 @@ export async function renderCoverPng({
     },
   };
 
+  // tEXt is Latin-1; JSON Unicode escapes preserve every code unit unambiguously.
   return embedConstructionMetadata(rawPng, {
     Software: pkg.name,
-    Description: JSON.stringify(constructionSpec),
+    Description: JSON.stringify(constructionSpec).replace(
+      /[^ -~]/g,
+      (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"),
+    ),
   });
 }
 
 export async function renderOgPng(options: OgImageOptions): Promise<Buffer> {
-  const format = options.section ? "docs-page-og" : "docs-home-og";
+  const hasCopy = Boolean(options.description || options.section);
+  const format = hasCopy ? "docs-page-og" : "docs-home-og";
   const spec = PUBLICATION_FORMATS[format];
   return renderCoverPng({
     width: spec.width,
     height: spec.height,
     title: options.title,
+    description: options.description,
+    url: options.url ?? SITE_DISPLAY_URL,
     section: options.section,
     paddingY: spec.paddingY,
     titleSize: spec.defaultTitleSize,
@@ -1022,6 +1114,7 @@ export async function renderRepoBannerPng(): Promise<Buffer> {
     width: spec.width,
     height: spec.height,
     title: "Design system",
+    url: SITE_DISPLAY_URL,
     paddingY: spec.paddingY,
     titleSize: spec.defaultTitleSize,
     format: "readme-banner",
@@ -1034,11 +1127,9 @@ export async function renderGithubSocialPreviewPng(): Promise<Buffer> {
     width: spec.width,
     height: spec.height,
     title: "Design system",
+    url: SITE_DISPLAY_URL,
     paddingY: spec.paddingY,
     titleSize: spec.defaultTitleSize,
     format: "github-social",
   });
 }
-
-// Keep unused-export warning clean
-export { CONTENT_WIDTH };

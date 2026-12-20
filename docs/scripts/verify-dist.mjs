@@ -252,9 +252,27 @@ function verifyCoverPng(filePath, label, expectedWidth, expectedHeight, maxBytes
   if (!parsedSpec.principles?.contentToGraphic || !parsedSpec.safeArea || !parsedSpec.text?.title) {
     throw new Error(`Missing required schema sections in ${label}`);
   }
+  const expectedPaddingY = expectedHeight === 400 ? 48 : 64;
+  const expectedBottomY = expectedHeight - expectedPaddingY;
+  const bottomBlock = parsedSpec.text.url ?? parsedSpec.text.description;
+  const actualBottomY = bottomBlock
+    ? bottomBlock.y + bottomBlock.blockHeight
+    : parsedSpec.text.title.bottomAnchorY;
   if (parsedSpec.text.title.availableWidth !== editorialWidth - 128 ||
-      parsedSpec.text.title.bottomAnchorY !== expectedHeight - (expectedHeight === 400 ? 48 : 64)) {
-    throw new Error(`Text anchor mismatch in ${label}`);
+      Math.abs(actualBottomY - expectedBottomY) > 0.5) {
+    throw new Error(`Text anchor mismatch in ${label}: got ${actualBottomY}, expected ${expectedBottomY}`);
+  }
+  if (parsedSpec.lockup?.packageName !== null) {
+    throw new Error(`Expected monogram-only lockup (packageName: null) in ${label}`);
+  }
+  if (!parsedSpec.text.description?.lines?.length) {
+    throw new Error(`Missing page description in OG image metadata for ${label}`);
+  }
+  if (parsedSpec.text.description.truncated) {
+    throw new Error(`OG description unexpectedly truncated in ${label}: ${parsedSpec.text.description.lines.join(" ")}`);
+  }
+  if (parsedSpec.text.url?.lines?.[0] !== "brand.amansanoj.com") {
+    throw new Error(`Expected brand.amansanoj.com URL in ${label}, got ${parsedSpec.text.url?.lines?.[0]}`);
   }
   const layout = parsedSpec.typography;
   if (![1, 2].includes(layout?.titleLineCount) ||
