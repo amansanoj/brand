@@ -8,17 +8,17 @@ const BASE = "https://brand.amansanoj.com";
 export const GET: APIRoute = () => {
   const pages = getOrderedPages();
   const lines: string[] = [
-    "# @amansanoj/brand — Design System Documentation",
+    "# @amansanoj/brand design system documentation",
     "",
-    "> Aman Sanoj's design system. The canonical reference for visual identity, design foundations, interface patterns, and implementation standards.",
+    "> Aman Sanoj's design system. The canonical reference for visual identity, design foundations, interface patterns and implementation standards.",
     "",
-    "## Canonical Machine-Readable Files",
-    `- [Full Documentation Corpus](${BASE}/llms-full.txt): Complete documentation with expanded token tables`,
-    `- [Canonical Tokens JSON](${BASE}/tokens.json): Authoritative HEX, RGB, OKLCH, typography, spacing, radius, shadow, and motion tokens`,
-    `- [Canonical CSS Variables](${BASE}/globals.css): :root and .dark OKLCH custom properties`,
-    `- [Static Search Index](${BASE}/api/search.json): Pre-built ZBSearch index`,
+    "## Canonical machine-readable files",
+    `- [Full documentation corpus](${BASE}/llms-full.txt): Complete documentation with expanded token tables`,
+    `- [Canonical tokens JSON](${BASE}/tokens.json): Authoritative HEX, RGB, OKLCH, typography, spacing, radius, shadow and motion tokens`,
+    `- [Canonical CSS variables](${BASE}/globals.css): :root and .dark OKLCH custom properties`,
+    `- [Static search index](${BASE}/api/search.json): Pre-built ZBSearch index`,
     "",
-    "## Sections & Pages",
+    "## Sections and pages",
   ];
 
   for (const sec of DOC_SECTIONS) {

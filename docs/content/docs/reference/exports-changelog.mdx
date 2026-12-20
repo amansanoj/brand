@@ -1,10 +1,10 @@
 ---
-title: "Package Exports & Changelog"
+title: "Package exports and changelog"
 description: "Public package.json exports, TypeScript API surface, distributed asset paths, and versioned release changelog for @amansanoj/brand."
 icon: "Package"
 ---
 
-## Public Package Exports (`package.json`)
+## Public package exports (`package.json`)
 
 <TypeTable
   type={{
@@ -37,16 +37,16 @@ icon: "Package"
 
 ## Changelog
 
-### Canonical Distributed Logo Color
+### Canonical distributed logo color
 - Updated both paths in the distributed `assets/logo.svg` from the legacy blue to the canonical light-theme primary (`#263450`); the existing `300:167` viewBox and path geometry are unchanged.
 - Updated the documentation site's generated light and dark favicons to derive their fills from the canonical theme primary tokens.
 
-### Four-Family Color Architecture
+### Four-family color architecture
 - Removed the redundant `accent` color family (`--accent`, `--accent-foreground`, `--accent-50`..`--accent-950`) and `shadow.accent` from `tokens.json`, `globals.css`, and `tailwind.config.ts`.
 - Standardized the public API on four canonical color families: `text`, `background`, `primary`, and `secondary` (288 explicit color values across OKLCH, HEX, and RGB).
 - Preserved functional semantic status tokens (`success`, `warning`, `destructive`, `info`) and all existing `text`, `background`, `primary`, and `secondary` values unchanged.
 
-### Major Identity Release
+### Major identity release
 - Simplified visual identity to two chromatic brand colors: **Primary (blue)** (`#263450` light / `#afbdd9` dark) and **Secondary (gold)** (`#f0a133`).
 - Retired the v3 burgundy/rose palette across all tokens, CSS variables, shadows, and documentation.
 - Preserved all public `package.json` export paths.

@@ -4,9 +4,9 @@ description: "Instrument Sans, Geist, and Geist Mono roles, canonical type scale
 icon: "Type"
 ---
 
-The typography system pairs three typefaces—**Instrument Sans**, **Geist**, and **Geist Mono**—to separate editorial headings, interface copy, and technical data cleanly.
+The typography system pairs three typefaces (**Instrument Sans**, **Geist** and **Geist Mono**) to separate editorial headings, interface copy and technical data cleanly.
 
-## Typeface Roles
+## Typeface roles
 
 | Token | Font Family | Primary Use |
 | --- | --- | --- |
@@ -14,13 +14,13 @@ The typography system pairs three typefaces—**Instrument Sans**, **Geist**, an
 | `--font-body` | `'Geist', sans-serif` | Body prose, navigation, form labels, buttons, and UI controls |
 | `--font-mono` | `'Geist Mono', monospace` | Code blocks, CSS variables, hex/OKLCH values, and tabular metrics |
 
-## Interactive Playground & Scale
+## Interactive playground and scale
 
 Test font families, sizes, weights, line heights, and tracking directly below. All scale rows come from `tokens.json`.
 
 <TypographyPlayground />
 
-## Hierarchy and Usage Guidelines
+## Hierarchy and usage guidelines
 
 Use the canonical `typography.size`, `weight`, `lineHeight`, and `letterSpacing` tokens consistently across surfaces:
 
@@ -33,7 +33,7 @@ Use the canonical `typography.size`, `weight`, `lineHeight`, and `letterSpacing`
 | Metadata / caption | `xs`–`sm` (`0.75rem`–`0.875rem`) | `regular` (`400`) | `normal` (`1.5`) | `normal` (`0em`) |
 | Section eyebrow (uppercase) | `xs` (`0.75rem`) | `medium` (`500`) | `normal` (`1.5`) | `wide` (`0.06em`)–`wider` (`0.12em`) |
 
-## Readability and Responsive Guidance
+## Readability and responsive guidance
 
 - **Constrain line length:** Keep long-form prose between `60ch` and `75ch` (`max-w-prose`) for comfortable scanning on wide displays.
 - **Avoid tight tracking on small sizes:** Reserve `letterSpacing.tight` (`-0.03em`) for display headings (`xl` / `1.25rem` and above). Body text and small UI labels should stay at `0em`.

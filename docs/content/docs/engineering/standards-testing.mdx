@@ -1,10 +1,10 @@
 ---
-title: "Standards, Testing & Performance"
+title: "Standards, testing and performance"
 description: "Automated test suite, token verification, package isolation, and documentation performance benchmarks."
 icon: "ShieldCheck"
 ---
 
-## Automated Verification Suite
+## Automated verification suite
 
 The repository enforces canonical token integrity, WCAG 2.2 AAA contrast, and documentation build integrity through `bun test`:
 
@@ -15,11 +15,11 @@ The repository enforces canonical token integrity, WCAG 2.2 AAA contrast, and do
 | `tests/og.test.ts` | Verifies OG typography fitting, canonical logo/5:3 proportions, PNG `tEXt` chunk ordering before `IDAT`, metadata schema version, and byte-for-byte reproducibility |
 | `tests/docs.test.ts` | Verifies built `docs/dist` routes, `/` search index URLs, `tokens.json` byte parity, `llms.txt` internal links, contrast claim accuracy, and `AGENTS.md` parity |
 
-## Package Isolation
+## Package isolation
 
 `package.json` uses a strict `"files"` allowlist (`index.ts`, `tailwind.config.ts`, `tokens.json`, `globals.css`, `assets/`, `images/`) so `docs/` dependencies (`astro`, `fumadocs-ui`, `react`, `tailwindcss`) never enter the published `@amansanoj/brand` npm tarball (`8.0 kB` packed / `39.8 kB` unpacked).
 
-## Local Commands
+## Local commands
 
 ```bash
 # Run full root + docs regression suite
@@ -35,15 +35,15 @@ cd docs && bun run build && node scripts/verify-dist.mjs
 npm pack --dry-run
 ```
 
-## Publication Assets & Embedded Construction Metadata
+## Publication assets and embedded construction metadata
 
 Documentation Open Graph images (`1200 × 630`), the README banner (`1200 × 400`), and the GitHub social preview (`1280 × 640`) are generated deterministically from one shared pipeline (`docs/src/lib/og.ts`).
 
-### Canonical Versioning
+### Canonical versioning
 
 `package.json` (and npm) is the sole canonical source of semantic versioning for `@amansanoj/brand`. Implementation history for the generator and metadata structure is tracked in Git; embedded PNG metadata contains mathematical construction data only, with no version identifiers or timestamps.
 
-### Mathematical Foundations
+### Mathematical foundations
 
 - **Content-to-graphic split:** Fibonacci `5:3` rational approximation of φ (`750:450` on `1200 × 630`, `800:480` on `1280 × 640`).
 - **Spacing scale:** Fibonacci multiples of `8px` (`8, 16, 24, 40, 64, 104, 168, 272`).
@@ -53,13 +53,13 @@ Documentation Open Graph images (`1200 × 630`), the README banner (`1200 × 400
 
 Alternative canvas heights not divisible by `3` (such as `1200 × 400` and `1280 × 640`) report `exactIntegerGeometry: false` and include both intended and resolved ratios.
 
-### PNG Metadata Compatibility & Determinism
+### PNG metadata compatibility and determinism
 
 Both `tEXt` chunks (`Software` and `Description`) are written immediately before the first `IDAT` chunk (`IHDR` → `tEXt` → `IDAT` → `IEND`) without re-encoding image data, preserving CRC-32 integrity and eliminating ExifTool post-`IDAT` warnings. No timestamps, random IDs, or machine-specific paths are embedded, so repeated builds with identical inputs, fonts, and dependencies produce identical SHA-256 hashes.
 
 Third-party social platforms and messaging apps may strip PNG metadata chunks when recompressing or transcoding uploaded images.
 
-### Inspecting Embedded Metadata
+### Inspecting embedded metadata
 
 ```bash
 exiftool instructions.png
@@ -73,7 +73,7 @@ pngcheck -v instructions.png
 shasum -a 256 instructions.png
 ```
 
-## Maintenance Reference
+## Maintenance reference
 
 Minimal operating guide for maintaining this repository from a clean clone:
 

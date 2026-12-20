@@ -1,13 +1,13 @@
 ---
-title: "Cards & Overlays"
+title: "Cards and overlays"
 description: "Illustrative project cards, empty states, and modal dialog patterns using canonical surface, border, radius, and z-index tokens."
 icon: "Layers"
 ---
 
 <ComponentSpecimens section="cards" />
 
-## Surface & Layering Rules
+## Surface and layering rules
 
-- **Cards:** Use `--card` background with `1px solid var(--border)` and `radius.lg` (`0.75rem`)—avoid stacking heavy drop shadows on inline cards.
+- **Cards:** Use `--card` background with `1px solid var(--border)` and `radius.lg` (`0.75rem`). Avoid stacking heavy drop shadows on inline cards.
 - **Dialogs & Popovers:** Elevate floating overlays with `shadow.lg` / `shadow.xl`, `zIndex.modal` (`200`), and mandatory `Escape` key dismissal.
 - **Empty states:** Provide a concise explanation and a direct recovery action (such as resetting active filters) inside a dashed `--border` container.

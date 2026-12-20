@@ -110,14 +110,14 @@ export const source = loader(
 );
 
 export const DOC_SECTIONS = [
-  { slug: "getting-started", title: "Getting Started" },
+  { slug: "getting-started", title: "Getting started" },
   { slug: "integrations", title: "Integrations" },
   { slug: "foundations", title: "Foundations" },
-  { slug: "identity", title: "Brand Identity" },
-  { slug: "patterns", title: "Interface Patterns" },
-  { slug: "guidelines", title: "Design Guidelines" },
+  { slug: "identity", title: "Brand identity" },
+  { slug: "patterns", title: "Interface patterns" },
+  { slug: "guidelines", title: "Design guidelines" },
   { slug: "engineering", title: "Engineering" },
-  { slug: "agents", title: "AI Agents" },
+  { slug: "agents", title: "AI agents" },
   { slug: "reference", title: "Reference" },
 ] as const;
 

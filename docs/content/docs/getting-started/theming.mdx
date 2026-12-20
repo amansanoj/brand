@@ -8,7 +8,7 @@ icon: "SunMoon"
 
 `globals.css` defines light tokens on `:root` and dark tokens on `.dark`. Toggling the `dark` class on `document.documentElement` (`<html>`) switches every color, surface, border, status, and sidebar variable simultaneously.
 
-## Pre-Paint Initialization (Prevent FOUC)
+## Pre-paint initialization (prevent FOUC)
 
 Place this inline `<script>` inside `<head>` before stylesheets paint so returning visitors never see a light-mode flash:
 
@@ -26,7 +26,7 @@ Place this inline `<script>` inside `<head>` before stylesheets paint so returni
 </script>
 ```
 
-## Theme Persistence Helper
+## Theme persistence helper
 
 ```ts
 export type ThemePreference = "light" | "dark" | "system";

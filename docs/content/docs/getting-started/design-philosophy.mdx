@@ -1,12 +1,12 @@
 ---
-title: "Design Philosophy & Governance"
+title: "Design philosophy and governance"
 description: "Core brand principles, specification tiers, product autonomy boundaries, and release governance for @amansanoj/brand."
 icon: "Scale"
 ---
 
 This page defines the design principles and governance rules for `@amansanoj/brand` across all Aman Sanoj websites and applications.
 
-## Normative Specification Tiers
+## Normative specification tiers
 
 Every statement in this documentation falls into one of five tiers:
 
@@ -16,7 +16,7 @@ Every statement in this documentation falls into one of five tiers:
 - **Reference:** Canonical technical data derived from `tokens.json`, `globals.css`, and `package.json`.
 - **Proposal:** Potential standard or correction documented for future review (never enforced until approved).
 
-## Core Principles
+## Core principles
 
 1. **One visual, component, and motion language:** Every product shares the same palette, typography, hairline border discipline, and `150ms–400ms` easing behavior.
 2. **~80/20 primary-to-secondary chromatic balance:** Primary blue anchors actions, links, focus outlines, and active states; secondary gold is reserved for deliberate supporting highlights. Neutrals (`text`, `background`) and functional status colors (`success`, `warning`, `destructive`, `info`) are excluded from this ratio.
@@ -24,7 +24,7 @@ Every statement in this documentation falls into one of five tiers:
 4. **Accessibility by design:** Normal text targets `7.0:1` WCAG 2.2 AAA via calibrated `50–950` shade selection rather than darkening `#f0a133`.
 5. **Functional motion only:** Motion communicates state transitions (`150ms`, `250ms`, `400ms`) and collapses under `prefers-reduced-motion: reduce`.
 
-## Governance Model
+## Governance model
 
 | Scope | Authority | Examples |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Every statement in this documentation falls into one of five tiers:
 | **Project-level composition** | Project maintainer / agent | Page grids, section layouts, domain-specific components built from canonical tokens |
 | **Proposed changes** | Documented as **Proposal** before implementation | SVG static fill alignment, new media assets under `images/` |
 
-### Release & Compatibility Policy
+### Release and compatibility policy
 
 - Documentation-only updates deploy to GitHub Pages without bumping the npm version.
 - Major semver (`X.0.0`) is required for visual identity shifts or breaking token changes.

@@ -6,7 +6,7 @@ icon: "TypeScript"
 
 Use TypeScript and JSON imports for build scripts, chart palettes, OG image generators, and automated contrast verification.
 
-## Available Exports
+## Available exports
 
 ```ts
 import { tokens, tailwindConfig, globalsCss } from "@amansanoj/brand";
@@ -26,6 +26,6 @@ console.log(globalsCss); // "@amansanoj/brand/globals.css"
 console.log(tailwindConfig.darkMode); // "class"
 ```
 
-## TypeScript Configuration
+## TypeScript configuration
 
 `tsconfig.json` consumers should use `"moduleResolution": "bundler"` or `"nodenext"` with `"resolveJsonModule": true` so `@amansanoj/brand/tokens` resolves with full inferred types.

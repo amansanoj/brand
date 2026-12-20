@@ -11,7 +11,7 @@ export const SITE_DESCRIPTION =
 
 /** Homepage artwork represents the entire system, not the page title. */
 export const HOME_METADATA = {
-  ogImageTitle: "Design system",
+  ogImageTitle: "Brand",
   ogImageSubtitle: undefined as string | undefined,
 } as const;
 export const DEFAULT_OG_IMAGE_PATH = `${SITE_BASE}/og.png`;
@@ -161,7 +161,7 @@ export function buildPageSeo(input: PageSeoInput): PageSeo {
     searchTitle,
     socialTitle,
     description,
-    siteName: SITE_BRAND,
+    siteName: SITE_NAME,
     author: SITE_AUTHOR,
     canonicalUrl,
     ogImageUrl,

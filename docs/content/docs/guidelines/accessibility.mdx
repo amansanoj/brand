@@ -6,7 +6,7 @@ icon: "Contrast"
 
 Accessibility in `@amansanoj/brand` covers luminance contrast, keyboard operability, touch ergonomics, non-color communication, semantic HTML, and reduced motion.
 
-## Contrast Standards (Requirements)
+## Contrast standards (requirements)
 
 - **Normal text:** Target `>= 7.0:1` (WCAG 2.2 AAA); `>= 4.5:1` minimum (AA).
 - **Large text** (`>= 24px` regular or `>= 18.67px` bold): Target `>= 4.5:1` (WCAG 2.2 AAA); `>= 3.0:1` minimum (AA).
@@ -18,13 +18,13 @@ Accessibility in `@amansanoj/brand` covers luminance contrast, keyboard operabil
 
 <ContrastChecker />
 
-## Using Secondary Gold (`#f0a133`) Accessibly
+## Using secondary gold (`#f0a133`) accessibly
 
 - **Light canvas (`#fafafa`):** Raw `#f0a133` yields `2.04:1` (**Fail**). Use `--secondary-800` (`#5f3a07`, `9.60:1` **AAA**) for gold-tinted text.
 - **Gold-filled surfaces:** Pair `#f0a133` with dark ink (`#1a1a1a` yields `8.16:1` **AAA**; `#050505` yields `9.56:1` **AAA**). Never place white text on `#f0a133`.
 - **Dark canvas (`#050505`):** Raw `#f0a133` yields `9.56:1` (**AAA**) and is safe for text and icons.
 
-## Interaction & Structural Requirements
+## Interaction and structural requirements
 
 - **Keyboard Navigation & Focus:** All controls must be reachable via `Tab`, activatable via `Enter`/`Space`, and show a visible `:focus-visible` outline (`--ring`). Modals and drawers must trap focus and dismiss on `Escape`.
 - **Touch Targets:** Minimum `24×24px` (WCAG 2.2 AA), targeting `44×44px` for primary mobile buttons and copy actions.

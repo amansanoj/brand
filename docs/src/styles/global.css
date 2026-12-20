@@ -89,6 +89,43 @@ mark {
   color: var(--text);
 }
 
+/* Native Fumadocs CSS Custom Highlight API search matches */
+::highlight(fd-search) {
+  background-color: var(--secondary-100);
+  color: var(--secondary-900);
+  text-decoration: none;
+}
+
+.dark ::highlight(fd-search) {
+  background-color: var(--secondary-950);
+  color: var(--secondary);
+  text-decoration: none;
+}
+
+/* Canonical documentation typography hierarchy (32 / 24 / 20 / 16px) */
+#nd-page h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.prose {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.prose h3 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
 html {
   scrollbar-gutter: stable;
   scroll-behavior: smooth;

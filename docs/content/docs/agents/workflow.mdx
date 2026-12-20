@@ -1,36 +1,36 @@
 ---
-title: "Implementation Workflow"
+title: "Implementation workflow"
 description: "Structured step-by-step workflow for AI agents integrating, theming, and verifying @amansanoj/brand in a product."
 icon: "Workflow"
 ---
 
 <Steps>
 <Step>
-### Read Machine-Readable Documentation
+### Read machine-readable documentation
 
 Fetch the [Master LLM Index](https://brand.amansanoj.com/llms.txt), then pull the relevant section bundles ([Foundations](https://brand.amansanoj.com/foundations/llms-full.txt), [AI Agents](https://brand.amansanoj.com/agents/llms-full.txt)) and [tokens.json](https://brand.amansanoj.com/tokens.json) as needed.
 
 </Step>
 <Step>
-### Inspect Target Project Architecture
+### Inspect target project architecture
 
 Check the project's framework (Astro, React/Vite, Next.js, Tailwind CSS v4/v3, or static HTML) and existing theme mechanism (`html.dark` vs `data-theme`).
 
 </Step>
 <Step>
-### Integrate Canonical Package
+### Integrate canonical package
 
 Install `@amansanoj/brand` and wire `@amansanoj/brand/globals.css` (plus `@amansanoj/brand/tailwind` or Tailwind v4 `@theme inline` mappings) without duplicating or modifying canonical token values.
 
 </Step>
 <Step>
-### Implement Using Canonical Tokens & ~80/20 Balance
+### Implement using canonical tokens and 80/20 balance
 
 Apply primary blue (`--primary`) to primary actions, links, focus rings, and active states; reserve secondary gold (`--secondary` / `--secondary-800`) for selective emphasis.
 
 </Step>
 <Step>
-### Verify Contrast, Responsiveness & Reduced Motion
+### Verify contrast, responsiveness and reduced motion
 
 Check light and dark modes across `320px–1920px`, verify `:focus-visible` outlines, confirm gold text on light surfaces uses `--secondary-800` (`9.60:1` AAA), and confirm `prefers-reduced-motion: reduce` is honored.
 

@@ -4,11 +4,11 @@ description: "Design tokens, visual identity, interface patterns and engineering
 icon: "BookOpen"
 ---
 
-The `@amansanoj/brand` package is the authoritative, framework-independent design system shared across Aman Sanoj's websites and applications. It distributes tokens, stylesheets, and brand artwork — never a runtime UI component library.
+The `@amansanoj/brand` package is the authoritative, framework-independent design system shared across Aman Sanoj's websites and applications. It distributes tokens, stylesheets and brand artwork rather than a runtime UI component library.
 
 <BrandSnapshot />
 
-## Quick Start
+## Quick start
 
 Install `@amansanoj/brand` and import `globals.css` once at the root of your application:
 
@@ -46,13 +46,13 @@ body {
 }
 ```
 
-## Core Architecture
+## Core architecture
 
 - **Package scope:** `@amansanoj/brand` exports only design tokens (`tokens.json`), CSS custom properties (`globals.css`), a Tailwind preset (`tailwind.config.ts`), TypeScript entrypoints (`index.ts`), and the AS monogram (`assets/logo.svg`). It does **not** distribute a React component library.
 - **Two-color brand identity:** Primary blue (`#263450` light / `#afbdd9` dark) and secondary gold (`#f0a133`), balanced at roughly `80/20` chromatic emphasis across four canonical token families (`text`, `background`, `primary`, `secondary`).
 - **Typography:** Instrument Sans (`--font-display`), Geist (`--font-body`), and Geist Mono (`--font-mono`).
 
-## Direct Entrypoints
+## Direct entrypoints
 
 <Cards>
   <Card

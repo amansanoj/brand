@@ -1,5 +1,5 @@
 ---
-title: "Token Architecture"
+title: "Token architecture"
 description: "Canonical tokens.json schema, independent family storage without aliasing, and CSS custom property mapping rules."
 icon: "FileText"
 ---
@@ -49,7 +49,7 @@ icon: "FileText"
   }}
 />
 
-## Non-Aliasing & Non-Inversion Guarantees
+## Non-aliasing and non-inversion guarantees
 
-- **Zero `var()` aliasing:** Every family (`text`, `background`, `primary`, `secondary`) in `globals.css` declares literal `oklch(...)` values independently—even where `text` and `background` share `50–950` neutral values.
+- **Zero `var()` aliasing:** Every family (`text`, `background`, `primary`, `secondary`) in `globals.css` declares literal `oklch(...)` values independently, even where `text` and `background` share `50–950` neutral values.
 - **Identical `50–950` scales:** Shade scales are never inverted between `:root` and `.dark`.

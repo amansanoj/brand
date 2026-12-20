@@ -1,23 +1,23 @@
 ---
-title: "Design Review Checklist"
+title: "Design review checklist"
 description: "Structured audit checklist for AI agents and maintainers reviewing accessibility, contrast, and token usage in interfaces."
 icon: "CheckSquare"
 ---
 
 Run through every item before marking an implementation complete:
 
-## Brand & Tokens
+## Brand and tokens
 - [ ] Package installed from `@amansanoj/brand`; zero manual copies or regenerated palettes.
-- [ ] Only the four canonical color families (`text`, `background`, `primary`, `secondary`) are used—no removed `accent` tokens.
+- [ ] Only the four canonical color families (`text`, `background`, `primary`, `secondary`) are used, with no removed `accent` tokens.
 - [ ] Zero retired v3 burgundy/rose colors or darkened light-mode secondary amber.
 - [ ] Chromatic emphasis follows an approximate `80/20` primary-blue-to-secondary-gold balance.
 
-## Typography & Layout
+## Typography and layout
 - [ ] Headings use `Instrument Sans` (`--font-display`), body/UI uses `Geist` (`--font-body`), code/metrics use `Geist Mono` (`--font-mono`).
 - [ ] No horizontal page overflow at `320px`, `375px`, `390px`, `768px`, `1024px`, or `1440px`.
 - [ ] Surfaces rely on tonal contrast and `1px` `--border` hairlines rather than stacked cards or heavy shadows.
 
-## Accessibility & Motion
+## Accessibility and motion
 - [ ] Normal text pairings meet `>= 7.0:1` AAA (`>= 4.5:1` minimum AA); gold text on light `#fafafa` uses `--secondary-800` (`9.60:1`).
 - [ ] Gold-filled `#f0a133` surfaces use dark ink (`#1a1a1a` or `#050505`), never white text.
 - [ ] Visible `:focus-visible` outlines (`--ring`) present on all interactive controls.

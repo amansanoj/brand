@@ -4,15 +4,15 @@ description: "Semantic roles, 80/20 blue-to-gold hierarchy, light/dark behavior,
 icon: "Palette"
 ---
 
-The `@amansanoj/brand` color system uses two chromatic brand colors—**Primary (blue)** and **Secondary (gold)**—supported by neutral `text` and `background` scales.
+The `@amansanoj/brand` color system uses two chromatic brand colors, **Primary (blue)** and **Secondary (gold)**, supported by neutral `text` and `background` scales.
 
-## Interactive Palette
+## Interactive palette
 
 Use the controls below to switch between `HEX`, `RGB`, `OKLCH`, and `CSS var` formats, or compare Light and Dark themes side by side. Click any swatch to copy its value.
 
 <ColorPalette />
 
-## Token Families and Base Values
+## Token families and base values
 
 Every family is defined explicitly in both `tokens.json` and `globals.css` with no `var()` aliasing between families:
 
@@ -23,9 +23,9 @@ Every family is defined explicitly in both `tokens.json` and `globals.css` with 
 | `text` | `#1a1a1a` | `#e6e6e6` | Body copy, headings, metadata, and ink hierarchy |
 | `background` | `#fafafa` | `#050505` | Page canvas, elevated surfaces, borders, and dividers |
 
-## The ~80 / 20 Chromatic Balance
+## The ~80 / 20 chromatic balance
 
-When using brand color across an interface, aim for roughly an **80/20 balance of primary blue to secondary gold**. This is a visual hierarchy guideline—not a literal pixel-count quota—and excludes neutral backgrounds, borders, and body text.
+When using brand color across an interface, aim for roughly an **80/20 balance of primary blue to secondary gold**. This is a visual hierarchy guideline, not a literal pixel-count quota, and excludes neutral backgrounds, borders and body text.
 
 - **Use Primary blue for structure and action:** Primary buttons, text links, active navigation indicators, selected controls, focus outlines, and primary chart series.
 - **Reserve Secondary gold for selective emphasis:** Callout highlights, secondary action accents, key chart distinctions, and small decorative markers. Overusing gold dilutes its emphasis and introduces contrast issues on light backgrounds.
@@ -34,9 +34,9 @@ When using brand color across an interface, aim for roughly an **80/20 balance o
   Raw `#f0a133` yields only `2.04:1` on light `#fafafa` surfaces (fails contrast). Use `--secondary-800` (`#5f3a07`, `9.60:1` AAA) for gold-tinted text and icons on light canvases, or pair `#f0a133` filled surfaces with dark `--secondary-foreground` (`#1a1a1a` light / `#050505` dark). On dark `#050505` surfaces, raw `#f0a133` achieves `9.56:1` AAA.
 </Callout>
 
-## Understanding the 50–950 Shade Scales
+## Understanding the 50–950 shade scales
 
-Each family includes an 11-step numeric scale from `50` (lightest) to `950` (darkest), stored identically in light and dark themes (never inverted). Unlike 12-step semantic slot systems such as Radix Colors, our `50–950` scales are lightness steps—pick shades based on the surface and contrast requirement rather than assuming fixed slot numbers:
+Each family includes an 11-step numeric scale from `50` (lightest) to `950` (darkest), stored identically in light and dark themes (never inverted). Unlike 12-step semantic slot systems such as Radix Colors, our `50–950` scales are lightness steps. Pick shades based on the surface and contrast requirement rather than assuming fixed slot numbers:
 
 | UI Role | Light Mode Token | Dark Mode Token |
 | --- | --- | --- |
@@ -51,11 +51,11 @@ Each family includes an 11-step numeric scale from `50` (lightest) to `950` (dar
 | Gold text on canvas | `--secondary-800` (`#5f3a07`, `9.60:1` AAA) | `--secondary` (`#f0a133`, `9.56:1` AAA) |
 | Gold-filled surface | `--secondary` + `--secondary-foreground` (`#1a1a1a`, `8.16:1` AAA) | `--secondary` + `--secondary-foreground` (`#050505`, `9.56:1` AAA) |
 
-## Functional Status Colors
+## Functional status colors
 
-`globals.css` and `tailwind.config.ts` also define four semantic status pairs (`--success`, `--warning`, `--destructive`, `--info` and their `*-foreground` counterparts) for validation, alerts, and system feedback. All four pairs meet WCAG 2.2 AAA (`7.50:1`–`9.60:1` in light mode; `9.56:1`–`12.22:1` in dark mode). These are functional indicators—never treat them as decorative brand palettes, and always pair them with text or icons.
+`globals.css` and `tailwind.config.ts` also define four semantic status pairs (`--success`, `--warning`, `--destructive`, `--info` and their `*-foreground` counterparts) for validation, alerts and system feedback. All four pairs meet WCAG 2.2 AAA (`7.50:1`–`9.60:1` in light mode; `9.56:1`–`12.22:1` in dark mode). These are functional indicators: never treat them as decorative brand palettes, and always pair them with text or icons.
 
-## Color Formats
+## Color formats
 
 - **OKLCH (`globals.css` default):** Perceptually uniform CSS format with exact canonical precision (`oklch(32.65% 0.053 263.43)`).
 - **HEX & RGB (`tokens.json`):** Provided explicitly for design tools, SVG exports, Canvas/WebGL, and legacy integrations without runtime conversion.

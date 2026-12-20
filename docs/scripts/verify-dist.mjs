@@ -440,7 +440,7 @@ for (const slug of mdxSlugs) {
     throw new Error(`Canonical mismatch in ${htmlRel}: got "${canonical}", expected "${expectedCanonical}"`);
   }
   if (ogUrl !== canonical) throw new Error(`og:url != canonical in ${htmlRel}`);
-  if (ogSite !== "Aman Sanoj Brand") throw new Error(`Unexpected og:site_name "${ogSite}" in ${htmlRel}`);
+  if (ogSite !== "@amansanoj/brand") throw new Error(`Unexpected og:site_name "${ogSite}" in ${htmlRel}`);
   if (!ogType || !ogTitle || !ogDesc || !ogImage || !ogImageAlt) {
     throw new Error(`Incomplete Open Graph metadata in ${htmlRel}`);
   }
@@ -490,10 +490,10 @@ for (const slug of mdxSlugs) {
     if (twTitle !== "Overview") {
       throw new Error(`Unexpected homepage twitter:title: ${twTitle}`);
     }
-    if (ogImageAlt !== "Design system, @amansanoj/brand" || twImageAlt !== ogImageAlt) {
-      throw new Error("Homepage image alt must describe the Design system artwork");
+    if (ogImageAlt !== "Brand, @amansanoj/brand" || twImageAlt !== ogImageAlt) {
+      throw new Error("Homepage image alt must describe the Brand artwork");
     }
-    if (ogSite !== "Aman Sanoj Brand") {
+    if (ogSite !== "@amansanoj/brand") {
       throw new Error(`Unexpected homepage og:site_name: ${ogSite}`);
     }
     if (desc !== "Design tokens, visual identity, interface patterns and engineering standards for Aman Sanoj&#39;s digital products." &&
