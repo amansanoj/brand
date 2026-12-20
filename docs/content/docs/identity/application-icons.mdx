@@ -1,63 +1,84 @@
 ---
 title: "Application icons"
-description: "Minimal typographic application icon specification, 1024 × 1024 geometry, maskable safe zones, dark and light variants, and platform integration."
+description: "Canonical Editorial Signature Grid (1:2:2) application icon system, 1024 × 1024 geometry, maskable safe zone, dark and light variants, and platform integration."
 icon: "LayoutGrid"
 ---
 
-The application icon system extends the editorial language of `@amansanoj/brand` publication covers into square launcher surfaces. Each icon pairs the canonical upper-left **AS** monogram with a prominent lower-left product name on a flat, opaque canvas.
+The application icon system extends the editorial hierarchy of `@amansanoj/brand` publication covers into square launcher surfaces using one shared grid across every product: the **Editorial Signature Grid (`1:2:2`)**.
+
+The upper-left **AS** monogram acts as a quiet signature while the lower-left product name leads unambiguously. Only the product name varies from icon to icon.
 
 <AppIconSpecimens />
 
-## Design rationale
+## Relationship to the publication identity
 
-- **Minimal and unmistakable:** Omitting Fibonacci artwork, URLs, descriptions, gradients, shadows and borders keeps icons instantly legible at `48px–64px` on crowded home screens.
-- **Full-bleed square masters:** Operating systems apply their own squircle, circle or rounded-square masks. Never bake rounded corners into production PNG or SVG masters.
-- **Dark by default:** Dark (`#050505` canvas, `#afbdd9` monogram, `#e6e6e6` product name) is the default application icon across platforms. Both dark and light variants share identical geometry and typography.
+On `1200 × 630` publication covers (matching OG Studio), the `80px` monogram sits subordinate to the `96px` Instrument Sans `600` title (`~0.83:1`). The application icon system preserves that exact editorial hierarchy on a `1024 × 1024` square without Fibonacci artwork, descriptions, URLs, gradients, shadows or borders:
+
+- **Layout inset : monogram width = `104 : 208` (`1:2`)**
+- **Monogram width : shared title font size = `208 : 208` (`1:1`)**
+- **Monogram aspect ratio:** native `300:167` (`208 × 115.79px`)
 
 ## Mathematical construction
-
-Every measurement resolves in a `1024 × 1024` master design space aligned to the brand's `8px` Fibonacci grid (`[8, 16, 24, 40, 64, 104, 168, 272]`):
 
 | Property | Standard icon | Maskable icon |
 | --- | --- | --- |
 | Master canvas | `1024 × 1024` (opaque square) | `1024 × 1024` (opaque square) |
-| Outer padding | `104px` (`13 × 8`, `~10.16%`) | `224px` (`28 × 8`, `21.875%`) |
-| Inner safe box | `816 × 816` | `576 × 576` (all corners `407.3px < 409.6px`) |
-| AS monogram (`300:167`) | `272 × 151.41px` at `(104, 104)` | `192 × 106.88px` at `(224, 224)` |
-| Minimum monogram-to-title gap | `64px` (`8 × 8`) | `45.18px` (uniformly scaled) |
-| Product name typeface | `Instrument Sans`, weight `600` | `Instrument Sans`, weight `600` |
-| Line height / letter spacing | `1.02` / `-0.035em` | `1.02` / `-0.035em` |
-| Bottom anchor | `y = 920` (left-aligned `x = 104`) | `y = 800` (left-aligned `x = 224`) |
-| Second-line scoring cost | `4:3` (Perfect fourth) | Identical wrapping & proportions |
+| Shared layout inset | `104px` (`13 × 8`, `816 × 816` box) | Scaled uniformly (`0.72×`) |
+| AS monogram (`300:167`) | `208 × 115.79px` at `(104, 104)` | Single shared transform (`scale 0.72`, shift `+9, -4`) |
+| Product name font | `Instrument Sans`, weight `600` | Identical proportions & wrapping |
+| Shared title font size | **`208px`** (all four reference products) | Identical proportions & wrapping |
+| Line height / tracking | `1.04` (`216.32px` line box) / `-0.035em` | Identical proportions & wrapping |
+| Fixed two-line region | Line 1 top `487.36px`, Line 2 top `703.68px`, bottom `920px` | Single shared transform |
+| Single-line placement | Anchored flush on Line 2 (`y = 703.68 → 920px`) | Single shared transform |
+| Measured ink max radius | Inside canvas (`≥ 94px` bottom margin) | `391.5px / 409.6px` (`18.1px` buffer inside `80%` circle) |
 
-Text size selects the highest-scoring candidate from `[272, 248, 232, 216, 200, 184, 168, 152, 136, 120, 112]` using measured glyph advances from Satori, preferring single lines when comfortable and balanced two-line arrangements (for example `Big Bad` / `Barry`) over cramped single lines.
+### Safe-area terminology
+
+Keep these three distinct spatial concepts separate:
+
+1. **Shared layout inset (`104px`):** The outer structural margin placing the monogram and text inside the `816 × 816` layout box on all four sides.
+2. **Glyph descender allowance (`y = 920 → ~930px`):** Lowercase descenders (such as `y` in `Big Bad Barry`) extend roughly `10px` below the `920px` line-box bottom while leaving `94px` clear above the `1024px` canvas edge. Keeping every product anchored to the same line-box baseline prevents vertical jumping when icons sit side by side.
+3. **Platform maskable safe zone (`80%` centered circle):** Per the W3C Web App Manifest and Android adaptive icon standard, circular masks guarantee visibility inside a centered circle of diameter `80%` (`radius = 409.6px` at `1024px`, `204.8px` at `512px`). One shared transform (`scale = 0.72`, `offsetX = +9`, `offsetY = -4`) keeps every visible monogram and glyph pixel across the reference family within `r ≤ 391.5px`.
+
+Rounded-corner previews in this documentation are illustrative visual approximations only, not an official Apple masking specification. Always ship full-bleed opaque square masters.
+
+### Reference family measurements
+
+| Product | Lines | Font size | Actual ink bbox (`1024px`) | Right gap in `816px` box |
+| --- | --- | --- | --- | --- |
+| `Brand` | `Brand` | `208px` | `[105, 645] × [105, 889]` | `276px` |
+| `OG Studio` | `OG` / `Studio` | `208px` | `[105, 708] × [105, 889]` | `213px` |
+| `Portfolio` | `Portfolio` | `208px` | `[105, 896] × [105, 889]` | `25px` |
+| `Big Bad Barry` | `Big Bad` / `Barry` | `208px` | `[105, 779] × [105, 930]` | `142px` |
+
+Fallback tiers (`[184, 168, 152, 136, 120, 112]`) apply **only** when an exceptional future product name genuinely cannot fit inside two `816px` lines at the shared `208px` size. None of the four reference products use a fallback tier.
 
 ## Color variants
 
-All colors derive directly from `tokens.json` with zero duplicate palette definitions:
+All colors read directly from `tokens.json` with zero duplicate palette definitions:
 
 | Variant | Background | Monogram | Product name |
 | --- | --- | --- | --- |
 | Dark (default) | `#050505` (`dark.base.background`) | `#afbdd9` (`dark.base.primary`) | `#e6e6e6` (`dark.base.text`) |
 | Light | `#fafafa` (`light.base.background`) | `#263450` (`light.base.primary`) | `#1a1a1a` (`light.base.text`) |
 
-Contrast exceeds WCAG 2.2 AAA in both variants: `#e6e6e6` on `#050505` (`16.33:1`), `#afbdd9` on `#050505` (`10.78:1`), `#1a1a1a` on `#fafafa` (`16.67:1`), and `#263450` on `#fafafa` (`11.91:1`).
+Both variants share identical geometry, typography and baseline placement and exceed WCAG 2.2 AAA contrast (`16.33:1` / `10.78:1` dark; `16.67:1` / `11.91:1` light).
 
 ## Asset formats
 
-| Asset | Dimensions | Notes |
+| Asset | Dimensions | Purpose |
 | --- | --- | --- |
 | Vector master | `SVG` (`1024 × 1024` viewBox) | Outlined glyph paths and canonical monogram paths; zero external font requests |
-| Raster master | `1024 × 1024` PNG | Source for app store submissions and future derivatives |
+| Raster master | `1024 × 1024` PNG | Source for store submissions and future derivatives |
 | Apple touch icon | `180 × 180` PNG | Served at `/apple-touch-icon.png` for iOS Add to Home Screen |
-| Web application icon | `192 × 192` PNG | Standard Chromium / Android launcher size (`purpose: "any"`) |
-| Web application icon | `512 × 512` PNG | High-resolution splash and install prompt icon (`purpose: "any"`) |
-| Maskable application icon | `512 × 512` PNG | Content inscribed strictly inside W3C centered `80%` circle (`purpose: "maskable"`) |
+| Web application icon | `192 × 192` PNG | Standard Chromium and Android launcher icon (`purpose: "any"`) |
+| Web application icon | `512 × 512` PNG | High-resolution install and splash icon (`purpose: "any"`) |
+| Maskable icon | `512 × 512` PNG | Shared `0.72×` transform inside W3C `80%` centered circle (`purpose: "maskable"`) |
 
 ## Platform integration
 
 <Callout type="warning" title="iOS does not switch Apple touch icons by theme">
-  As of current iOS Safari behavior, `<link rel="apple-touch-icon">` does not support `media="(prefers-color-scheme: ...)"` switching. Serve one reliable opaque PNG at `/apple-touch-icon.png` (the dark variant by default). Keep system-theme-aware SVG favicons separate for browser tabs.
+  Current iOS Safari does not support `media="(prefers-color-scheme: ...)"` switching on `<link rel="apple-touch-icon">`. Serve one reliable opaque PNG at `/apple-touch-icon.png` (dark variant by default). Keep dynamic system-theme SVG favicons separate for browser tabs.
 </Callout>
 
 <Tabs items={["HTML head", "Web app manifest"]}>
@@ -94,12 +115,6 @@ Contrast exceeds WCAG 2.2 AAA in both variants: `#e6e6e6` on `#050505` (`16.33:1
   </Tab>
 </Tabs>
 
-- **iOS Add to Home Screen:** Safari reads `<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">` (and probes the root path). Always use an opaque PNG so iOS never inserts an unintended backdrop.
-- **Android and Chromium PWAs:** Declare `192 × 192` and `512 × 512` icons with `"purpose": "any"` plus a separate padded `512 × 512` icon with `"purpose": "maskable"`. Never combine `"any maskable"` on one unpadded file.
-- **Desktop shortcuts:** Chromium, Edge and macOS/Windows web-app shortcuts consume the `512 × 512` `"any"` icon from `manifest.webmanifest`. No service worker or offline caching is required solely to supply application icons.
-
-## Legibility and accessibility
-
-- Keep icons monochrome-neutral plus primary monogram only so shapes stay distinguishable even at `48px`.
-- Verify every generated maskable PNG has zero non-background pixels outside the centered `80%` diameter circle (`radius = 0.40 × size`).
-- Reference icons (`Brand`, `OG Studio`, `Portfolio`, `Big Bad Barry`) are specimens demonstrating short, multiword, single-long-word and balanced two-line product names. The generator itself accepts any product title dynamically.
+- **iOS Add to Home Screen:** Safari consumes `<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">` (and probes the root path). Always serve an opaque PNG.
+- **Android and Chromium PWAs:** Declare separate `"purpose": "any"` (`192`, `512`) and `"purpose": "maskable"` (`512`) entries. Never combine `"any maskable"` on one unpadded file.
+- **Desktop shortcuts:** Browsers select the `512 × 512` `"any"` manifest icon. No service worker or offline caching is required solely to supply application icons.

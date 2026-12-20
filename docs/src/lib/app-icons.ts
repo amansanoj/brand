@@ -26,41 +26,51 @@ function findRepoAsset(relativePath: string): string {
 const LOGO_PATH = findRepoAsset("assets/logo.svg");
 
 /**
- * Canonical mathematical specification for @amansanoj/brand application icons.
+ * Canonical mathematical specification: Editorial Signature Grid (1:2:2).
  *
- * All dimensions are defined in the 1024×1024 master design coordinate space on
- * the brand's 8px Fibonacci grid [8, 16, 24, 40, 64, 104, 168, 272]:
- * - Canvas: 1024 × 1024 (1:1 opaque square; no baked rounded corners)
- * - Outer padding: 104px (13 × 8, ~10.16%) → 816 × 816 safe box
- * - Monogram: canonical 300:167 AS mark at width 272px (34 × 8 = exactly 1/3 of 816px)
- *   and height 151.4133px, anchored at (104, 104)
- * - Minimum monogram-to-title gap: 64px (8 × 8)
- * - Product name: Instrument Sans 600, bottom-anchored at y = 920 (baseline/box bottom),
- *   left-aligned at x = 104, tight display leading (1.02) and tracking (-0.035em),
- *   sized from 8px grid candidates using the publication 4:3 second-line cost.
- * - Maskable safe zone (W3C / Android 80% centered circle, r = 409.6px):
- *   The inscribed square uses 224px padding (28 × 8, 21.875%) → 576 × 576 safe box
- *   whose four corners sit at sqrt(288² + 288²) = 407.3px < 409.6px from center.
+ * Distinct spatial concepts on the 1024 × 1024 master canvas:
+ * 1. Shared layout inset (padding): 104px (13 × 8 Fibonacci) on all four sides,
+ *    defining the 816 × 816 content layout box.
+ * 2. Glyph descender allowance: lowercase descenders (e.g. "y" in "Big Bad Barry")
+ *    may extend ~10px below the 920px line-box bottom (to y ≈ 930px), leaving 94px
+ *    clear above the bottom canvas edge while keeping all products on one baseline.
+ * 3. Platform maskable safe zone: W3C / Android centered 80% diameter circle
+ *    (radius = 409.6px). A single shared transform (scale 0.72, shift +9, -4 about
+ *    canvas center 512, 512) keeps every visible monogram and glyph pixel inside
+ *    r ≤ 391.5px (~18.1px safety buffer) across the entire reference family.
+ *
+ * Key proportional relationships (exact 1:2:2):
+ * - Layout inset : monogram width = 104 : 208 (1:2)
+ * - Monogram width : shared title font size = 208 : 208 (1:1)
+ * - Monogram preserves native 300:167 viewBox (208 × 115.7867px)
  */
 export const APP_ICON_CONFIG = {
   masterSize: 1024,
-  padding: 104, // 13 × 8
-  maskablePadding: 224, // 28 × 8 (all corners inside r = 409.6px)
+  padding: 104, // Shared layout inset (13 × 8 Fibonacci)
+  contentWidth: 1024 - 104 * 2, // 816px
   monogram: {
     nativeWidth: 300,
     nativeHeight: 167,
-    width: 272, // 34 × 8 = 1/3 of 816px safe width
-    height: (272 * 167) / 300, // 151.4133px
+    width: 208, // 2 × padding (exact 1:2)
+    height: (208 * 167) / 300, // 115.7867px
   },
-  minMonogramTitleGap: 64, // 8 × 8
   typography: {
     fontFamily: "Instrument Sans",
     fontWeight: 600 as const,
-    lineHeight: 1.02,
+    sharedFontSize: 208, // 1 × monogram width (exact 1:1)
+    lineHeight: 1.04, // 216.32px line box height
     letterSpacing: "-0.035em",
+    maxLines: 2,
     opticalClearance: 4,
-    secondLineCost: 4 / 3,
-    candidates: [272, 248, 232, 216, 200, 184, 168, 152, 136, 120, 112] as const,
+    // Fallback sizes used ONLY when an exceptional product name cannot fit
+    // within 2 lines × 816px at the canonical 208px shared size.
+    fallbackSizes: [184, 168, 152, 136, 120, 112] as const,
+  },
+  maskable: {
+    safeCircleRatio: 0.4, // 80% centered diameter circle (r = 409.6px at 1024px)
+    scale: 0.72,
+    offsetX: 9,
+    offsetY: -4,
   },
   sizes: {
     master: 1024,
@@ -169,81 +179,102 @@ async function measureLines(
 
 export interface AppIconTextLayout {
   size: number;
+  usedFallbackTier: boolean;
   lines: readonly string[];
   widths: readonly number[];
   heights: readonly number[];
-  blockHeight: number;
+  lineBoxHeight: number;
+  line1Top: number;
+  line2Top: number;
+  bottomAnchorY: number;
 }
 
 /**
- * Selects the optimal 1- or 2-line arrangement (or 3-line fallback for very long
- * names) using measured Instrument Sans 600 metrics and the publication 4:3
- * second-line cost. Prefers balanced breaks over awkward orphans.
+ * Resolves line breaks on the shared Editorial Signature Grid.
+ *
+ * Always attempts the canonical 208px shared size first:
+ * - Single line when the entire product name fits inside the 816px layout box.
+ * - Otherwise the most optically balanced 2-line word-boundary split (avoiding
+ *   orphan conjunctions/prepositions on line 1).
+ *
+ * Fallback sizes apply ONLY when an exceptional name cannot fit on 2 lines
+ * at 208px. None of the four reference products use a fallback tier.
  */
-export async function selectAppIconTitleLayout(
-  title: string,
-  maxWidth: number,
-  maxHeight: number,
-): Promise<AppIconTextLayout> {
-  const { candidates, secondLineCost, opticalClearance } = APP_ICON_CONFIG.typography;
+export async function resolveAppIconTitleLayout(title: string): Promise<AppIconTextLayout> {
+  const { sharedFontSize, fallbackSizes, lineHeight, opticalClearance } = APP_ICON_CONFIG.typography;
+  const maxWidth = APP_ICON_CONFIG.contentWidth - opticalClearance;
+  const bottomAnchorY = APP_ICON_CONFIG.masterSize - APP_ICON_CONFIG.padding; // 920
   const normalized = title.trim().replace(/\s+/g, " ");
   if (!normalized || normalized.length > 64) {
     throw new Error(`Invalid app icon title: "${title}"`);
   }
+
   const words = normalized.split(" ");
-  const arrangements: string[][] = [[normalized]];
+  const twoLineCandidates: string[][] = [];
   for (let i = 1; i < words.length; i++) {
-    arrangements.push([words.slice(0, i).join(" "), words.slice(i).join(" ")]);
+    twoLineCandidates.push([words.slice(0, i).join(" "), words.slice(i).join(" ")]);
   }
-  if (words.length >= 3) {
-    for (let i = 1; i < words.length - 1; i++) {
-      for (let j = i + 1; j < words.length; j++) {
-        arrangements.push([
-          words.slice(0, i).join(" "),
-          words.slice(i, j).join(" "),
-          words.slice(j).join(" "),
-        ]);
+  const allTexts = [...new Set([normalized, ...twoLineCandidates.flat()])];
+  const orphanPattern = /(?:^|\s)(?:&|a|an|and|at|by|for|in|of|on|or|the|to|with)$/i;
+
+  const trySizes = [sharedFontSize, ...fallbackSizes];
+  for (const size of trySizes) {
+    const measured = await measureLines(allTexts, size);
+    const lineBoxHeight = size * lineHeight;
+    const line2Top = bottomAnchorY - lineBoxHeight;
+    const line1Top = line2Top - lineBoxHeight;
+
+    // 1. Prefer a single line at the shared size when it fits inside the layout box.
+    const single = measured.get(normalized);
+    if (single && single.width <= maxWidth) {
+      return {
+        size,
+        usedFallbackTier: size !== sharedFontSize,
+        lines: [normalized],
+        widths: [single.width],
+        heights: [single.height],
+        lineBoxHeight,
+        line1Top,
+        line2Top,
+        bottomAnchorY,
+      };
+    }
+
+    // 2. Otherwise pick the best balanced 2-line split at this same size.
+    let bestTwo: { lines: string[]; widths: number[]; heights: number[]; score: number } | undefined;
+    for (const pair of twoLineCandidates) {
+      const m0 = measured.get(pair[0]!);
+      const m1 = measured.get(pair[1]!);
+      if (!m0 || !m1) continue;
+      if (m0.width > maxWidth || m1.width > maxWidth) continue;
+      const balance = Math.min(m0.width, m1.width) / Math.max(m0.width, m1.width);
+      const orphanPenalty = orphanPattern.test(pair[0]!) ? 0.85 : 1;
+      const score = balance * orphanPenalty;
+      if (!bestTwo || score > bestTwo.score) {
+        bestTwo = {
+          lines: pair,
+          widths: [m0.width, m1.width],
+          heights: [m0.height, m1.height],
+          score,
+        };
       }
     }
-  }
-  const texts = [...new Set(arrangements.flat())];
-  let best: (AppIconTextLayout & { score: number }) | undefined;
-
-  for (const size of candidates) {
-    if (best && size < best.score) break;
-    const measured = await measureLines(texts, size);
-    for (const lines of arrangements) {
-      const metrics = lines.map((line) => measured.get(line));
-      if (metrics.some((m) => !m || m.width > maxWidth - opticalClearance)) continue;
-      const widths = metrics.map((m) => m!.width);
-      const heights = metrics.map((m) => m!.height);
-      const blockHeight = heights.reduce((a, b) => a + b, 0);
-      if (blockHeight > maxHeight - opticalClearance) continue;
-
-      const balance = Math.min(...widths) / Math.max(...widths);
-      const orphan =
-        lines.length >= 2 &&
-        /(?:^|\s)(?:&|a|an|and|at|by|for|in|of|on|or|the|to|with)$/i.test(lines[lines.length - 2]!);
-      // Strong 1-line preference (4:3 cost), balanced 2-line preference, penalize 3 lines.
-      const linePenalty = lines.length === 1 ? 1 : lines.length === 2 ? secondLineCost : secondLineCost ** 2;
-      const score = (size / linePenalty) * (0.85 + 0.15 * balance) * (orphan ? 0.9 : 1);
-
-      if (!best || score > best.score || (score === best.score && lines.length < best.lines.length)) {
-        best = { size, lines, widths, heights, blockHeight, score };
-      }
+    if (bestTwo) {
+      return {
+        size,
+        usedFallbackTier: size !== sharedFontSize,
+        lines: bestTwo.lines,
+        widths: bestTwo.widths,
+        heights: bestTwo.heights,
+        lineBoxHeight,
+        line1Top,
+        line2Top,
+        bottomAnchorY,
+      };
     }
   }
 
-  if (!best) {
-    throw new Error(`App icon title cannot fit safely: "${title}" (${maxWidth}×${maxHeight}px)`);
-  }
-  return {
-    size: best.size,
-    lines: best.lines,
-    widths: best.widths,
-    heights: best.heights,
-    blockHeight: best.blockHeight,
-  };
+  throw new Error(`App icon title cannot fit safely within 2 lines: "${title}"`);
 }
 
 export interface AppIconRenderOptions {
@@ -254,18 +285,24 @@ export interface AppIconRenderOptions {
 
 export interface AppIconLayoutSpec {
   package: string;
+  grid: "editorial-signature-1-2-2";
   title: string;
   theme: AppIconTheme;
   variant: AppIconVariant;
   canvas: readonly [number, number];
-  safeArea: {
-    padding: number;
+  layoutBox: {
+    inset: number;
     x: number;
     y: number;
     width: number;
     height: number;
-    maskableSafeCircleRadius?: number;
   };
+  maskableTransform: {
+    scale: number;
+    offsetX: number;
+    offsetY: number;
+    safeCircleRadius: number;
+  } | null;
   colors: {
     background: string;
     monogram: string;
@@ -284,12 +321,13 @@ export interface AppIconLayoutSpec {
     lineHeight: number;
     letterSpacing: string;
     size: number;
+    usedFallbackTier: boolean;
     lines: readonly string[];
     lineWidths: readonly number[];
     x: number;
-    y: number;
+    line1Top: number;
+    line2Top: number;
     bottomAnchorY: number;
-    blockHeight: number;
   };
 }
 
@@ -298,9 +336,6 @@ function round(value: number, digits = 2): number {
   return Math.round(value * factor) / factor;
 }
 
-// Compute actual bottom-left optical coordinates in the 1024 master space.
-// Maskable variant uniformly scales the exact inner 816×816 composition into the
-// centered 576×576 square inscribed within Android's 80% safe circle (r = 409.6px).
 export async function computeAppIconLayout(
   options: AppIconRenderOptions,
 ): Promise<{ svg: string; spec: AppIconLayoutSpec }> {
@@ -308,56 +343,32 @@ export async function computeAppIconLayout(
   const variant = options.variant ?? "standard";
   const colors = getAppIconColors(theme);
   const M = APP_ICON_CONFIG.masterSize;
-  const basePad = APP_ICON_CONFIG.padding; // 104
-  const baseBox = M - 2 * basePad; // 816
-  const baseMonoW = APP_ICON_CONFIG.monogram.width; // 272
-  const baseMonoH = APP_ICON_CONFIG.monogram.height; // 151.4133
-  const baseGap = APP_ICON_CONFIG.minMonogramTitleGap; // 64
-  const maxTitleHeight = baseBox - baseMonoH - baseGap;
-
-  // Layout is computed in the canonical standard space so light/dark and
-  // standard/maskable have identical proportions, line breaks, and wrapping.
-  const titleLayout = await selectAppIconTitleLayout(options.title, baseBox, maxTitleHeight);
-
-  const scale =
-    variant === "maskable"
-      ? (M - 2 * APP_ICON_CONFIG.maskablePadding) / baseBox // 576 / 816 = 0.705882...
-      : 1;
-  const effectivePad = variant === "maskable" ? APP_ICON_CONFIG.maskablePadding : basePad;
-  const safeBox = M - 2 * effectivePad;
-
-  const monoX = effectivePad;
-  const monoY = effectivePad;
-  const monoW = baseMonoW * scale;
-  const monoH = baseMonoH * scale;
+  const pad = APP_ICON_CONFIG.padding;
+  const monoW = APP_ICON_CONFIG.monogram.width;
+  const monoH = APP_ICON_CONFIG.monogram.height;
   const logoPaths = loadLogoPaths();
   const logoPathScale = monoW / APP_ICON_CONFIG.monogram.nativeWidth;
 
-  const fontSize = titleLayout.size * scale;
-  const textBottomY = M - effectivePad;
-  const textBlockHeight = titleLayout.blockHeight * scale;
-  const textTopY = textBottomY - textBlockHeight;
+  const layout = await resolveAppIconTitleLayout(options.title);
 
-  // Render pure vector glyph outlines with Satori (zero external font references!).
-  const font = loadDisplayFont();
-  let cursorY = textTopY;
-  const textChildren = titleLayout.lines.map((line, i) => {
-    const top = cursorY;
-    cursorY += titleLayout.heights[i]! * scale;
+  // Single-line names sit flush on the shared final line (line2Top).
+  // Two-line names occupy line1Top and line2Top.
+  const textChildren = layout.lines.map((line, i) => {
+    const top = layout.lines.length === 1 ? layout.line2Top : i === 0 ? layout.line1Top : layout.line2Top;
     return {
       type: "div",
       props: {
         children: line,
         style: {
           position: "absolute",
-          left: effectivePad,
+          left: pad,
           top,
           display: "flex",
           whiteSpace: "nowrap",
           color: colors.title,
           fontFamily: APP_ICON_CONFIG.typography.fontFamily,
           fontWeight: APP_ICON_CONFIG.typography.fontWeight,
-          fontSize,
+          fontSize: layout.size,
           lineHeight: APP_ICON_CONFIG.typography.lineHeight,
           letterSpacing: APP_ICON_CONFIG.typography.letterSpacing,
         },
@@ -365,16 +376,12 @@ export async function computeAppIconLayout(
     };
   });
 
+  const font = loadDisplayFont();
   const textSvg = await satori(
     {
       type: "div",
       props: {
-        style: {
-          display: "flex",
-          width: M,
-          height: M,
-          backgroundColor: "transparent",
-        },
+        style: { display: "flex", width: M, height: M, backgroundColor: "transparent" },
         children: textChildren,
       },
     } as Parameters<typeof satori>[0],
@@ -392,37 +399,48 @@ export async function computeAppIconLayout(
     },
   );
 
-  // Extract pure vector path outlines from Satori's SVG wrapper.
   const glyphPaths = textSvg.slice(textSvg.indexOf(">") + 1, textSvg.lastIndexOf("</svg>"));
-  const monogramGroup = `<g transform="translate(${round(monoX, 3)} ${round(monoY, 3)}) scale(${logoPathScale.toFixed(6)})">${logoPaths.map((d) => `<path d="${d}" fill="${colors.monogram}"/>`).join("")}</g>`;
+  const monogramGroup =
+    `<g transform="translate(${pad} ${pad}) scale(${logoPathScale.toFixed(6)})">` +
+    logoPaths.map((d) => `<path d="${d}" fill="${colors.monogram}"/>`).join("") +
+    `</g>`;
+  const inner = monogramGroup + glyphPaths;
+
+  const isMaskable = variant === "maskable";
+  const { scale, offsetX, offsetY, safeCircleRatio } = APP_ICON_CONFIG.maskable;
+  const content = isMaskable
+    ? `<g transform="translate(${M / 2 + offsetX} ${M / 2 + offsetY}) scale(${scale}) translate(${-M / 2} ${-M / 2})">${inner}</g>`
+    : inner;
 
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" width="${M}" height="${M}" viewBox="0 0 ${M} ${M}" fill="none">` +
     `<rect width="${M}" height="${M}" fill="${colors.background}"/>` +
-    monogramGroup +
-    glyphPaths +
+    content +
     `</svg>`;
 
   const spec: AppIconLayoutSpec = {
     package: pkg.name,
+    grid: "editorial-signature-1-2-2",
     title: options.title.trim().replace(/\s+/g, " "),
     theme,
     variant,
     canvas: [M, M],
-    safeArea: {
-      padding: effectivePad,
-      x: effectivePad,
-      y: effectivePad,
-      width: safeBox,
-      height: safeBox,
-      ...(variant === "maskable" ? { maskableSafeCircleRadius: M * 0.4 } : {}),
+    layoutBox: {
+      inset: pad,
+      x: pad,
+      y: pad,
+      width: APP_ICON_CONFIG.contentWidth,
+      height: APP_ICON_CONFIG.contentWidth,
     },
+    maskableTransform: isMaskable
+      ? { scale, offsetX, offsetY, safeCircleRadius: M * safeCircleRatio }
+      : null,
     colors,
     monogram: {
-      x: round(monoX, 2),
-      y: round(monoY, 2),
-      width: round(monoW, 2),
-      height: round(monoH, 2),
+      x: pad,
+      y: pad,
+      width: monoW,
+      height: round(monoH, 4),
       nativeViewBox: [APP_ICON_CONFIG.monogram.nativeWidth, APP_ICON_CONFIG.monogram.nativeHeight],
     },
     text: {
@@ -430,13 +448,14 @@ export async function computeAppIconLayout(
       fontWeight: APP_ICON_CONFIG.typography.fontWeight,
       lineHeight: APP_ICON_CONFIG.typography.lineHeight,
       letterSpacing: APP_ICON_CONFIG.typography.letterSpacing,
-      size: round(fontSize, 2),
-      lines: titleLayout.lines,
-      lineWidths: titleLayout.widths.map((w) => round(w * scale, 2)),
-      x: effectivePad,
-      y: round(textTopY, 2),
-      bottomAnchorY: textBottomY,
-      blockHeight: round(textBlockHeight, 2),
+      size: layout.size,
+      usedFallbackTier: layout.usedFallbackTier,
+      lines: layout.lines,
+      lineWidths: layout.widths.map((w) => round(w, 2)),
+      x: pad,
+      line1Top: round(layout.line1Top, 2),
+      line2Top: round(layout.line2Top, 2),
+      bottomAnchorY: layout.bottomAnchorY,
     },
   };
 

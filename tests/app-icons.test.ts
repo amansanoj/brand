@@ -28,7 +28,6 @@ function decodePng(buf: Buffer) {
   let offset = 8;
   let width = 0;
   let height = 0;
-  let bitDepth = 0;
   let colorType = 0;
   const idat: Buffer[] = [];
   while (offset < buf.length) {
@@ -38,7 +37,6 @@ function decodePng(buf: Buffer) {
     if (type === "IHDR") {
       width = data.readUInt32BE(0);
       height = data.readUInt32BE(4);
-      bitDepth = data[8]!;
       colorType = data[9]!;
     } else if (type === "IDAT") {
       idat.push(data);
@@ -83,7 +81,17 @@ function hexToRgb(hex: string): [number, number, number] {
   return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
 }
 
-describe("Canonical application icon system", () => {
+describe("Canonical application icon system (Editorial Signature Grid 1:2:2)", () => {
+  test("enforces exact 1:2:2 padding, monogram, and title relationships", () => {
+    expect(APP_ICON_CONFIG.padding).toBe(104);
+    expect(APP_ICON_CONFIG.monogram.width).toBe(208);
+    expect(APP_ICON_CONFIG.typography.sharedFontSize).toBe(208);
+    expect(APP_ICON_CONFIG.monogram.width / APP_ICON_CONFIG.padding).toBe(2);
+    expect(APP_ICON_CONFIG.typography.sharedFontSize / APP_ICON_CONFIG.monogram.width).toBe(1);
+    expect(APP_ICON_CONFIG.monogram.width / APP_ICON_CONFIG.monogram.height).toBeCloseTo(300 / 167, 10);
+    expect(APP_ICON_CONFIG.typography.lineHeight).toBe(1.04);
+  });
+
   test("uses exact canonical Brand token colors with zero duplication", () => {
     expect(getAppIconColors("dark")).toEqual({
       background: tokens.color.hex.dark.base.background,
@@ -97,21 +105,40 @@ describe("Canonical application icon system", () => {
     });
   });
 
+  test("all four reference products share identical font size, baselines, and layout box without fallbacks", async () => {
+    const layouts = await Promise.all(
+      REFERENCE_APP_ICONS.map((ref) =>
+        computeAppIconLayout({ title: ref.name, theme: "dark", variant: "standard" }),
+      ),
+    );
+    const first = layouts[0]!.spec;
+    for (const { spec } of layouts) {
+      expect(spec.grid).toBe("editorial-signature-1-2-2");
+      expect(spec.layoutBox).toEqual(first.layoutBox);
+      expect(spec.monogram).toEqual(first.monogram);
+      expect(spec.text.size).toBe(208);
+      expect(spec.text.usedFallbackTier).toBe(false);
+      expect(spec.text.line1Top).toBe(first.text.line1Top);
+      expect(spec.text.line2Top).toBe(first.text.line2Top);
+      expect(spec.text.bottomAnchorY).toBe(920);
+      expect(Math.max(...spec.text.lineWidths)).toBeLessThanOrEqual(APP_ICON_CONFIG.contentWidth - 4);
+    }
+
+    // Verify expected canonical line breaks for the reference family
+    expect(layouts[0]!.spec.text.lines).toEqual(["Brand"]);
+    expect(layouts[1]!.spec.text.lines).toEqual(["OG", "Studio"]);
+    expect(layouts[2]!.spec.text.lines).toEqual(["Portfolio"]);
+    expect(layouts[3]!.spec.text.lines).toEqual(["Big Bad", "Barry"]);
+  });
+
   test("preserves identical geometry and typography between dark and light variants", async () => {
     for (const ref of REFERENCE_APP_ICONS) {
       const dark = await computeAppIconLayout({ title: ref.name, theme: "dark", variant: "standard" });
       const light = await computeAppIconLayout({ title: ref.name, theme: "light", variant: "standard" });
       expect(dark.spec.monogram).toEqual(light.spec.monogram);
       expect(dark.spec.text).toEqual(light.spec.text);
-      expect(dark.spec.safeArea).toEqual(light.spec.safeArea);
-      expect(dark.spec.monogram.width / dark.spec.monogram.height).toBeCloseTo(300 / 167, 3);
+      expect(dark.spec.layoutBox).toEqual(light.spec.layoutBox);
     }
-  });
-
-  test("Big Bad Barry wraps into a balanced two-line arrangement", async () => {
-    const res = await computeAppIconLayout({ title: "Big Bad Barry", theme: "dark", variant: "standard" });
-    expect(res.spec.text.lines).toEqual(["Big Bad", "Barry"]);
-    expect(res.spec.text.size).toBeGreaterThanOrEqual(200);
   });
 
   test("SVG masters are self-contained vector outlines with no external font or image references", async () => {
@@ -146,10 +173,35 @@ describe("Canonical application icon system", () => {
     }
   });
 
-  test("all maskable 512x512 icons keep every foreground pixel strictly inside the 80% safe circle", async () => {
+  test("standard icons keep all ink strictly inside canvas bounds including descenders", async () => {
+    for (const ref of REFERENCE_APP_ICONS) {
+      const { svg, spec } = await computeAppIconLayout({ title: ref.name, theme: "dark", variant: "standard" });
+      const img = decodePng(rasterizeSvg(svg, 512));
+      const bg = hexToRgb(spec.colors.background);
+      for (let y = 0; y < 512; y++) {
+        for (let x = 0; x < 512; x++) {
+          const c = img.rgb(x, y);
+          const isInk = Math.max(Math.abs(c[0] - bg[0]), Math.abs(c[1] - bg[1]), Math.abs(c[2] - bg[2])) > 4;
+          if (!isInk) continue;
+          // At 512px scale, keep at least 36px (72px at 1024px) clear of every canvas edge
+          if (x < 36 || x >= 476 || y < 36 || y >= 476) {
+            throw new Error(`Ink near canvas edge for ${ref.name} at (${x}, ${y}) on 512px canvas`);
+          }
+        }
+      }
+    }
+  });
+
+  test("all maskable 512x512 icons use one shared transform and stay strictly inside the 80% safe circle", async () => {
     for (const ref of REFERENCE_APP_ICONS) {
       for (const theme of ["dark", "light"] as const) {
         const { svg, spec } = await computeAppIconLayout({ title: ref.name, theme, variant: "maskable" });
+        expect(spec.maskableTransform).toEqual({
+          scale: 0.72,
+          offsetX: 9,
+          offsetY: -4,
+          safeCircleRadius: 409.6,
+        });
         const img = decodePng(rasterizeSvg(svg, 512));
         expect(img.width).toBe(512);
         expect(img.height).toBe(512);
