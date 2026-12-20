@@ -219,6 +219,71 @@ for (const route of ROUTES) {
   }
 }
 
+// Verify modal keyboard focus containment on /patterns/cards-overlays/
+async function verifyModalFocus() {
+  await cdp("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false });
+  await goto("/patterns/cards-overlays/");
+  await new Promise((r) => setTimeout(r, 250));
+
+  const pressKey = async (key, code, keyCode, modifiers = 0) => {
+    await cdp("Input.dispatchKeyEvent", { type: "keyDown", key, code, windowsVirtualKeyCode: keyCode, nativeVirtualKeyCode: keyCode, modifiers });
+    await cdp("Input.dispatchKeyEvent", { type: "keyUp", key, code, windowsVirtualKeyCode: keyCode, nativeVirtualKeyCode: keyCode, modifiers });
+    await new Promise((r) => setTimeout(r, 80));
+  };
+  const activeInfo = () => evalJs(`(() => {
+    const el = document.activeElement;
+    const d = document.querySelector('dialog');
+    return {
+      dialogOpen: !!d?.open,
+      tag: el?.tagName,
+      label: (el?.getAttribute('aria-label') || el?.textContent || '').trim(),
+      insideDialog: !!(d && el && d.contains(el)),
+      labelledby: d?.getAttribute('aria-labelledby') || '',
+      describedby: d?.getAttribute('aria-describedby') || '',
+    };
+  })()`);
+
+  // Open via trigger button
+  await evalJs(`Array.from(document.querySelectorAll('button')).find(b => b.textContent?.includes('Open confirmation dialog'))?.click()`);
+  await new Promise((r) => setTimeout(r, 120));
+  const seq = [];
+  seq.push(await activeInfo());
+  for (let i = 0; i < 4; i++) {
+    await pressKey("Tab", "Tab", 9, 0);
+    seq.push(await activeInfo());
+  }
+  await pressKey("Tab", "Tab", 9, 8); // Shift+Tab from first -> last
+  const reverseWrap = await activeInfo();
+
+  if (!seq[0].dialogOpen || !seq[0].labelledby || !seq[0].describedby) {
+    failures.push(`MODAL_ATTRS: ${JSON.stringify(seq[0])}`);
+  }
+  const expectedLabels = ["Close dialog", "Cancel", "Reset", "Close dialog", "Cancel"];
+  const actualLabels = seq.map((s) => s.label);
+  if (actualLabels.join("|") !== expectedLabels.join("|") || seq.some((s) => !s.insideDialog)) {
+    failures.push(`MODAL_FORWARD_TRAP: got ${JSON.stringify(actualLabels)}, expected ${JSON.stringify(expectedLabels)}`);
+  }
+  if (!reverseWrap.insideDialog || reverseWrap.label !== "Close dialog") {
+    failures.push(`MODAL_REVERSE_CHECK_1: got ${JSON.stringify(reverseWrap)}`);
+  }
+  await pressKey("Tab", "Tab", 9, 8); // Shift+Tab from Close dialog -> Reset
+  const reverseToLast = await activeInfo();
+  if (!reverseToLast.insideDialog || reverseToLast.label !== "Reset") {
+    failures.push(`MODAL_REVERSE_WRAP: got ${JSON.stringify(reverseToLast)}`);
+  }
+
+  // Escape dismissal & focus restoration
+  await pressKey("Escape", "Escape", 27, 0);
+  await new Promise((r) => setTimeout(r, 120));
+  const afterEsc = await activeInfo();
+  if (afterEsc.dialogOpen || afterEsc.label !== "Open confirmation dialog") {
+    failures.push(`MODAL_ESCAPE_RESTORE: got ${JSON.stringify(afterEsc)}`);
+  }
+  return { forward: actualLabels, reverseFromFirst: reverseToLast.label, afterEsc };
+}
+
+const modalFocus = await verifyModalFocus();
+
 // Capture key mobile screenshots (dark mode, 390x844 iPhone 15)
 if (SHOTS_DIR) {
   await cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
@@ -235,12 +300,14 @@ if (SHOTS_DIR) {
   }
 }
 
-console.log(JSON.stringify({ routes: ROUTES.length, viewports: VIEWPORTS.length, checks, failures, consoleErrors, failedRequests }, null, 2));
+console.log(JSON.stringify({ routes: ROUTES.length, viewports: VIEWPORTS.length, checks, modalFocus, failures, consoleErrors, failedRequests }, null, 2));
 
 ws.close();
 chrome.kill();
 server.close();
-fs.rmSync(userDataDir, { recursive: true, force: true });
+try {
+  fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 });
+} catch {}
 if (failures.length || consoleErrors.length || failedRequests.length) {
   process.exit(1);
 }

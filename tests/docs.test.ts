@@ -62,11 +62,17 @@ describe("Fumadocs enterprise documentation build", () => {
     }
   });
 
-  test("static search index contains / prefixed URLs across sections", () => {
+  test("static search index contains / prefixed URLs across sections without specimen JSX tags", () => {
     const raw = readFileSync(join(distDir, "api/search.json"), "utf8");
     expect(() => JSON.parse(raw)).not.toThrow();
     expect(raw).toContain("/foundations/colors");
     expect(raw).toContain("/agents/instructions");
+    expect(raw).not.toContain("<ElevationMotionSpecimens");
+    expect(raw).not.toContain("<ColorPalette");
+    expect(raw).not.toContain("<LayoutSpecimens");
+    expect(raw).not.toContain("<ContrastChecker");
+    expect(raw).not.toContain("<ComponentSpecimens");
+    expect(raw).not.toContain("<TokenExplorer");
   });
 
   test("canonical tokens.json in docs/dist matches root tokens.json byte-for-byte", () => {

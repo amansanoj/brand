@@ -152,13 +152,13 @@ Do not introduce nested implementation prefixes such as `/llms.mdx/`. Ensure `ex
 
 ## Adoption checklist for future documentation sites
 
-- [ ] Install `@amansanoj/brand`, `astro`, `@fumadocs/astro`, `fumadocs-core`, `fumadocs-ui`, `tailwindcss`, `@tailwindcss/vite` and `@phosphor-icons/react`.
-- [ ] Sync `globals.css`, `tokens.json`, `assets/logo.svg` and system-theme favicons (`favicon-light.svg`, `favicon-dark.svg`) in `prebuild`.
-- [ ] Copy `global.css` token mappings, typography hierarchy, gold search highlights and reduced-motion rules without regenerating or aliasing brand colors.
-- [ ] Wire `BrandLogo` at `h-3.5 w-auto` with the concise product label in `layout.shared.tsx`.
-- [ ] Include the inline pre-paint theme script and `prefers-color-scheme` favicon sync in `Layout.astro`.
-- [ ] Configure static search (`/api/search.json`) and verify gold highlighting plus `Cmd+K` / `Ctrl+K` navigation.
-- [ ] Emit `/llms.txt`, `/llms-full.txt`, `/{section}/llms-full.txt` and flat `.md` exports from one authoritative `meta.json` page tree.
-- [ ] Configure `404.html` with `Page not found`, `Back to overview`, `Search documentation`, `noindex, follow` and `/og.png`.
-- [ ] Verify sentence case, zero skipped heading levels, zero em-dash clutter and dynamic counts in specimens.
-- [ ] Run `verify-dist.mjs`, all-route responsive sweep (`320px–1920px`, light and dark) and `bun test` before deploying.
+- Install `@amansanoj/brand`, `astro`, `@fumadocs/astro`, `fumadocs-core`, `fumadocs-ui`, `tailwindcss`, `@tailwindcss/vite` and `@phosphor-icons/react`.
+- Sync `globals.css`, `tokens.json`, `assets/logo.svg` and system-theme favicons (`favicon-light.svg`, `favicon-dark.svg`) in `prebuild`.
+- Copy `global.css` token mappings, typography hierarchy, gold search highlights and reduced-motion rules without regenerating or aliasing brand colors.
+- Wire `BrandLogo` at `h-3.5 w-auto` with the concise product label in `layout.shared.tsx`.
+- Include the inline pre-paint theme script and `prefers-color-scheme` favicon sync in `Layout.astro`.
+- Configure static search (`/api/search.json`) and verify gold highlighting plus `Cmd+K` / `Ctrl+K` navigation.
+- Emit `/llms.txt`, `/llms-full.txt`, `/{section}/llms-full.txt` and flat `.md` exports from one authoritative `meta.json` page tree.
+- Configure `404.html` with `Page not found`, `Back to overview`, `Search documentation`, `noindex, follow` and `/og.png`.
+- Verify sentence case, zero skipped heading levels, zero em-dash clutter and dynamic counts in specimens.
+- Run `verify-dist.mjs`, all-route responsive sweep (`320px–1920px`, light and dark) and `bun test` before deploying.

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   ArrowRight,
   CaretRight,
@@ -369,26 +369,50 @@ function FormsShowcase() {
 }
 
 function CardsOverlaysShowcase() {
-  const [dialogOpen, setDialogOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    if (!dialogOpen) return;
+  function openDialog() {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
     closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setDialogOpen(false);
-        requestAnimationFrame(() => triggerRef.current?.focus());
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [dialogOpen]);
+  }
 
   function closeDialog() {
-    setDialogOpen(false);
-    requestAnimationFrame(() => triggerRef.current?.focus());
+    dialogRef.current?.close();
+  }
+
+  function handleDialogClose() {
+    triggerRef.current?.focus();
+  }
+
+  function handleDialogClick(e: React.MouseEvent<HTMLDialogElement>) {
+    if (e.target === e.currentTarget) {
+      closeDialog();
+    }
+  }
+
+  function handleDialogKeyDown(e: React.KeyboardEvent<HTMLDialogElement>) {
+    if (e.key !== "Tab") return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const focusables = Array.from(
+      dialog.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((el) => el.offsetParent !== null);
+    if (focusables.length === 0) return;
+    const first = focusables[0]!;
+    const last = focusables[focusables.length - 1]!;
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   }
 
   return (
@@ -405,7 +429,7 @@ function CardsOverlaysShowcase() {
             <button
               ref={triggerRef}
               type="button"
-              onClick={() => setDialogOpen(true)}
+              onClick={openDialog}
               className="mt-3 inline-flex h-8 items-center rounded-md border border-fd-border bg-fd-background px-3 text-xs font-medium text-fd-foreground transition-colors hover:border-fd-primary/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
             >
               Open confirmation dialog
@@ -418,53 +442,51 @@ function CardsOverlaysShowcase() {
           />
         </div>
 
-        {dialogOpen && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="specimen-dialog-title"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) closeDialog();
-            }}
-          >
-            <div className="w-full max-w-sm rounded-xl border border-fd-border bg-fd-background p-5 shadow-lg">
-              <div className="flex items-start justify-between gap-2">
-                <h2 id="specimen-dialog-title" className="font-display text-sm font-semibold text-fd-foreground">
-                  Reset theme preference?
-                </h2>
-                <button
-                  ref={closeRef}
-                  type="button"
-                  aria-label="Close dialog"
-                  onClick={closeDialog}
-                  className="rounded-md p-1 text-fd-muted-foreground hover:bg-fd-secondary hover:text-fd-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)]"
-                >
-                  <X size={15} weight="regular" aria-hidden="true" />
-                </button>
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-fd-muted-foreground">
-                This restores system color-scheme tracking across all pages. Press Escape to cancel.
-              </p>
-              <div className="mt-4 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={closeDialog}
-                  className="h-8 rounded-md border border-fd-border px-3 text-xs font-medium text-fd-foreground hover:bg-fd-secondary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)]"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={closeDialog}
-                  className="h-8 rounded-md bg-[var(--primary)] px-3 text-xs font-medium text-[var(--primary-foreground)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)]"
-                >
-                  Reset
-                </button>
-              </div>
+        <dialog
+          ref={dialogRef}
+          aria-labelledby="specimen-dialog-title"
+          aria-describedby="specimen-dialog-desc"
+          onClose={handleDialogClose}
+          onClick={handleDialogClick}
+          onKeyDown={handleDialogKeyDown}
+          className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-xl border border-fd-border bg-fd-background p-0 text-fd-foreground shadow-lg backdrop:bg-black/45"
+        >
+          <div className="p-5">
+            <div className="flex items-start justify-between gap-2">
+              <h2 id="specimen-dialog-title" className="font-display text-sm font-semibold text-fd-foreground">
+                Reset theme preference?
+              </h2>
+              <button
+                ref={closeRef}
+                type="button"
+                aria-label="Close dialog"
+                onClick={closeDialog}
+                className="rounded-md p-1 text-fd-muted-foreground hover:bg-fd-secondary hover:text-fd-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)]"
+              >
+                <X size={15} weight="regular" aria-hidden="true" />
+              </button>
+            </div>
+            <p id="specimen-dialog-desc" className="mt-1.5 text-xs leading-relaxed text-fd-muted-foreground">
+              This restores system color-scheme tracking across all pages. Press Escape to cancel.
+            </p>
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={closeDialog}
+                className="h-8 rounded-md border border-fd-border px-3 text-xs font-medium text-fd-foreground hover:bg-fd-secondary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)]"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={closeDialog}
+                className="h-8 rounded-md bg-[var(--primary)] px-3 text-xs font-medium text-[var(--primary-foreground)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)]"
+              >
+                Reset
+              </button>
             </div>
           </div>
-        )}
+        </dialog>
       </SpecimenFigure>
 
       <DoDontComparison
