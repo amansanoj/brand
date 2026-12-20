@@ -8,7 +8,7 @@ The typography system pairs three typefaces (**Instrument Sans**, **Geist** and 
 
 ## Typeface roles
 
-| Token | Font Family | Primary Use |
+| Token | Font family | Primary use |
 | --- | --- | --- |
 | `--font-display` | `'Instrument Sans', sans-serif` | Page titles, section headings, and high-emphasis display labels |
 | `--font-body` | `'Geist', sans-serif` | Body prose, navigation, form labels, buttons, and UI controls |
@@ -24,7 +24,7 @@ Test font families, sizes, weights, line heights, and tracking directly below. A
 
 Use the canonical `typography.size`, `weight`, `lineHeight`, and `letterSpacing` tokens consistently across surfaces:
 
-| UI Role | Recommended Size | Weight | Line Height | Tracking |
+| UI role | Recommended size | Weight | Line height | Tracking |
 | --- | --- | --- | --- | --- |
 | Page title (`h1`) | `3xl`–`4xl` (`1.875rem`–`2.25rem`) | `semibold` (`600`) or `bold` (`700`) | `tight` (`1.2`) | `tight` (`-0.03em`) |
 | Section heading (`h2`) | `xl`–`2xl` (`1.25rem`–`1.5rem`) | `semibold` (`600`) | `tight` (`1.2`) | `tight` (`-0.03em`) |
@@ -39,3 +39,4 @@ Use the canonical `typography.size`, `weight`, `lineHeight`, and `letterSpacing`
 - **Avoid tight tracking on small sizes:** Reserve `letterSpacing.tight` (`-0.03em`) for display headings (`xl` / `1.25rem` and above). Body text and small UI labels should stay at `0em`.
 - **Use tabular numerals for data:** Apply `font-variant-numeric: tabular-nums` (`tabular-nums` in Tailwind) on contrast ratios, token values, and version numbers so columns align vertically.
 - **Maintain readable minimums:** Keep primary body copy at `1rem` (`16px`) on mobile and desktop; reserve `xs` (`12px`) for secondary metadata, table headers, and code badges.
+- **Documentation reading scale:** Long-form documentation sites adopt a slightly looser reading rhythm on top of these package tokens (`h1`: `32px / 1.2`, `h2`: `24px / 1.3`, `h3`: `20px / 1.35`, body: `16px / 1.65`, heading tracking `-0.02em`). See [Documentation design](/guidelines/documentation-design/).

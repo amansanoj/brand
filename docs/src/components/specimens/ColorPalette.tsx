@@ -137,13 +137,13 @@ export function ColorPalette() {
       </div>
 
       {/* Part 1: Theme-Aware Base Tokens */}
-      <section className="space-y-3" aria-label="Theme Base Tokens">
+      <section className="space-y-3" aria-label="Theme base tokens">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="font-display text-sm font-semibold text-fd-foreground">
-            Theme Base Tokens
+            Theme base tokens
           </h3>
           <span className="text-xs text-fd-muted-foreground">
-            {preview === "compare" ? "Light vs. Dark canvas" : `${activeTheme === "dark" ? "Dark" : "Light"} canvas`} · click any swatch to copy
+            {preview === "compare" ? "Light vs. dark canvas" : `${activeTheme === "dark" ? "Dark" : "Light"} canvas`} · click any swatch to copy
           </span>
         </div>
 
@@ -218,10 +218,10 @@ export function ColorPalette() {
       </section>
 
       {/* Part 2: Tailwind-Style 50-950 Shade Matrix */}
-      <section className="space-y-3 border-t border-fd-border pt-6" aria-label="50 to 950 Shade Matrix">
+      <section className="space-y-3 border-t border-fd-border pt-6" aria-label="50 to 950 shade scales">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="font-display text-sm font-semibold text-fd-foreground">
-            50–950 Shade Scales
+            50–950 shade scales
           </h3>
           <span className="text-xs text-fd-muted-foreground">
             Identical in light and dark · click any swatch to copy
@@ -392,7 +392,7 @@ export function ColorPalette() {
               color: exampleTokens.base.background,
             }}
           >
-            Primary Action
+            Primary action
           </span>
           <span
             className="rounded-md px-3 py-1.5 text-xs font-semibold"
@@ -401,7 +401,7 @@ export function ColorPalette() {
               color: "#1a1a1a",
             }}
           >
-            Secondary Gold Surface
+            Secondary gold surface
           </span>
           <span
             className="rounded-md px-3 py-1.5 text-xs font-medium"
@@ -415,7 +415,7 @@ export function ColorPalette() {
               outlineOffset: "2px",
             }}
           >
-            Focus Ring
+            Focus ring
           </span>
         </div>
       </SpecimenFigure>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowCounterClockwise } from "@phosphor-icons/react";
-import { tokens } from "@/lib/tokens";
+import { getAllExplorerTokens, tokens } from "@/lib/tokens";
 import {
   CopyActionButton,
   SegmentedControl,
@@ -50,13 +50,14 @@ const FONT_META: Record<
 };
 
 export function TypographyPlayground() {
+  const totalTokenCount = getAllExplorerTokens().length;
   const [family, setFamily] = useState<FontKey>("display");
   const [sizePx, setSizePx] = useState(30);
   const [weight, setWeight] = useState(600);
   const [lineHeight, setLineHeight] = useState(1.2);
   const [tracking, setTracking] = useState(-0.03);
   const [sample, setSample] = useState(
-    "Sphinx of black quartz, judge my vow — 0123456789.",
+    "Sphinx of black quartz, judge my vow. 0123456789.",
   );
 
   if (!tokens?.typography) {
@@ -186,7 +187,7 @@ export function TypographyPlayground() {
       {/* Typeface Comparison */}
       <section className="space-y-2">
         <h3 className="font-display text-sm font-semibold text-fd-foreground">
-          Typeface Comparison
+          Typeface comparison
         </h3>
         <SpecimenFigure stageClassName="divide-y divide-fd-border/60 p-0 sm:p-0">
           {(Object.keys(FONT_META) as FontKey[]).map((key) => {
@@ -194,14 +195,14 @@ export function TypographyPlayground() {
             return (
               <div key={key} className="space-y-1.5 px-4 py-4 sm:px-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 font-mono text-[11px] text-fd-muted-foreground">
-                  <span>{item.cssVar} — {item.name}</span>
+                  <span>{item.cssVar}: {item.name}</span>
                   <span>{item.role}</span>
                 </div>
                 <p
                   className="text-lg text-fd-foreground"
                   style={{ fontFamily: item.stack }}
                 >
-                  Design tokens align typography across 123 canonical definitions — 0123456789.
+                  Design tokens align typography across {totalTokenCount} canonical definitions: 0123456789.
                 </p>
               </div>
             );
@@ -212,7 +213,7 @@ export function TypographyPlayground() {
       {/* Realistic Editorial & Interface Hierarchy */}
       <section className="space-y-2">
         <h3 className="font-display text-sm font-semibold text-fd-foreground">
-          Editorial &amp; Interface Hierarchy
+          Editorial and interface hierarchy
         </h3>
         <SpecimenFigure stageClassName="space-y-4">
           <div className="space-y-1.5">
@@ -308,7 +309,7 @@ export function TypographyPlayground() {
       {/* Line Height Comparison */}
       <section className="space-y-2">
         <h3 className="font-display text-sm font-semibold text-fd-foreground">
-          Line Height (typography.lineHeight)
+          Line height (typography.lineHeight)
         </h3>
         <SpecimenFigure stageClassName="grid gap-5 md:grid-cols-3">
           {Object.entries(tokens.typography.lineHeight).map(([name, val]) => (
@@ -331,7 +332,7 @@ export function TypographyPlayground() {
       {/* Canonical Type Scale — rendered at ACTUAL intended sizes, zero ellipses */}
       <section className="space-y-2">
         <h3 className="font-display text-sm font-semibold text-fd-foreground">
-          Canonical Type Scale (typography.size)
+          Canonical type scale (typography.size)
         </h3>
         <SpecimenFigure stageClassName="divide-y divide-fd-border/60 p-0 sm:p-0">
           {Object.entries(tokens.typography.size).map(([name, val]) => (

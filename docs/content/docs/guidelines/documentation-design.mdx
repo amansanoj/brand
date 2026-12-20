@@ -4,53 +4,93 @@ description: "Canonical visual, editorial, technical and machine-readable specif
 icon: "FileText"
 ---
 
-This specification defines the canonical standard for Aman Sanoj documentation websites. The `brand.amansanoj.com` site is its living reference implementation so future projects (including `repo-og-generator`) can adopt the same architecture without reinventing layout, theming or machine-readable endpoints.
+This specification defines the canonical standard for Aman Sanoj documentation websites. The `brand.amansanoj.com` site is its living reference implementation so future projects (including `repo-og-generator`) can adopt the same shell, visual language, accessibility baseline and machine-readable endpoints without guessing.
 
 ## Architectural layers
 
 Three distinct layers govern the ecosystem:
 
-1. **`@amansanoj/brand` (package):** Framework-independent design foundations, tokens, typography definitions, SVG monogram and visual identity rules.
-2. **Brand documentation (this site):** The canonical documentation reference implementation built on Astro and Fumadocs.
-3. **Consumer documentation:** Product-specific content, interactive tools and API references built upon this reference implementation.
+1. **`@amansanoj/brand` (package):** Framework-independent design foundation containing canonical tokens, stylesheets, typography definitions, SVG monogram and visual identity rules. Never couple this package to Astro, Fumadocs, React or Tailwind beyond its intentional public exports.
+2. **Brand documentation (this site):** Canonical reference implementation for documentation websites, combining Astro, Fumadocs, semantic token mapping, editorial conventions, interactive specimens and static build verification.
+3. **Consumer documentation:** Product-specific content, interactive tools and API references built on top of this reference implementation.
 
-## Visual standards
+## Governance tiers
 
-- **Layout shell:** Native Fumadocs `spacious` layout (`DocsLayout`, `DocsPage`, `style: "clerk"` table of contents) with `--fd-layout-width: 1436px`.
-- **Navigation identity:** Official AS monogram (`BrandLogo`, `viewBox="0 0 300 167"`, `fill="currentColor"`, `aria-hidden="true"`) at `h-3.5 w-auto` paired with the concise product label (`Brand` on this site) in `Instrument Sans` semibold.
-- **Typography hierarchy:**
-  - Page title (`#nd-page h1`): `32px` (`2rem`), `line-height: 1.2`, `font-weight: 700`, `Instrument Sans` (`--font-display`, `-0.02em` tracking).
-  - Section heading (`.prose h2`): `24px` (`1.5rem`), `line-height: 1.3`, `font-weight: 600`, `Instrument Sans`.
-  - Subsection heading (`.prose h3`): `20px` (`1.25rem`), `line-height: 1.35`, `font-weight: 600`, `Instrument Sans`.
-  - Body text (`.prose`): `16px` (`1rem`), `line-height: 1.65`, `Geist` (`--font-sans`).
-  - Code, tokens and tabular numbers: `Geist Mono` (`--font-mono`). Table inline code uses `white-space: nowrap` inside scrollable containers so identifiers never wrap mid-token.
-- **Color hierarchy (~60/30/10 composition, ~80:20 chromatic balance):**
-  - **Primary blue (`--primary`: `#263450` light / `#afbdd9` dark):** Navigation selection, active table of contents, links, focus indicators, primary actions and `info` status.
-  - **Secondary gold (`--secondary`: `#f0a133` dark / `--secondary-800`: `#5f3a07` light):** Search result highlights (`::highlight(fd-search)`), inline `<mark>` highlights, text selection (`::selection`), `idea` callouts, prose link hover underlines and the 80:20 brand ratio bar.
-  - **Semantic colors (`--success`, `--warning`, `--destructive`, `--info`):** Mapped directly to Fumadocs `--color-fd-*` tokens. Brand secondary and semantic warning serve distinct roles and must not be used interchangeably.
-  - **Neutrals (`--background`, `--text`, shade scales):** Canvas, surfaces, borders and ordinary body copy.
+Every rule in this specification belongs to one of four tiers:
+
+1. **Mandatory brand requirements:** Four canonical color families (`text`, `background`, `primary`, `secondary`), exact approved OKLCH values, no retired v3 burgundy/rose palette or `accent` tokens, ~80/20 blue-to-gold emphasis, three typefaces (`Instrument Sans`, `Geist`, `Geist Mono`), AS monogram `300:167` geometry, light/dark `:root`/`.dark` theming and WCAG 2.2 contrast rules.
+2. **Mandatory documentation conventions:** Reading hierarchy (`32px / 24px / 20px / 16px`), sentence-case headings and UI labels, navigation monogram scale (`h-3.5 w-auto`), pre-paint theme script, system-theme favicons, metadata identity conventions, minimal `404` recovery shell, flat `.md` machine-readable endpoints and single-source navigation ordering.
+3. **Recommended implementation practices:** Native Fumadocs `spacious` layout, `clerk` TOC style, Phosphor icons via alias/plugin replacing bundled Lucide icons, `MarkdownCopyButton` / `ViewOptionsPopover` page actions, `verify-dist.mjs` build gate and `bun test` regression checks.
+4. **Legitimate product-specific choices:** Navigation label, section taxonomy, interactive specimens, custom API endpoints, search placeholder text and repository links.
+
+## Layout geometry and shell
+
+Built on native Fumadocs `spacious` (`DocsLayout`, `DocsPage`, `tableOfContent={{ style: "clerk" }}`) with `--fd-layout-width: 1436px`. Measured rendered geometry at `1440 × 900`:
+
+| Region | Measured value | Notes |
+| --- | --- | --- |
+| Max layout container | `1436px` | Set via `--fd-layout-width: 1436px` on `:root` |
+| Sidebar | `268px` | Native collapsible sidebar with search trigger (`⌘K` / `Ctrl+K`) |
+| Main reading column (`#nd-page`) | `760px` | Deliberately accommodates wide tables and interactive specimens |
+| Table of contents (`#nd-toc`) | `304px` | Native `clerk` style with active primary-blue indicator |
+| Header monogram (`BrandLogo`) | `25.1px × 14px` | `h-3.5 w-auto`, preserving exact `300:167` aspect ratio |
+| Header wordmark | `15px`, `600`, `Instrument Sans` | Concise product label (`Brand` on this site) |
 
 <Callout type="idea" title="Prefer native Fumadocs components">
-  Use native Fumadocs components (`Callout`, `Tabs`, `Steps`, `Files`, `TypeTable`, `MarkdownCopyButton`, `ViewOptionsPopover`) before introducing custom wrappers. Reserve custom React components for interactive domain specimens.
+  Use native Fumadocs components (`Callout`, `Tabs`, `Steps`, `Files`, `TypeTable`, `Card`, `Cards`, `MarkdownCopyButton`, `ViewOptionsPopover`, `EditOnGitHub`, `PageLastUpdate`) before creating custom wrappers. Reserve custom React components for domain-specific specimens and interactive tools.
 </Callout>
+
+## Typography hierarchy
+
+Fonts load from Google Fonts via `@amansanoj/brand/globals.css` (`Instrument Sans`, `Geist`, `Geist Mono`). Keep `@fontsource/*` in `devDependencies` only for deterministic offline OG PNG rendering.
+
+| Role | Size | Weight | Line height | Tracking | Font |
+| --- | --- | --- | --- | --- | --- |
+| Page title (`#nd-page h1`) | `32px` (`2rem`) | `700` | `1.2` | `-0.02em` | `Instrument Sans` |
+| Section heading (`.prose h2`) | `24px` (`1.5rem`) | `600` | `1.3` | `-0.02em` | `Instrument Sans` |
+| Subsection heading (`.prose h3`) | `20px` (`1.25rem`) | `600` | `1.35` | `-0.02em` | `Instrument Sans` |
+| Body copy (`.prose`) | `16px` (`1rem`) | `400` | `1.65` | `0em` | `Geist` |
+| Code, tokens and tabular metrics | `13px` inline / `tabular-nums` | `400` | `1.5` | `0em` | `Geist Mono` |
+
+Inline code allows `overflow-wrap: break-word` on narrow phones so long literals never overflow the page. Inside scrollable tables, `table td code` and `table th code` keep `white-space: nowrap` so identifiers never split mid-token.
+
+## Color semantics
+
+Map Fumadocs `--color-fd-*` semantic variables directly to canonical `@amansanoj/brand` tokens:
+
+- **Primary blue (`--primary`: `#263450` light / `#afbdd9` dark):** Primary actions, active navigation, selected controls, links, `:focus-visible` outlines (`--ring`), active TOC indicator and `info` accents.
+- **Secondary gold (`--secondary`: `#f0a133` dark / `--secondary-800`: `#5f3a07` light):** CSS Custom Highlight API search matches (`::highlight(fd-search)`), inline `<mark>` highlights, subtle text `::selection`, `idea` callouts (`--color-fd-idea`), prose link hover underlines and the `80:20` brand ratio bar.
+- **Neutrals (`--background`, `--text`, shade scales):** Canvas, card/popover surfaces, hairline borders and body copy.
+- **Functional semantic colors (`--success`, `--warning`, `--destructive`, `--info`):** Strictly functional feedback, never decorative brand accents. Secondary gold and warning remain distinct semantic roles.
+
+## Theme, favicon and search behavior
+
+- **Theme initialization:** Apply `.dark` and `document.documentElement.style.colorScheme` in an inline `<head>` script before first paint to prevent theme flash, and re-run on `astro:after-swap`. Support `light`, `dark` and `system` modes persisted in `localStorage`.
+- **System-theme favicons:** Sync `/assets/favicon-light.svg` (`#263450`) and `/assets/favicon-dark.svg` (`#afbdd9`) dynamically via `prefers-color-scheme`, independent of the manual documentation theme switcher.
+- **Static search:** Use Fumadocs' static search endpoint (`/api/search.json`, built with `createFromSource` and `zbsearch`) wired through `useStaticSearch`. Style `::highlight(fd-search)` with canonical gold tokens (`--secondary-100`/`--secondary-900` light; `--secondary-950`/`--secondary` dark). Keep `Cmd+K` / `Ctrl+K`, keyboard navigation, focus restoration and Escape dismissal intact.
 
 ## Editorial standards
 
-- Use concise, technically precise copy in the style of reference developer documentation.
-- Write page titles, headings and navigation section labels in **sentence case**. Preserve capitalization for proper nouns, acronyms, package names and technical identifiers.
-- Avoid unnecessary em dashes. Write short direct sentences or use colons, commas and parentheses instead.
-- Clearly distinguish **mandatory** requirements, **recommended** practices and **product-specific** choices.
-- Keep `404` pages minimal inside the canonical shell: `Page not found` heading, short explanation, recovery actions (`Back to Overview`, `Search documentation`), `noindex, follow` and the canonical `/og.png` preview image.
+- Write clear, concise technical English in sentence case for headings, card titles, table headers, buttons and navigation labels. Preserve proper capitalization for names, acronyms, package names and code identifiers.
+- Avoid unnecessary em dashes, marketing filler, redundant labels and decorative punctuation.
+- Clearly separate illustrative UI patterns from exports actually distributed by `@amansanoj/brand`.
+- Keep headings strictly hierarchical (`h1` → `h2` → `h3`) with zero skipped levels across all routes, including inside `<Steps>` and interactive specimens.
 
-## Implementation standards
+## Accessibility and responsive standards
 
-- **Theme initialization:** Apply `.dark` and `color-scheme` in an inline `<head>` script before first paint to prevent theme flash, and re-run on `astro:after-swap`.
-- **System-theme favicons:** Sync `/assets/favicon-light.svg` (`#263450`) and `/assets/favicon-dark.svg` (`#afbdd9`) dynamically via `prefers-color-scheme`.
-- **Search highlighting:** Style Fumadocs' native CSS Custom Highlight API (`::highlight(fd-search)`) with canonical gold tokens (`--secondary-100` / `--secondary-900` light; `--secondary-950` / `--secondary` dark).
-- **Accessibility:** Target WCAG 2.2 AAA (`>= 7.0:1` normal text), preserve `:focus-visible` outlines (`--ring`), pair status color with text or icons and honor `prefers-reduced-motion: reduce`.
-- **Static hosting:** Compatible with GitHub Pages and any static file host using trailing slashes on HTML pages and flat `.md` files for Markdown exports.
+- Target WCAG 2.2 AAA luminance contrast (`>= 7.0:1` normal text, `>= 4.5:1` large text) and `>= 3.0:1` non-text UI boundaries. Note that contrast alone does not establish complete WCAG AAA conformance.
+- Preserve visible `:focus-visible` outlines, semantic landmarks (`<main>`, `<nav>`, `<aside>`), keyboard focus trapping and restoration on modal dialogs, live status announcements on copy/filter actions and `@media (prefers-reduced-motion: reduce)`.
+- Verify zero horizontal page overflow in light and dark themes at `320px`, `390px`, `768px`, `1024px`, `1440px` and `1920px`. Allow wide tables and code blocks to scroll internally.
+- Trigger multi-column specimen grids at `lg:` (not `md:`) when the desktop sidebar is visible so adjacent blocks never collide at `768px`.
 
-## Identity and metadata conventions
+## Interactive specimens
+
+- Read values directly from `tokens.json` or `getAllExplorerTokens()` rather than hardcoding stale counts or contrast ratios.
+- Provide `aria-live="polite"` feedback for interactive selections and silent inline checkmarks (no double toast) for localized copy buttons.
+- Format code previews cleanly over multiple lines so copy strips avoid unnecessary horizontal scrollbars.
+- State explicitly when a specimen illustrates a pattern rather than a distributed React component.
+
+## Identity, metadata and error page
 
 | Property | Value |
 | --- | --- |
@@ -63,11 +103,19 @@ Three distinct layers govern the ecosystem:
 | Homepage Twitter title | `Overview` |
 | Homepage publication image title | `Brand` |
 
-Standard `<meta name="description">`, `og:description` and `twitter:description` share the exact same page-specific string. Individual pages keep their own title, description, canonical URL and publication image.
+`<meta name="description">`, `og:description` and `twitter:description` share one identical page-specific string. Every indexable page declares a trailing-slash canonical URL, `llms.txt` alternate link, flat `.md` alternate link, JSON-LD `@graph` (`WebSite` + `TechArticle`/`WebPage` + `BreadcrumbList`) and a `1200 × 630` publication PNG.
 
-## Machine-readable URL architecture
+Keep `404.html` minimal inside the canonical shell: `Page not found` heading, short explanation, `Back to overview` and `Search documentation` recovery controls, `robots="noindex, follow"` and the canonical `/og.png` preview image. Omit any redundant `Error 404` label.
 
-All documentation endpoints derive from a single authoritative page tree (`getOrderedPages()` in `docs/src/lib/source.ts`), matching the order in `docs/content/docs/meta.json`:
+## Publication assets
+
+- **Formats:** Documentation OG (`1200 × 630`), README banner (`1200 × 400`) and GitHub social preview (`1280 × 640`).
+- **System:** Monogram-only lockup (`assets/logo.svg`, `300:167`), exact canonical colors, Fibonacci `5:3` content-to-graphic ratio, `80:20` primary-to-secondary chromatic split, `Instrument Sans` / `Geist` typography and deterministic PNG output with `tEXt` construction metadata before `IDAT`.
+- **Versioning:** Do not embed generator or schema version numbers in PNG metadata; `package.json` is the sole semantic version source.
+
+## Machine-readable documentation
+
+All endpoints derive from `getOrderedPages()` in `docs/src/lib/source.ts`, matching the authoritative order of `docs/content/docs/meta.json`:
 
 | Endpoint | Purpose |
 | --- | --- |
@@ -78,23 +126,39 @@ All documentation endpoints derive from a single authoritative page tree (`getOr
 | `/index.md` | Overview page Markdown export |
 | `/tokens.json` | Canonical design tokens |
 | `/globals.css` | Canonical OKLCH custom properties |
-| `/api/search.json` | Static search index |
+| `/api/search.json` | Static search index (`zbsearch`) |
 
-Do not introduce nested implementation prefixes such as `/llms.mdx/`. Human-readable and machine-readable URLs align directly (`/foundations/colors/` and `/foundations/colors.md`).
+Do not introduce nested implementation prefixes such as `/llms.mdx/`. Ensure `expandSpecimensToMarkdown()` converts every interactive specimen tag (including props) into readable Markdown tables or concise summaries.
 
-## Governance and adoption guide
+## Performance and deployment
 
-- **Mandatory across all docs sites:** `@amansanoj/brand` tokens, typography hierarchy (`32px / 24px / 20px / 16px`), AS monogram geometry (`h-3.5 w-auto`, `300:167`), pre-paint theme script, system-theme favicons, WCAG contrast rules, metadata conventions and flat `.md` machine-readable endpoints.
-- **Recommended:** Fumadocs `spacious` layout, `clerk` TOC style, `verify-dist.mjs` build verification and `MarkdownCopyButton` / `ViewOptionsPopover` page actions.
-- **Product-specific:** Navigation label, section taxonomy, interactive specimens and custom API endpoints.
+- Use Bun with frozen lockfiles (`bun install --frozen-lockfile`) for root and `docs/` installs.
+- Deploy purely static output (`docs/dist`) to GitHub Pages with trailing slashes on HTML routes and flat `.md` files for Markdown exports.
+- Run `bun x tsc --noEmit`, `cd docs && bun run build && node scripts/verify-dist.mjs`, and `bun test` in CI before deploying.
+- Measure actual bundle sizes (JS/CSS raw and gzipped), font loading and lab metrics (FCP, DCL, Load) without conflating local lab runs with field Core Web Vitals.
 
-### Canonical files to reuse
+## Canonical files to reuse
 
-1. `docs/src/styles/global.css` for Fumadocs token mappings, typography hierarchy, `::highlight(fd-search)`, `<mark>`, `::selection`, link hover underlines and reduced-motion rules.
-2. `docs/src/components/BrandLogo.tsx` for the theme-aware inline AS monogram.
-3. `docs/src/lib/layout.shared.tsx` for the navigation shell and icon links.
-4. `docs/src/layouts/Layout.astro` for the pre-paint theme script, favicon sync and SEO/OG/JSON-LD head.
-5. `docs/src/lib/seo.ts` for the centralized metadata builder.
-6. `docs/src/lib/source.ts` for `getOrderedPages()` and Markdown bundle renderers.
-7. `docs/src/pages/[...slug].md.ts`, `llms.txt.ts`, `llms-full.txt.ts` and `[section]/llms-full.txt.ts` for canonical machine-readable routes.
-8. `docs/src/components/not-found.tsx` for the minimal 404 recovery page.
+1. `docs/src/styles/global.css` for Fumadocs semantic token mappings, reading scale, `::highlight(fd-search)`, `<mark>`, `::selection`, link hover underlines and reduced-motion rules.
+2. `docs/src/components/BrandLogo.tsx` for the theme-aware inline AS monogram (`fill="currentColor"`).
+3. `docs/src/lib/layout.shared.tsx` for navigation shell identity and icon links.
+4. `docs/src/layouts/Layout.astro` for the pre-paint theme script, system-theme favicon sync and SEO/OG/JSON-LD head.
+5. `docs/src/lib/seo.ts` for centralized metadata and structured data generation.
+6. `docs/src/lib/source.ts` and `docs/src/lib/markdown.ts` for `getOrderedPages()` and specimen Markdown expansion.
+7. `docs/src/pages/[...slug].md.ts`, `llms.txt.ts`, `llms-full.txt.ts` and `[section]/llms-full.txt.ts` for canonical machine-readable endpoints.
+8. `docs/src/components/not-found.tsx` for the minimal `404` recovery shell.
+9. `docs/src/lib/og.ts` for deterministic publication cover rendering.
+10. `docs/scripts/verify-dist.mjs` and `docs/scripts/verify-responsive.mjs` for automated artifact, SEO, OG and responsive verification.
+
+## Adoption checklist for future documentation sites
+
+- [ ] Install `@amansanoj/brand`, `astro`, `@fumadocs/astro`, `fumadocs-core`, `fumadocs-ui`, `tailwindcss`, `@tailwindcss/vite` and `@phosphor-icons/react`.
+- [ ] Sync `globals.css`, `tokens.json`, `assets/logo.svg` and system-theme favicons (`favicon-light.svg`, `favicon-dark.svg`) in `prebuild`.
+- [ ] Copy `global.css` token mappings, typography hierarchy, gold search highlights and reduced-motion rules without regenerating or aliasing brand colors.
+- [ ] Wire `BrandLogo` at `h-3.5 w-auto` with the concise product label in `layout.shared.tsx`.
+- [ ] Include the inline pre-paint theme script and `prefers-color-scheme` favicon sync in `Layout.astro`.
+- [ ] Configure static search (`/api/search.json`) and verify gold highlighting plus `Cmd+K` / `Ctrl+K` navigation.
+- [ ] Emit `/llms.txt`, `/llms-full.txt`, `/{section}/llms-full.txt` and flat `.md` exports from one authoritative `meta.json` page tree.
+- [ ] Configure `404.html` with `Page not found`, `Back to overview`, `Search documentation`, `noindex, follow` and `/og.png`.
+- [ ] Verify sentence case, zero skipped heading levels, zero em-dash clutter and dynamic counts in specimens.
+- [ ] Run `verify-dist.mjs`, all-route responsive sweep (`320px–1920px`, light and dark) and `bun test` before deploying.

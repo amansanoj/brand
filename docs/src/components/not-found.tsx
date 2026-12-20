@@ -14,7 +14,7 @@ function RecoveryActions() {
     <div className="flex flex-col gap-2 sm:flex-row">
       <a href="/" className={buttonVariants({ variant: "primary", className: "min-h-11 gap-2 px-4" })}>
         <ArrowLeft size={18} aria-hidden="true" />
-        Back to Overview
+        Back to overview
       </a>
       <button
         type="button"

@@ -8,7 +8,7 @@ The `@amansanoj/brand` color system uses two chromatic brand colors, **Primary (
 
 ## Interactive palette
 
-Use the controls below to switch between `HEX`, `RGB`, `OKLCH`, and `CSS var` formats, or compare Light and Dark themes side by side. Click any swatch to copy its value.
+Use the controls below to switch between `HEX`, `RGB`, `OKLCH`, and `CSS var` formats, or compare light and dark themes side by side. Click any swatch to copy its value.
 
 <ColorPalette />
 
@@ -16,7 +16,7 @@ Use the controls below to switch between `HEX`, `RGB`, `OKLCH`, and `CSS var` fo
 
 Every family is defined explicitly in both `tokens.json` and `globals.css` with no `var()` aliasing between families:
 
-| Family | Light Base | Dark Base | Role |
+| Family | Light base | Dark base | Role |
 | --- | --- | --- | --- |
 | `primary` | `#263450` | `#afbdd9` | Brand identity, primary actions, links, focus rings, active/selected states |
 | `secondary` | `#f0a133` | `#f0a133` | Deliberate supporting emphasis, highlights, complementary graphics, gold surfaces |
@@ -38,7 +38,7 @@ When using brand color across an interface, aim for roughly an **80/20 balance o
 
 Each family includes an 11-step numeric scale from `50` (lightest) to `950` (darkest), stored identically in light and dark themes (never inverted). Unlike 12-step semantic slot systems such as Radix Colors, our `50–950` scales are lightness steps. Pick shades based on the surface and contrast requirement rather than assuming fixed slot numbers:
 
-| UI Role | Light Mode Token | Dark Mode Token |
+| UI role | Light mode token | Dark mode token |
 | --- | --- | --- |
 | Page canvas | `--background` (`#fafafa`) | `--background` (`#050505`) |
 | Subtle surface / sidebar | `--background-50` (`#f2f2f2`) | `--background-950` (`#0d0d0d`) |

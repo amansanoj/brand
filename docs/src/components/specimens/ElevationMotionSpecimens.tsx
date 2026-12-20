@@ -45,9 +45,9 @@ export function ElevationMotionSpecimens({
       {showElevation && (
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-display text-sm font-semibold text-fd-foreground">
-            Elevation Shadows (shadow.*)
-          </h3>
+          <h2 className="font-display text-sm font-semibold text-fd-foreground">
+            Elevation shadows (shadow.*)
+          </h2>
           <SegmentedControl
             ariaLabel="Shadow preview surface"
             options={SHADOW_THEMES}
@@ -88,9 +88,9 @@ export function ElevationMotionSpecimens({
       {showMotion && (
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-display text-sm font-semibold text-fd-foreground">
-            Duration &amp; Easing Comparison (transition.*)
-          </h3>
+          <h2 className="font-display text-sm font-semibold text-fd-foreground">
+            Duration and easing comparison (transition.*)
+          </h2>
           <button
             type="button"
             onClick={() => setReplaying((prev) => !prev)}

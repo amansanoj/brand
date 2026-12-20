@@ -123,7 +123,7 @@ export function TokenExplorer() {
       />
 
       <div className="text-xs tabular-nums text-fd-muted-foreground">
-        Showing {filtered.length} of {allTokens.length} canonical tokens — click any value to copy.
+        Showing {filtered.length} of {allTokens.length} canonical tokens. Click any value to copy.
       </div>
 
       {filtered.length === 0 ? (
@@ -149,7 +149,7 @@ export function TokenExplorer() {
             <thead>
               <tr className="border-b border-fd-border bg-fd-muted/60 text-fd-muted-foreground">
                 <th className="px-3 py-2.5 font-medium">Token</th>
-                <th className="px-3 py-2.5 font-medium">CSS Variable</th>
+                <th className="px-3 py-2.5 font-medium">CSS variable</th>
                 <th className="px-3 py-2.5 font-medium">Light</th>
                 <th className="px-3 py-2.5 font-medium">Dark</th>
               </tr>

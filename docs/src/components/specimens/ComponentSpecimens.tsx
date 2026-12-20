@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   CaretRight,
@@ -16,7 +16,13 @@ import {
 import { BrandLogo } from "@/components/BrandLogo";
 import { DoDontComparison, EmptyState, SpecimenFigure } from "@/components/specimens/ui";
 
-const BUTTON_SNIPPET = `<button class="inline-flex h-9 items-center gap-2 rounded-md bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]">
+const BUTTON_SNIPPET = `<button
+  class="inline-flex h-9 items-center gap-2 rounded-md
+         bg-[var(--primary)] px-4 text-sm font-medium
+         text-[var(--primary-foreground)]
+         focus-visible:outline-2 focus-visible:outline-offset-2
+         focus-visible:outline-[var(--ring)]"
+>
   Save changes
 </button>`;
 
@@ -95,7 +101,7 @@ function ButtonsShowcase() {
               type="button"
               className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[var(--secondary)] px-3.5 text-xs font-semibold text-[#1a1a1a] transition-opacity duration-150 hover:opacity-90 active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
             >
-              <span>Secondary Gold</span>
+              <span>Secondary gold</span>
             </button>
             <button
               type="button"
@@ -122,7 +128,7 @@ function ButtonsShowcase() {
         {/* Sizes, Icon-only, Loading, Disabled, Group */}
         <div className="grid gap-5 border-t border-fd-border pt-5 sm:grid-cols-2">
           <div className="space-y-2.5">
-            <div className="text-xs font-medium text-fd-muted-foreground">Sizes &amp; Icon-only</div>
+            <div className="text-xs font-medium text-fd-muted-foreground">Sizes and icon-only</div>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -153,7 +159,7 @@ function ButtonsShowcase() {
           </div>
 
           <div className="space-y-2.5">
-            <div className="text-xs font-medium text-fd-muted-foreground">Loading, Disabled &amp; Group</div>
+            <div className="text-xs font-medium text-fd-muted-foreground">Loading, disabled and group</div>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -197,7 +203,7 @@ function ButtonsShowcase() {
       <DoDontComparison
         doItem={{
           description: "Pair gold-filled buttons with dark ink (#1a1a1a) for crisp AAA contrast.",
-          metric: "8.17:1 AAA",
+          metric: "8.16:1 AAA",
           canvasTheme: "light",
           preview: (
             <span className="inline-flex h-9 items-center rounded-md bg-[#f0a133] px-4 text-xs font-semibold text-[#1a1a1a]">
@@ -206,7 +212,7 @@ function ButtonsShowcase() {
           ),
         }}
         dontItem={{
-          description: "Never place white text on #f0a133 gold buttons; contrast fails WCAG.",
+          description: "Light (#fafafa) text on #f0a133 gold buttons fails WCAG contrast.",
           metric: "2.04:1 Fail",
           canvasTheme: "light",
           preview: (
@@ -364,28 +370,40 @@ function FormsShowcase() {
 
 function CardsOverlaysShowcase() {
   const [dialogOpen, setDialogOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!dialogOpen) return;
+    closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setDialogOpen(false);
+      if (e.key === "Escape") {
+        setDialogOpen(false);
+        requestAnimationFrame(() => triggerRef.current?.focus());
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [dialogOpen]);
+
+  function closeDialog() {
+    setDialogOpen(false);
+    requestAnimationFrame(() => triggerRef.current?.focus());
+  }
 
   return (
     <div className="space-y-6">
       <SpecimenFigure code={OVERLAY_SNIPPET} stageClassName="space-y-5">
         <div className="grid gap-4 sm:grid-cols-2">
           <article className="rounded-lg border border-fd-border bg-fd-card/50 p-4">
-            <h4 className="font-display text-sm font-semibold text-fd-foreground">
+            <h2 className="font-display text-sm font-semibold text-fd-foreground">
               Contained card surface
-            </h4>
+            </h2>
             <p className="mt-1 text-xs leading-relaxed text-fd-muted-foreground">
               Use bordered cards only when grouping distinct actionable items in a grid.
             </p>
             <button
+              ref={triggerRef}
               type="button"
               onClick={() => setDialogOpen(true)}
               className="mt-3 inline-flex h-8 items-center rounded-md border border-fd-border bg-fd-background px-3 text-xs font-medium text-fd-foreground transition-colors hover:border-fd-primary/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
@@ -407,19 +425,20 @@ function CardsOverlaysShowcase() {
             aria-labelledby="specimen-dialog-title"
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
             onClick={(e) => {
-              if (e.target === e.currentTarget) setDialogOpen(false);
+              if (e.target === e.currentTarget) closeDialog();
             }}
           >
             <div className="w-full max-w-sm rounded-xl border border-fd-border bg-fd-background p-5 shadow-lg">
               <div className="flex items-start justify-between gap-2">
-                <h4 id="specimen-dialog-title" className="font-display text-sm font-semibold text-fd-foreground">
+                <h2 id="specimen-dialog-title" className="font-display text-sm font-semibold text-fd-foreground">
                   Reset theme preference?
-                </h4>
+                </h2>
                 <button
+                  ref={closeRef}
                   type="button"
                   aria-label="Close dialog"
-                  onClick={() => setDialogOpen(false)}
-                  className="rounded-md p-1 text-fd-muted-foreground hover:bg-fd-secondary hover:text-fd-foreground"
+                  onClick={closeDialog}
+                  className="rounded-md p-1 text-fd-muted-foreground hover:bg-fd-secondary hover:text-fd-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)]"
                 >
                   <X size={15} weight="regular" aria-hidden="true" />
                 </button>
@@ -430,15 +449,15 @@ function CardsOverlaysShowcase() {
               <div className="mt-4 flex justify-end gap-2">
                 <button
                   type="button"
-                  onClick={() => setDialogOpen(false)}
-                  className="h-8 rounded-md border border-fd-border px-3 text-xs font-medium text-fd-foreground hover:bg-fd-secondary"
+                  onClick={closeDialog}
+                  className="h-8 rounded-md border border-fd-border px-3 text-xs font-medium text-fd-foreground hover:bg-fd-secondary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)]"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
-                  onClick={() => setDialogOpen(false)}
-                  className="h-8 rounded-md bg-[var(--primary)] px-3 text-xs font-medium text-[var(--primary-foreground)]"
+                  onClick={closeDialog}
+                  className="h-8 rounded-md bg-[var(--primary)] px-3 text-xs font-medium text-[var(--primary-foreground)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)]"
                 >
                   Reset
                 </button>

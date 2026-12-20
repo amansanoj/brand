@@ -44,9 +44,9 @@ export function LayoutSpecimens({
       <div className="grid gap-6 lg:grid-cols-3">
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-display text-sm font-semibold text-fd-foreground">
+            <h2 className="font-display text-sm font-semibold text-fd-foreground">
               Padding
-            </h3>
+            </h2>
             <SegmentedControl
               ariaLabel="Padding token"
               options={PADDING_STEPS.map((s) => ({ value: s.value, label: `${s.value}` }))}
@@ -70,9 +70,9 @@ export function LayoutSpecimens({
 
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-display text-sm font-semibold text-fd-foreground">
+            <h2 className="font-display text-sm font-semibold text-fd-foreground">
               Margin
-            </h3>
+            </h2>
             <SegmentedControl
               ariaLabel="Margin token"
               options={PADDING_STEPS.map((s) => ({ value: s.value, label: `${s.value}` }))}
@@ -102,9 +102,9 @@ export function LayoutSpecimens({
 
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-display text-sm font-semibold text-fd-foreground">
-              Flex &amp; Grid Gap
-            </h3>
+            <h2 className="font-display text-sm font-semibold text-fd-foreground">
+              Flex and grid gap
+            </h2>
             <SegmentedControl
               ariaLabel="Gap token"
               options={PADDING_STEPS.map((s) => ({ value: s.value, label: `${s.value}` }))}
@@ -136,9 +136,9 @@ export function LayoutSpecimens({
       {/* Border Radius Visual Showcase */}
       {showRadius && (
       <section className="space-y-3">
-        <h3 className="font-display text-sm font-semibold text-fd-foreground">
-          Border Radius (radius.*)
-        </h3>
+        <h2 className="font-display text-sm font-semibold text-fd-foreground">
+          Border radius (radius.*)
+        </h2>
         <SpecimenFigure code="border-radius: var(--radius); /* 0.5rem (radius.md) */">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
             {Object.entries(tokens.radius).map(([key, value]) => (
@@ -172,9 +172,9 @@ export function LayoutSpecimens({
       {showLayering && (
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-3">
-          <h3 className="font-display text-sm font-semibold text-fd-foreground">
-            Layering Stack (zIndex.*)
-          </h3>
+          <h2 className="font-display text-sm font-semibold text-fd-foreground">
+            Layering stack (zIndex.*)
+          </h2>
           <SpecimenFigure>
             <div className="relative flex h-44 items-center justify-center">
               {Object.entries(tokens.zIndex).map(([key, value], idx) => {
@@ -200,15 +200,15 @@ export function LayoutSpecimens({
         </section>
 
         <section className="space-y-3">
-          <h3 className="font-display text-sm font-semibold text-fd-foreground">
+          <h2 className="font-display text-sm font-semibold text-fd-foreground">
             Breakpoints (breakpoint.*)
-          </h3>
+          </h2>
           <div className="overflow-hidden rounded-xl border border-fd-border">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-fd-border bg-fd-muted/60 font-mono text-fd-muted-foreground">
                   <th className="px-3.5 py-2.5 font-medium">Token</th>
-                  <th className="px-3.5 py-2.5 font-medium">Min Width</th>
+                  <th className="px-3.5 py-2.5 font-medium">Min width</th>
                   <th className="px-3.5 py-2.5 text-right font-medium">Copy</th>
                 </tr>
               </thead>
@@ -236,9 +236,9 @@ export function LayoutSpecimens({
       {/* Complete Spacing Scale */}
       {showSpacing && (
       <section className="space-y-3">
-        <h3 className="font-display text-sm font-semibold text-fd-foreground">
-          Canonical Spacing Scale (spacing.*)
-        </h3>
+        <h2 className="font-display text-sm font-semibold text-fd-foreground">
+          Canonical spacing scale (spacing.*)
+        </h2>
         <div className="overflow-x-auto rounded-xl border border-fd-border">
           <table className="w-full border-collapse text-left text-xs">
             <thead>

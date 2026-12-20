@@ -516,7 +516,7 @@ if (getMeta(notFound, "property", "og:image") !== "https://brand.amansanoj.com/o
     getMeta(notFound, "name", "twitter:image") !== "https://brand.amansanoj.com/og.png") {
   throw new Error("404.html must serve https://brand.amansanoj.com/og.png as og:image/twitter:image");
 }
-if (!notFound.includes("Page not found") || !notFound.includes("Back to Overview") ||
+if (!notFound.includes("Page not found") || !notFound.includes("Back to overview") ||
     !notFound.includes("Search documentation") || !notFound.includes('href="/"') ||
     !notFound.includes('href="/globals.css"')) {
   throw new Error("404.html missing branded recovery controls or styling");

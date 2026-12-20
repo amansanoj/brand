@@ -7,15 +7,15 @@ export function BrandSnapshot() {
   const dark = tokens.color.hex.dark.base;
 
   return (
-    <SpecimenFigure stageClassName="grid gap-5 md:grid-cols-3 md:items-center">
+    <SpecimenFigure stageClassName="grid gap-5 lg:grid-cols-3 lg:items-center">
       {/* Monogram */}
-      <div className="flex items-center gap-3.5">
+      <div className="flex min-w-0 items-center gap-3.5">
         <div className="flex h-11 w-14 shrink-0 items-center justify-center rounded-lg border border-fd-border bg-fd-muted/40 text-fd-primary">
           <BrandLogo className="h-5 w-auto" />
         </div>
         <div className="min-w-0">
           <div className="font-display text-sm font-semibold text-fd-foreground">
-            AS Monogram
+            AS monogram
           </div>
           <div className="text-xs tabular-nums text-fd-muted-foreground">
             300:167 SVG
@@ -31,8 +31,7 @@ export function BrandSnapshot() {
           aria-label="80 percent primary blue to 20 percent secondary gold brand distribution"
         >
           <span
-            className="h-full w-[80%]"
-            style={{ backgroundColor: light.primary }}
+            className="h-full w-[80%] bg-fd-primary"
           />
           <span
             className="h-full w-[20%]"
@@ -67,7 +66,7 @@ export function BrandSnapshot() {
           />
         </div>
         <div className="text-xs tabular-nums text-fd-muted-foreground">
-          80:20 Blue &amp; Gold · 4 families
+          80:20 blue and gold · 4 families
         </div>
       </div>
 

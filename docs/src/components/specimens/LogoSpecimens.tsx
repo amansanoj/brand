@@ -15,7 +15,7 @@ export function LogoSpecimens() {
             <BrandLogo className="h-12 w-auto text-[#263450]" />
           </SpecimenCanvas>
           <div className="mt-2.5 flex items-baseline justify-between px-0.5 text-xs">
-            <span className="font-medium text-fd-foreground">Light Surface</span>
+            <span className="font-medium text-fd-foreground">Light surface</span>
             <span className="font-mono text-fd-muted-foreground">#263450</span>
           </div>
         </div>
@@ -25,7 +25,7 @@ export function LogoSpecimens() {
             <BrandLogo className="h-12 w-auto text-[#afbdd9]" />
           </SpecimenCanvas>
           <div className="mt-2.5 flex items-baseline justify-between px-0.5 text-xs">
-            <span className="font-medium text-fd-foreground">Dark Surface</span>
+            <span className="font-medium text-fd-foreground">Dark surface</span>
             <span className="font-mono text-fd-muted-foreground">#afbdd9</span>
           </div>
         </div>
@@ -33,20 +33,20 @@ export function LogoSpecimens() {
         <div className="flex flex-col overflow-hidden rounded-xl border border-fd-border bg-fd-card/50 p-3 sm:col-span-2 lg:col-span-1">
           <div className="flex h-28 items-center justify-center gap-6 rounded-lg border border-fd-border bg-fd-background text-fd-foreground">
             <div className="flex flex-col items-center gap-1.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-md border border-fd-border bg-fd-background">
+              <div className="flex h-10 w-12 items-center justify-center rounded-md border border-fd-border bg-fd-background">
                 <BrandLogo className="h-4 w-auto" />
               </div>
-              <span className="text-[11px] tabular-nums text-fd-muted-foreground">32px</span>
+              <span className="text-[11px] tabular-nums text-fd-muted-foreground">16px height</span>
             </div>
             <div className="flex flex-col items-center gap-1.5">
-              <div className="flex h-7 w-7 items-center justify-center rounded border border-fd-border bg-fd-background">
-                <BrandLogo className="h-2.5 w-auto" />
+              <div className="flex h-8 w-10 items-center justify-center rounded border border-fd-border bg-fd-background">
+                <BrandLogo className="h-3.5 w-auto" />
               </div>
-              <span className="text-[11px] tabular-nums text-fd-muted-foreground">16px</span>
+              <span className="text-[11px] tabular-nums text-fd-muted-foreground">14px minimum</span>
             </div>
           </div>
           <div className="mt-2.5 flex items-baseline justify-between px-0.5 text-xs">
-            <span className="font-medium text-fd-foreground">Favicon &amp; Small Scale</span>
+            <span className="font-medium text-fd-foreground">Favicon and small scale</span>
             <span className="font-mono text-fd-muted-foreground">currentColor</span>
           </div>
         </div>
@@ -56,7 +56,7 @@ export function LogoSpecimens() {
       <SpecimenFigure stageClassName="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="font-display text-sm font-semibold text-fd-foreground">
-            Clear Space Specification
+            Clear space specification
           </span>
           <span className="text-xs text-fd-muted-foreground">
             Minimum 0.5× mark height on all sides
@@ -90,9 +90,9 @@ export function LogoSpecimens() {
       {/* Downloads */}
       <div className="flex flex-wrap gap-2.5">
         {[
-          { label: "AS Monogram (SVG)", href: "/assets/logo.svg", download: "logo.svg" },
-          { label: "Canonical Tokens (JSON)", href: "/tokens.json", download: "tokens.json" },
-          { label: "CSS Variables (CSS)", href: "/globals.css", download: "globals.css" },
+          { label: "AS monogram (SVG)", href: "/assets/logo.svg", download: "logo.svg" },
+          { label: "Canonical tokens (JSON)", href: "/tokens.json", download: "tokens.json" },
+          { label: "CSS variables (CSS)", href: "/globals.css", download: "globals.css" },
         ].map((item) => (
           <a
             key={item.href}

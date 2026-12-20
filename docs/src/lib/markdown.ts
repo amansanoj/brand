@@ -153,7 +153,7 @@ export function expandSpecimensToMarkdown(raw: string): string {
       (_, sec) =>
         `*(Illustrative UI patterns for \`${sec || "all"}\` using \`--primary\`, \`--secondary\`, \`--background\`, \`--text\`, \`--border\`, \`--ring\`, and semantic status variables.)*`,
     )
-    .replace(/<ContrastChecker\s*\/>/g, () => renderContrastMarkdown())
+    .replace(/<ContrastChecker(?:\s+headingLevel="h[23]")?\s*\/>/g, () => renderContrastMarkdown())
     .replace(/<TokenExplorer\s*\/>/g, () => renderTokenExplorerMarkdown())
     .replace(/<CopyAgentInstructions\s*\/>/g, () => AGENT_INSTRUCTIONS);
 }

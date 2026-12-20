@@ -37,13 +37,12 @@ function buildOptions(theme: Theme): TokenOption[] {
   return opts;
 }
 
-const BADGE_CLASSES = {
-  aaa: "bg-[var(--success)] text-[var(--success-foreground)]",
-  aa: "bg-[var(--primary)] text-[var(--primary-foreground)]",
-  fail: "bg-[var(--destructive)] text-[var(--destructive-foreground)]",
-} as const;
-
-export function ContrastChecker() {
+export function ContrastChecker({
+  headingLevel = "h3",
+}: {
+  headingLevel?: "h2" | "h3";
+} = {}) {
+  const Heading = headingLevel;
   const [theme, setTheme] = useState<Theme>("light");
   const [fgId, setFgId] = useState("text-base");
   const [bgId, setBgId] = useState("background-base");
@@ -65,7 +64,7 @@ export function ContrastChecker() {
       <SpecimenFigure stageClassName="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fd-border pb-3">
           <span className="font-display text-sm font-semibold text-fd-foreground">
-            Interactive Contrast Calculator
+            Interactive contrast calculator
           </span>
           <SegmentedControl
             ariaLabel="Theme tokens"
@@ -139,9 +138,9 @@ export function ContrastChecker() {
       </SpecimenFigure>
 
       <section className="space-y-3">
-        <h3 className="font-display text-sm font-semibold text-fd-foreground">
-          Canonical Pairing Matrix
-        </h3>
+        <Heading className="font-display text-sm font-semibold text-fd-foreground">
+          Canonical pairing matrix
+        </Heading>
         <div className="overflow-x-auto rounded-lg border border-fd-border">
           <table className="w-full border-collapse text-left text-xs">
             <thead>

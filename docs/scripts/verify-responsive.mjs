@@ -5,9 +5,28 @@ import { spawn } from "node:child_process";
 
 const DIST = path.resolve(process.cwd(), "docs/dist");
 const SHOTS_DIR = process.env.SHOTS_DIR || "";
-const CHROMIUM =
-  process.env.CHROME_PATH ||
-  "/Users/aman/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell";
+function findChromium() {
+  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+  const cacheDir = path.join(process.env.HOME || "", "Library/Caches/ms-playwright");
+  if (fs.existsSync(cacheDir)) {
+    const shells = fs
+      .readdirSync(cacheDir)
+      .filter((d) => d.startsWith("chromium_headless_shell-"))
+      .sort()
+      .reverse();
+    for (const dir of shells) {
+      const candidate = path.join(
+        cacheDir,
+        dir,
+        "chrome-headless-shell-mac-arm64/chrome-headless-shell",
+      );
+      if (fs.existsSync(candidate)) return candidate;
+    }
+  }
+  return "/usr/bin/chromium";
+}
+
+const CHROMIUM = findChromium();
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -46,6 +65,7 @@ const ROUTES = [
   "/patterns/feedback-states/",
   "/guidelines/accessibility/",
   "/guidelines/consistency-mistakes/",
+  "/guidelines/documentation-design/",
   "/engineering/token-architecture/",
   "/engineering/standards-testing/",
   "/agents/instructions/",
