@@ -34,6 +34,11 @@
   --color-fd-accent: var(--primary-50);
   --color-fd-accent-foreground: var(--primary);
   --color-fd-ring: var(--primary);
+  --color-fd-info: var(--info);
+  --color-fd-warning: var(--warning);
+  --color-fd-error: var(--destructive);
+  --color-fd-success: var(--success);
+  --color-fd-idea: var(--secondary-800);
 }
 
 .dark {
@@ -53,6 +58,21 @@
   --color-fd-accent: var(--primary-950);
   --color-fd-accent-foreground: var(--primary);
   --color-fd-ring: var(--primary);
+  --color-fd-info: var(--info);
+  --color-fd-warning: var(--warning);
+  --color-fd-error: var(--destructive);
+  --color-fd-success: var(--success);
+  --color-fd-idea: var(--secondary);
+}
+
+::selection {
+  background: color-mix(in oklch, var(--secondary) 32%, transparent);
+  color: var(--text);
+}
+
+.dark ::selection {
+  background: color-mix(in oklch, var(--secondary) 28%, transparent);
+  color: var(--text);
 }
 
 html {

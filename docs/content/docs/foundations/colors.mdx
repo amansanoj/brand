@@ -30,6 +30,10 @@ When using brand color across an interface, aim for roughly an **80/20 balance o
 - **Use Primary blue for structure and action:** Primary buttons, text links, active navigation indicators, selected controls, focus outlines, and primary chart series.
 - **Reserve Secondary gold for selective emphasis:** Callout highlights, secondary action accents, key chart distinctions, and small decorative markers. Overusing gold dilutes its emphasis and introduces contrast issues on light backgrounds.
 
+<Callout type="warning" title="Light-mode gold contrast rule">
+  Raw `#f0a133` yields only `2.04:1` on light `#fafafa` surfaces (fails contrast). Use `--secondary-800` (`#5f3a07`, `9.60:1` AAA) for gold-tinted text and icons on light canvases, or pair `#f0a133` filled surfaces with dark `--secondary-foreground` (`#1a1a1a` light / `#050505` dark). On dark `#050505` surfaces, raw `#f0a133` achieves `9.56:1` AAA.
+</Callout>
+
 ## Understanding the 50–950 Shade Scales
 
 Each family includes an 11-step numeric scale from `50` (lightest) to `950` (darkest), stored identically in light and dark themes (never inverted). Unlike 12-step semantic slot systems such as Radix Colors, our `50–950` scales are lightness steps—pick shades based on the surface and contrast requirement rather than assuming fixed slot numbers:

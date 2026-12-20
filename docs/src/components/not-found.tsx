@@ -41,18 +41,13 @@ export function NotFound({ tree, ...props }: ProviderProps & { tree: SerializedP
           tableOfContentPopover={{ enabled: false }}
         >
           <div className="max-w-2xl">
-            <div className="space-y-2 border-b border-fd-border pb-4">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <div className="min-w-0 flex-1 space-y-1.5">
-                  <DocsTitle>Page not found</DocsTitle>
-                  <DocsDescription className="mb-0">
-                    The page you're looking for may have moved or no longer exists.
-                  </DocsDescription>
-                </div>
-              </div>
+            <div className="space-y-1.5">
+              <DocsTitle>Page not found</DocsTitle>
+              <DocsDescription className="mb-0">
+                The page you're looking for may have moved or no longer exists.
+              </DocsDescription>
             </div>
-            <div className="flex flex-col gap-3 pt-5">
-              <p className="text-sm text-fd-muted-foreground">Error 404</p>
+            <div className="pt-5">
               <RecoveryActions />
             </div>
           </div>
