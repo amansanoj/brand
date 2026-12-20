@@ -1,0 +1,76 @@
+---
+title: "Documentation Design"
+description: "Canonical visual, editorial, technical, and machine-readable standard for all Aman Sanoj documentation websites."
+icon: "FileText"
+---
+
+This guideline defines the canonical standard for every Aman Sanoj documentation website. The `brand.amansanoj.com` site serves as its living reference implementation so future projects (including consumers like `repo-og-generator`) can adopt the exact same architecture without reinventing layout, theming, or machine-readable endpoints.
+
+## Visual Standards
+
+- **Layout shell:** Use the native Fumadocs `spacious` layout (`DocsLayout`, `DocsPage`, `style: "clerk"` table of contents) with `--fd-layout-width: 1436px`.
+- **Navigation identity:** Render the official AS monogram (`BrandLogo`, `viewBox="0 0 300 167"`, `fill="currentColor"`, `aria-hidden="true"`) at `h-3.5 w-auto` paired with the concise product label (`Brand` on this site) in `Instrument Sans` semibold.
+- **Typography:**
+  - Headings and display: `Instrument Sans` (`--font-display`, `-0.02em` tracking).
+  - Body and UI controls: `Geist` (`--font-sans`).
+  - Code, tokens, and tabular numbers: `Geist Mono` (`--font-mono`).
+- **Color hierarchy (~60–30–10 composition, ~80:20 chromatic balance):**
+  - Neutrals (`--background`, `--text`, shade scales) form the dominant canvas and borders.
+  - Primary blue (`--primary`: `#263450` light / `#afbdd9` dark) drives links, active navigation, primary actions, focus rings, and `info` status.
+  - Secondary gold (`--secondary`: `#f0a133` dark / `--secondary-800`: `#5f3a07` light) provides deliberate complementary emphasis: text selection, `<mark>` highlights, `idea` callouts, and 80:20 brand markers.
+  - Functional status colors (`--success`, `--warning`, `--destructive`, `--info`) are mapped directly to Fumadocs semantic tokens (`--color-fd-*`). Never treat `warning` and brand `secondary` as interchangeable concepts.
+
+<Callout type="idea" title="Use native Fumadocs components first">
+  Prefer native Fumadocs components (`Callout`, `Tabs`, `Steps`, `Files`, `TypeTable`, `MarkdownCopyButton`, `ViewOptionsPopover`) over custom wrappers. Reserve custom React components for interactive domain specimens that Fumadocs does not provide.
+</Callout>
+
+## Content Standards
+
+- Use concise, technical, sentence-case copy without decorative punctuation or generic filler.
+- Clearly separate **mandatory** specifications, **recommended** practices, and **product-specific** choices.
+- Keep `404` pages minimal inside the canonical docs shell: clear `Page not found` heading, short explanation, recovery actions (`Back to Overview`, `Search documentation`), `noindex, follow`, and the canonical `/og.png` preview image.
+
+## Implementation Standards
+
+- **Theme initialization:** Apply `.dark` and `color-scheme` in an inline `<head>` script before first paint to prevent flash of incorrect theme, and re-run on `astro:after-swap`.
+- **System-theme favicons:** Sync `/assets/favicon-light.svg` (`#263450`) and `/assets/favicon-dark.svg` (`#afbdd9`) dynamically via `prefers-color-scheme`.
+- **Metadata conventions:**
+  - `<title>`: `{Page Title} | Aman Sanoj {Product}`
+  - `og:site_name`: `Aman Sanoj {Product}`
+  - `og:title` and `twitter:title`: `{Page Title}`
+  - `<meta name="description">`, `og:description`, and `twitter:description` share the exact same page-specific string.
+- **Accessibility:** Target WCAG 2.2 AAA (`>= 7.0:1` normal text), preserve `:focus-visible` outlines, pair status color with text/icons, and honor `prefers-reduced-motion: reduce`.
+
+## Machine-Readable URL Architecture
+
+All documentation endpoints derive from a single authoritative page tree (`getOrderedPages()` in `docs/src/lib/source.ts`), matching the exact order in `docs/content/docs/meta.json`:
+
+| Endpoint | Purpose |
+| --- | --- |
+| `/llms.txt` | Machine-readable index of sections and Markdown links |
+| `/llms-full.txt` | Complete corpus in navigation order with expanded token tables |
+| `/{section}/llms-full.txt` | Complete section bundle |
+| `/{section}/{page}.md` | Individual page Markdown export |
+| `/index.md` | Overview page Markdown export |
+| `/tokens.json` | Canonical design tokens |
+| `/globals.css` | Canonical OKLCH custom properties |
+| `/api/search.json` | Static search index |
+
+Do not introduce nested implementation prefixes such as `/llms.mdx/`. Human-readable and machine-readable URLs align directly (`/foundations/colors/` ↔ `/foundations/colors.md`).
+
+## Governance & Adoption Guide
+
+- **Mandatory across all docs sites:** `@amansanoj/brand` tokens, typography, AS monogram geometry (`h-3.5 w-auto`, `300:167`), pre-paint theme script, system-theme favicons, WCAG contrast rules, metadata structure, and flat `.md` machine-readable endpoints.
+- **Recommended:** Fumadocs `spacious` layout, `clerk` TOC style, `verify-dist.mjs` build verification, and `MarkdownCopyButton` / `ViewOptionsPopover` page actions.
+- **Product-specific:** Navigation label, section taxonomy, interactive specimens, and custom API/reference endpoints.
+
+### Canonical Files to Reuse
+
+1. `docs/src/styles/global.css` — Fumadocs token mappings, typography, `<mark>`, `::selection`, and reduced-motion rules.
+2. `docs/src/components/BrandLogo.tsx` — Theme-aware inline AS monogram.
+3. `docs/src/lib/layout.shared.tsx` — Navigation shell and icon links.
+4. `docs/src/layouts/Layout.astro` — Pre-paint theme script, favicon sync, and SEO/OG/JSON-LD head.
+5. `docs/src/lib/seo.ts` — Centralized metadata builder.
+6. `docs/src/lib/source.ts` — Single-source `getOrderedPages()` helper and Markdown bundle renderers.
+7. `docs/src/pages/[...slug].md.ts`, `llms.txt.ts`, `llms-full.txt.ts`, `[section]/llms-full.txt.ts` — Canonical machine-readable routes.
+8. `docs/src/components/not-found.tsx` — Minimal recovery 404 page.

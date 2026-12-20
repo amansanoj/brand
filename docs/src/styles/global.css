@@ -65,6 +65,20 @@
   --color-fd-idea: var(--secondary);
 }
 
+/* Brand secondary gold highlight for inline marks and search matches */
+mark {
+  background: var(--secondary-100);
+  color: var(--secondary-900);
+  border-radius: 0.25rem;
+  padding: 0.05em 0.25em;
+}
+
+.dark mark {
+  background: var(--secondary-950);
+  color: var(--secondary);
+}
+
+/* Subtle secondary gold text selection in both themes */
 ::selection {
   background: color-mix(in oklch, var(--secondary) 32%, transparent);
   color: var(--text);

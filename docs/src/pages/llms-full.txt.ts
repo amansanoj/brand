@@ -1,10 +1,10 @@
 import type { APIRoute } from "astro";
-import { docsLlms } from "@/lib/source";
+import { getFullMarkdown } from "@/lib/source";
 
 export const prerender = true;
 
 export const GET: APIRoute = async () => {
-  return new Response(await docsLlms.full(), {
+  return new Response(await getFullMarkdown(), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 };

@@ -9,8 +9,9 @@ const rootDir = resolve(import.meta.dir, "..");
 const distDir = join(rootDir, "docs", "dist");
 
 describe("Fumadocs enterprise documentation build", () => {
-  test("built docs/dist exists and contains all 34 pages, 5 redirects, 9 section llms-full.txt, and canonical assets", () => {
+  test("built docs/dist exists and contains all 35 pages, 5 redirects, 9 section llms-full.txt, and canonical assets", () => {
     expect(existsSync(distDir)).toBe(true);
+    expect(existsSync(join(distDir, "llms.mdx"))).toBe(false);
     for (const rel of [
       "index.html",
       "404.html",
@@ -19,6 +20,7 @@ describe("Fumadocs enterprise documentation build", () => {
       "foundations/colors/index.html",
       "patterns/buttons-actions/index.html",
       "guidelines/accessibility/index.html",
+      "guidelines/documentation-design/index.html",
       "engineering/token-architecture/index.html",
       "agents/instructions/index.html",
       "reference/tokens/index.html",
@@ -27,8 +29,9 @@ describe("Fumadocs enterprise documentation build", () => {
       "api/search.json",
       "llms.txt",
       "llms-full.txt",
-      "llms.mdx/index.md",
-      "llms.mdx/foundations/colors.md",
+      "index.md",
+      "foundations/colors.md",
+      "guidelines/documentation-design.md",
       "foundations/llms-full.txt",
       "agents/llms-full.txt",
       "sitemap-index.xml",
@@ -75,7 +78,9 @@ describe("Fumadocs enterprise documentation build", () => {
   test("llms.txt uses absolute GitHub Pages URLs and llms-full.txt has zero unexpanded specimen tags", () => {
     const llmsTxt = readFileSync(join(distDir, "llms.txt"), "utf8");
     expect(llmsTxt).toContain("https://brand.amansanoj.com/foundations/llms-full.txt");
-    expect(llmsTxt).toContain("https://brand.amansanoj.com/llms.mdx/foundations/colors.md");
+    expect(llmsTxt).toContain("https://brand.amansanoj.com/foundations/colors.md");
+    expect(llmsTxt).toContain("https://brand.amansanoj.com/guidelines/documentation-design.md");
+    expect(llmsTxt).not.toContain("/llms.mdx/");
 
     const full = readFileSync(join(distDir, "llms-full.txt"), "utf8");
     expect(full).not.toContain("<ColorPalette");

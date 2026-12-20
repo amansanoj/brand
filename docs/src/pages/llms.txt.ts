@@ -1,12 +1,12 @@
 import type { APIRoute } from "astro";
-import { DOC_SECTIONS, source } from "@/lib/source";
+import { DOC_SECTIONS, getOrderedPages } from "@/lib/source";
 
 export const prerender = true;
 
 const BASE = "https://brand.amansanoj.com";
 
 export const GET: APIRoute = () => {
-  const pages = source.getPages();
+  const pages = getOrderedPages();
   const lines: string[] = [
     "# @amansanoj/brand — Design System Documentation",
     "",
@@ -34,7 +34,7 @@ export const GET: APIRoute = () => {
     for (const p of secPages) {
       const slugPart = p.slugs.length > 0 ? p.slugs.join("/") : "index";
       const desc = p.data.description ? `: ${p.data.description}` : "";
-      lines.push(`  - [${p.data.title}](${BASE}/llms.mdx/${slugPart}.md)${desc}`);
+      lines.push(`  - [${p.data.title}](${BASE}/${slugPart}.md)${desc}`);
     }
   }
 

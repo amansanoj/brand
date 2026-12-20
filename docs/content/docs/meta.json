@@ -32,6 +32,7 @@
     "---Design Guidelines---",
     "guidelines/accessibility",
     "guidelines/consistency-mistakes",
+    "guidelines/documentation-design",
     "---Engineering---",
     "engineering/token-architecture",
     "engineering/standards-testing",

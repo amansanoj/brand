@@ -1,6 +1,6 @@
 import { createElement } from "react";
 import { getCollection } from "astro:content";
-import { loader, llms } from "fumadocs-core/source";
+import { loader } from "fumadocs-core/source";
 import { toFumadocsSource } from "@fumadocs/astro/source";
 import {
   ArrowsLeftRight,
@@ -131,8 +131,40 @@ export async function renderPageMarkdown(
   return `# ${page.data.title} (https://brand.amansanoj.com${urlPath})${desc}\n\n${expanded}`;
 }
 
+/**
+ * Return all documentation pages in authoritative navigation order
+ * (matching docs/content/docs/meta.json and the Fumadocs sidebar).
+ */
+export function getOrderedPages(): ReturnType<typeof source.getPages> {
+  const allPages = source.getPages();
+  const byUrl = new Map(allPages.map((p) => [p.url, p]));
+  const ordered: ReturnType<typeof source.getPages> = [];
+  const seen = new Set<string>();
+
+  const walk = (nodes: unknown[]) => {
+    for (const node of nodes) {
+      if (!node || typeof node !== "object") continue;
+      const item = node as { type?: string; url?: string; children?: unknown[] };
+      if (item.type === "page" && item.url && byUrl.has(item.url) && !seen.has(item.url)) {
+        ordered.push(byUrl.get(item.url)!);
+        seen.add(item.url);
+      } else if (Array.isArray(item.children)) {
+        walk(item.children);
+      }
+    }
+  };
+
+  walk(source.getPageTree().children as unknown[]);
+
+  // Append any pages not listed in meta.json so nothing is ever silently dropped.
+  for (const page of allPages) {
+    if (!seen.has(page.url)) ordered.push(page);
+  }
+  return ordered;
+}
+
 export async function getSectionMarkdown(sectionSlug: string): Promise<string> {
-  const pages = source.getPages().filter((page) => {
+  const pages = getOrderedPages().filter((page) => {
     if (sectionSlug === "getting-started") {
       return page.slugs.length === 0 || page.slugs[0] === "getting-started";
     }
@@ -142,6 +174,8 @@ export async function getSectionMarkdown(sectionSlug: string): Promise<string> {
   return parts.join("\n\n---\n\n");
 }
 
-export const docsLlms = llms(source, {
-  renderPage: renderPageMarkdown,
-});
+export async function getFullMarkdown(): Promise<string> {
+  const pages = getOrderedPages();
+  const parts = await Promise.all(pages.map((p) => renderPageMarkdown(p)));
+  return parts.join("\n\n---\n\n") + "\n";
+}

@@ -22,7 +22,7 @@ const pageTree = await source.serializePageTree(source.getPageTree());
 const canonicalPath = page.url.endsWith("/") ? page.url : `${page.url}/`;
 const slugPart = page.slugs.length > 0 ? page.slugs.join("/") : "index";
 const ogImagePath = page.slugs.length > 0 ? `/og/${page.slugs.join("/")}.png` : undefined;
-const markdownUrl = `/llms.mdx/${slugPart}.md`;
+const markdownUrl = `/${slugPart}.md`;
 const githubUrl = `https://github.com/amansanoj/brand/blob/main/docs/content/docs/${encodeURI(page.path)}`;
 const lastModified = page.data.lastModified
   ? new Date(page.data.lastModified).toISOString()

@@ -295,8 +295,8 @@ const requiredFiles = [
   // Dynamically discovered HTML, Markdown, and OG PNGs for every MDX page
   ...mdxSlugs.flatMap((slug) =>
     slug === ""
-      ? ["index.html", "llms.mdx/index.md", "og.png"]
-      : [`${slug}/index.html`, `llms.mdx/${slug}.md`, `og/${slug}.png`],
+      ? ["index.html", "index.md", "og.png"]
+      : [`${slug}/index.html`, `${slug}.md`, `og/${slug}.png`],
   ),
   "404.html",
   // Legacy redirects
@@ -521,10 +521,14 @@ if (!notFound.includes("Page not found") || !notFound.includes("Back to Overview
     !notFound.includes('href="/globals.css"')) {
   throw new Error("404.html missing branded recovery controls or styling");
 }
+if (existsSync(join(distDir, "llms.mdx"))) {
+  throw new Error("Retired /llms.mdx/ directory must not exist in docs/dist");
+}
+
 if (/\/404(?:\.html|\/)?<\/loc>/.test(sitemapXml) ||
     /"(?:https:\/\/brand\.amansanoj\.com)?\/404(?:\.html|\/)?"/.test(searchRaw) ||
     /https:\/\/brand\.amansanoj\.com\/404(?:\.html|\/)?(?:\s|\)|$)/.test(llmsFull) ||
-    existsSync(join(distDir, "og/404.png")) || existsSync(join(distDir, "llms.mdx/404.md"))) {
+    existsSync(join(distDir, "og/404.png")) || existsSync(join(distDir, "404.md"))) {
   throw new Error("404 leaked into indexable documentation artifacts");
 }
 
