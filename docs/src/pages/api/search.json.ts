@@ -5,7 +5,7 @@ import { source } from "@/lib/source";
 export const prerender = true;
 
 const SPECIMEN_TAG_PATTERN =
-  /^<(?:BrandSnapshot|ColorPalette|TypographyPlayground|LayoutSpecimens|ElevationMotionSpecimens|LogoSpecimens|ComponentSpecimens|ContrastChecker|TokenExplorer|CopyAgentInstructions)\b[^>]*\/>$/;
+  /^<(?:AppIconSpecimens|BrandSnapshot|ColorPalette|TypographyPlayground|LayoutSpecimens|ElevationMotionSpecimens|LogoSpecimens|ComponentSpecimens|ContrastChecker|TokenExplorer|CopyAgentInstructions)\b[^>]*\/>$/;
 
 const server = createFromSource(source, {
   language: "english",

@@ -22,6 +22,7 @@
     "foundations/breakpoints-layering",
     "---Brand identity---",
     "identity/logo",
+    "identity/application-icons",
     "identity/favicons-assets",
     "---Interface patterns---",
     "patterns/buttons-actions",

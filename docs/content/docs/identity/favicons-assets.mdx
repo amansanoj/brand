@@ -4,6 +4,16 @@ description: "System-theme-aware favicons using prefers-color-scheme, downloadab
 icon: "FolderGit2"
 ---
 
+## Identity asset categories
+
+Keep the three identity surfaces distinct:
+
+| Surface | Format | Purpose | Behavior |
+| --- | --- | --- | --- |
+| **Browser favicons** | `SVG` (`300:167` mark) | Browser tabs and bookmarks | Switches dynamically via `prefers-color-scheme` (`#263450` / `#afbdd9`) |
+| **[Application icons](/identity/application-icons/)** | `SVG`, `PNG` (`180`–`1024px`, `maskable 512`) | iOS/Android home screens, PWAs and desktop shortcuts | Full-bleed opaque square with AS monogram and product name; dark default |
+| **Publication images** | `PNG` (`1200 × 630`, `1200 × 400`, `1280 × 640`) | Social link previews, README banners and GitHub cards | `5:3` Fibonacci–Pareto layout with title, description and domain URL |
+
 ## System-theme-aware documentation favicons
 
 This documentation site serves two derived favicon SVGs generated at build time from the canonical `assets/logo.svg` geometry and `tokens.json` primary colors:

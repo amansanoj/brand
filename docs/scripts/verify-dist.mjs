@@ -323,8 +323,20 @@ const requiredFiles = [
   "resources/components/index.html",
   "resources/accessibility/index.html",
   "resources/tokens/index.html",
-  // Search, LLMs, SEO, Assets
+  // Search, LLMs, SEO, Assets, App icons
   "api/search.json",
+  "apple-touch-icon.png",
+  "manifest.webmanifest",
+  ...["brand", "og-studio", "portfolio", "big-bad-barry"].flatMap((slug) =>
+    ["dark", "light"].flatMap((theme) => [
+      `icons/${slug}-${theme}.svg`,
+      `icons/${slug}-${theme}-1024.png`,
+      `icons/${slug}-${theme}-512.png`,
+      `icons/${slug}-${theme}-192.png`,
+      `icons/${slug}-${theme}-180.png`,
+      `icons/${slug}-${theme}-maskable-512.png`,
+    ]),
+  ),
   "llms.txt",
   "llms-full.txt",
   "getting-started/llms-full.txt",
@@ -351,8 +363,20 @@ for (const rel of requiredFiles) {
   if (!existsSync(full)) {
     throw new Error(`Missing built documentation file: ${rel}`);
   }
-  if (rel.endsWith(".png") && rel !== "og.png") {
+  if (rel.startsWith("og/") && rel.endsWith(".png")) {
     verifyCoverPng(full, rel, 1200, 630);
+  } else if (rel === "apple-touch-icon.png") {
+    const img = decodePng(readFileSync(full));
+    if (img.width !== 180 || img.height !== 180) {
+      throw new Error(`Unexpected apple-touch-icon.png dimensions: ${img.width}x${img.height}`);
+    }
+  } else if (rel.startsWith("icons/") && rel.endsWith(".png")) {
+    const m = rel.match(/-(\d+)\.png$/);
+    const expected = Number(m?.[1]);
+    const img = decodePng(readFileSync(full));
+    if (img.width !== expected || img.height !== expected) {
+      throw new Error(`Unexpected app icon dimensions for ${rel}: ${img.width}x${img.height} (expected ${expected}x${expected})`);
+    }
   }
 }
 
@@ -480,6 +504,12 @@ for (const slug of mdxSlugs) {
   }
   if (!llmsAlt || !llmsAlt.endsWith("/llms.txt")) {
     throw new Error(`Missing LLMs index alternate link in ${htmlRel}`);
+  }
+  if (!html.includes('rel="apple-touch-icon"') || !html.includes('href="/apple-touch-icon.png"')) {
+    throw new Error(`Missing apple-touch-icon link in ${htmlRel}`);
+  }
+  if (!html.includes('rel="manifest"') || !html.includes('href="/manifest.webmanifest"')) {
+    throw new Error(`Missing manifest link in ${htmlRel}`);
   }
   if (!mdAlt || !mdAlt.endsWith(".md")) {
     throw new Error(`Missing Markdown alternate link in ${htmlRel}`);

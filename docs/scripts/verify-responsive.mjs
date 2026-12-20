@@ -57,6 +57,7 @@ const ROUTES = [
   "/foundations/motion/",
   "/foundations/breakpoints-layering/",
   "/identity/logo/",
+  "/identity/application-icons/",
   "/identity/favicons-assets/",
   "/patterns/buttons-actions/",
   "/patterns/navigation-search/",

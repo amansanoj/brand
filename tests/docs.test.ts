@@ -9,7 +9,7 @@ const rootDir = resolve(import.meta.dir, "..");
 const distDir = join(rootDir, "docs", "dist");
 
 describe("Fumadocs enterprise documentation build", () => {
-  test("built docs/dist exists and contains all 35 pages, 5 redirects, 9 section llms-full.txt, and canonical assets", () => {
+  test("built docs/dist exists and contains all 36 pages, 5 redirects, 9 section llms-full.txt, and canonical assets", () => {
     expect(existsSync(distDir)).toBe(true);
     expect(existsSync(join(distDir, "llms.mdx"))).toBe(false);
     for (const rel of [
@@ -20,6 +20,12 @@ describe("Fumadocs enterprise documentation build", () => {
       "foundations/colors/index.html",
       "patterns/buttons-actions/index.html",
       "guidelines/accessibility/index.html",
+      "identity/application-icons/index.html",
+      "identity/application-icons.md",
+      "apple-touch-icon.png",
+      "manifest.webmanifest",
+      "icons/brand-dark.svg",
+      "icons/brand-dark-maskable-512.png",
       "guidelines/documentation-design/index.html",
       "engineering/token-architecture/index.html",
       "agents/instructions/index.html",
@@ -73,6 +79,7 @@ describe("Fumadocs enterprise documentation build", () => {
     expect(raw).not.toContain("<ContrastChecker");
     expect(raw).not.toContain("<ComponentSpecimens");
     expect(raw).not.toContain("<TokenExplorer");
+    expect(raw).not.toContain("<AppIconSpecimens");
   });
 
   test("canonical tokens.json in docs/dist matches root tokens.json byte-for-byte", () => {

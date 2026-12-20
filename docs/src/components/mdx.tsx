@@ -13,6 +13,7 @@ function Tab(props: ComponentProps<typeof FumadocsTab>) {
 }
 import { TypeTable } from "fumadocs-ui/components/type-table";
 import type { MDXComponents } from "mdx/types";
+import { AppIconSpecimens } from "@/components/specimens/AppIconSpecimens";
 import { BrandSnapshot } from "@/components/specimens/BrandSnapshot";
 import { ColorPalette } from "@/components/specimens/ColorPalette";
 import { TypographyPlayground } from "@/components/specimens/TypographyPlayground";
@@ -41,6 +42,7 @@ export function getMDXComponents(components?: MDXComponents) {
     Tab,
     Tabs,
     TypeTable,
+    AppIconSpecimens,
     BrandSnapshot,
     ColorPalette,
     TypographyPlayground,

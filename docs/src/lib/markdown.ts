@@ -133,6 +133,10 @@ function renderTokenExplorerMarkdown(): string {
 export function expandSpecimensToMarkdown(raw: string): string {
   return raw
     .replace(
+      /<AppIconSpecimens\s*\/>/g,
+      `- **Master canvas:** \`1024 × 1024\` opaque square (no baked rounded corners)\n- **Standard padding:** \`104px\` (\`13 × 8\`), \`816 × 816\` safe box\n- **Monogram:** \`272 × 151.41px\` (\`300:167\` native viewBox), anchored at \`(104, 104)\`\n- **Product name:** \`Instrument Sans 600\`, bottom-anchored at \`y = 920\`, \`line-height: 1.02\`, \`letter-spacing: -0.035em\`\n- **Maskable safe zone:** \`224px\` padding (\`576 × 576\` inscribed inside centered \`80%\` circle, \`r = 409.6px\`)\n- **Colors:** Dark default (\`#050505\` bg, \`#afbdd9\` monogram, \`#e6e6e6\` text); Light (\`#fafafa\` bg, \`#263450\` monogram, \`#1a1a1a\` text)\n- **Reference specimens:** \`Brand\`, \`OG Studio\`, \`Portfolio\`, \`Big Bad Barry\` (\`SVG\`, \`1024\`, \`512\`, \`192\`, \`180\`, \`maskable-512\`)`,
+    )
+    .replace(
       /<BrandSnapshot\s*\/>/g,
       `- **Monogram:** \`@amansanoj/brand/assets/logo.svg\` (\`300:167\`)\n- **Primary Blue:** \`#263450\` (light) / \`#afbdd9\` (dark)\n- **Secondary Gold:** \`#f0a133\` (both themes)\n- **Typefaces:** \`Instrument Sans\`, \`Geist\`, \`Geist Mono\``,
     )
