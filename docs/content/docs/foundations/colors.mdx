@@ -25,10 +25,31 @@ Every family is defined explicitly in both `tokens.json` and `globals.css` with 
 
 ## The ~80 / 20 chromatic balance
 
-When using brand color across an interface, aim for roughly an **80/20 balance of primary blue to secondary gold**. This is a visual hierarchy guideline, not a literal pixel-count quota, and excludes neutral backgrounds, borders and body text.
+When using brand color across an interface, aim for roughly an **80/20 balance of primary blue to secondary gold**. For generated assets (publication covers and `5:3` artwork), this ratio is measured literally across the chromatic blocks (`4:1`). For interactive product interfaces, it is a compositional hierarchy guideline, not a pixel quota, and excludes neutral canvases, cards, borders and body copy.
 
-- **Use Primary blue for structure and action:** Primary buttons, text links, active navigation indicators, selected controls, focus outlines, and primary chart series.
-- **Reserve Secondary gold for selective emphasis:** Callout highlights, secondary action accents, key chart distinctions, and small decorative markers. Overusing gold dilutes its emphasis and introduces contrast issues on light backgrounds.
+- **Primary blue (`--primary`) owns identity, navigation and action:** The AS monogram, primary buttons, text links, active navigation items, active table-of-contents indicators, selected controls and `:focus-visible` outlines.
+- **Secondary gold (`--secondary` / `--secondary-800`) owns orientation, index markers and editorial emphasis:** Resting-state visual anchors that make both brand colors immediately recognizable before any pointer or keyboard interaction occurs.
+
+### Persistent, transient, semantic and compositional roles
+
+A user should not have to select text, hover a link or open search to discover that gold is part of the brand. Balance resting-state cues with restrained interaction highlights:
+
+- **Persistent (visible at rest):** Sidebar and section taxonomy labels, sequential step badges (`.fd-step::before`), list markers (`li::marker`), blockquote rules, tabular spec or index metadata, non-default override badges, `<mark>` highlights and `idea` callouts.
+- **Transient (visible on interaction):** Text selection (`::selection`), CSS Custom Highlight API search matches (`::highlight(fd-search)`) and prose link `:hover` underlines.
+- **Compositional (generated artwork):** The `5:3` Fibonacci–Pareto gold block (`20%` of chromatic area) in publication covers.
+- **Functional semantic (`--success`, `--warning`, `--destructive`, `--info`):** Reserved strictly for system status. Never use gold as a substitute for `--warning` or to signal errors or security alerts.
+
+### Recommended AAA gold tokens for resting UI
+
+Do not leave gold hidden behind raw `#f0a133` contrast failures on light surfaces. Pair canonical tokens from `@amansanoj/brand` by theme:
+
+| Token role | Light mode | Dark mode |
+| --- | --- | --- |
+| Text & icon ink (`--brand-gold-ink`) | `--secondary-800` (`#5f3a07`, `9.60:1` AAA) | `--secondary` (`#f0a133`, `9.56:1` AAA) |
+| Tinted surface (`--brand-gold-surface`) | `--secondary-50` (`#fdf4e7`) | `--secondary-950` (`#180f02`) |
+| Badge / mark surface (`--brand-gold-tint` + `--brand-gold-tint-ink`) | `--secondary-100` + `--secondary-900` (`13.55:1` AAA) | `--secondary-950` + `--secondary` (`8.89:1` AAA) |
+
+Avoid tinting neutral body copy, main borders or ordinary buttons gold simply to raise chromatic coverage, and keep framework secondary-button tokens (such as Fumadocs `--color-fd-secondary`) neutral.
 
 <Callout type="warning" title="Light-mode gold contrast rule">
   Raw `#f0a133` yields only `2.04:1` on light `#fafafa` surfaces (fails contrast). Use `--secondary-800` (`#5f3a07`, `9.60:1` AAA) for gold-tinted text and icons on light canvases, or pair `#f0a133` filled surfaces with dark `--secondary-foreground` (`#1a1a1a` light / `#050505` dark). On dark `#050505` surfaces, raw `#f0a133` achieves `9.56:1` AAA.

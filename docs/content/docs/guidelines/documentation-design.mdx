@@ -56,10 +56,12 @@ Inline code allows `overflow-wrap: break-word` on narrow phones so long literals
 
 ## Color semantics
 
-Map Fumadocs `--color-fd-*` semantic variables directly to canonical `@amansanoj/brand` tokens:
+Map Fumadocs `--color-fd-*` semantic variables directly to canonical `@amansanoj/brand` tokens, keeping `--color-fd-secondary` neutral (`--background-100` / `--background-900`) so secondary utility buttons remain calm:
 
 - **Primary blue (`--primary`: `#263450` light / `#afbdd9` dark):** Primary actions, active navigation, selected controls, links, `:focus-visible` outlines (`--ring`), active TOC indicator and `info` accents.
-- **Secondary gold (`--secondary`: `#f0a133` dark / `--secondary-800`: `#5f3a07` light):** CSS Custom Highlight API search matches (`::highlight(fd-search)`), inline `<mark>` highlights, subtle text `::selection`, `idea` callouts (`--color-fd-idea`), prose link hover underlines and the `80:20` brand ratio bar.
+- **Secondary gold (persistent + transient via `--secondary-800` light / `--secondary` dark):**
+  - **Persistent at rest:** Sidebar section taxonomy labels, `<Steps>` counters (`.fd-step::before`), prose list markers (`li::marker`), `blockquote` left rules, tabular spec/index metadata, non-default override badges, `idea` callouts (`--color-fd-idea`), inline `<mark>` highlights and the `80:20` brand ratio bar.
+  - **Transient on interaction:** CSS Custom Highlight API search matches (`::highlight(fd-search)`), subtle text `::selection` and prose link hover underlines.
 - **Neutrals (`--background`, `--text`, shade scales):** Canvas, card/popover surfaces, hairline borders and body copy.
 - **Functional semantic colors (`--success`, `--warning`, `--destructive`, `--info`):** Strictly functional feedback, never decorative brand accents. Secondary gold and warning remain distinct semantic roles.
 

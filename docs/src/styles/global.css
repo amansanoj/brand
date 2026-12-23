@@ -39,6 +39,13 @@
   --color-fd-error: var(--destructive);
   --color-fd-success: var(--success);
   --color-fd-idea: var(--secondary-800);
+
+  /* Persistent resting-state secondary gold roles (WCAG 2.2 AAA) */
+  --brand-gold-ink: var(--secondary-800);
+  --brand-gold-surface: var(--secondary-50);
+  --brand-gold-tint: var(--secondary-100);
+  --brand-gold-tint-ink: var(--secondary-900);
+  --brand-gold-border: color-mix(in oklch, var(--secondary) 45%, transparent);
 }
 
 .dark {
@@ -63,6 +70,12 @@
   --color-fd-error: var(--destructive);
   --color-fd-success: var(--success);
   --color-fd-idea: var(--secondary);
+
+  --brand-gold-ink: var(--secondary);
+  --brand-gold-surface: var(--secondary-950);
+  --brand-gold-tint: var(--secondary-950);
+  --brand-gold-tint-ink: var(--secondary);
+  --brand-gold-border: color-mix(in oklch, var(--secondary) 38%, transparent);
 }
 
 /* Brand secondary gold highlight for inline marks and search matches */
@@ -175,6 +188,26 @@ table th code {
 .prose a:not([data-card]):not([class*="no-underline"]):not([class*="button"]):hover {
   text-decoration-color: var(--secondary);
   text-decoration-thickness: 2px;
+}
+
+/* Persistent secondary gold for structural orientation and editorial index markers */
+#nd-sidebar p:has(> .fd-page-tree-item-name),
+#nd-sidebar-mobile p:has(> .fd-page-tree-item-name) {
+  color: var(--brand-gold-ink);
+}
+
+.fd-step::before {
+  background: var(--brand-gold-surface);
+  color: var(--brand-gold-ink);
+  border: 1px solid var(--brand-gold-border);
+}
+
+.prose :is(ul, ol) > li::marker {
+  color: var(--brand-gold-ink);
+}
+
+.prose blockquote {
+  border-inline-start: 2px solid var(--secondary);
 }
 
 /* Hatched measurement region for spacing & clear-space specimens */

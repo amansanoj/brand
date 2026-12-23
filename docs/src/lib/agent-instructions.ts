@@ -14,8 +14,8 @@ Authoritative design-system instructions for AI coding and design agents buildin
 
 ## 2. Mandatory Brand Requirements
 - **Two Brand Colors (~80/20 Emphasis):**
-  - Primary Blue: \`#263450\` (light) / \`#afbdd9\` (dark) — anchors primary actions, links, focus rings, active navigation, and structural emphasis (~80% chromatic share).
-  - Secondary Gold: \`#f0a133\` (both themes) — deliberate supporting emphasis, highlights, and gold-filled surfaces (~20% chromatic share).
+  - Primary Blue: \`#263450\` (light) / \`#afbdd9\` (dark) — owns identity, navigation, primary actions, links, focus rings, and selected controls (~80% chromatic share).
+  - Secondary Gold: \`#f0a133\` (both themes) — owns orientation, index markers, and editorial emphasis (~20% chromatic share). Include persistent resting-state roles (section taxonomy labels, sequential step/list markers, tabular spec/index metadata, blockquote rules, \`<mark>\`, \`idea\` callouts) alongside transient states (\`::selection\`, search highlights, link hover underlines) using \`--secondary-800\` on light canvases and \`--secondary\` on dark canvases.
 - **Four Canonical Color Families:** \`text\`, \`background\`, \`primary\`, and \`secondary\`. Do **not** reintroduce removed \`accent\` tokens and **never** invert \`50–950\` shade scales in dark mode.
 - **No Retired v3 Colors:** Never introduce the retired v3 burgundy/rose palette or darkened light-mode secondary amber.
 - **Typography:**
